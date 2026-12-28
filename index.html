@@ -235,6 +235,123 @@
       #lessonFinishBtn.show { display: block; animation: cardInM .3s ease; }
       #lessonFinishBtn:active { transform: scale(.96); }
 
+      /* ---------- solar system lesson mode ---------- */
+      #solarBtn {
+        background: linear-gradient(135deg, #364fc7, #9775fa 60%, #ff922b); color: #fff;
+        font-size: 16px; padding: 10px 20px; min-height: 48px;
+        box-shadow: 0 6px 20px rgba(54,79,199,.5);
+      }
+      #solarBtn svg * { stroke: #fff; }
+      body.solar-on #controls, body.solar-on #places, body.solar-on #titleCard { display: none; }
+      #solarUI { display: none; }
+      #solarUI.show { display: block; }
+      #solarTop {
+        position: fixed; z-index: 20; left: 10px; right: 10px;
+        top: max(10px, env(safe-area-inset-top));
+        display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+        pointer-events: none;
+      }
+      #solarProgress {
+        padding: 9px 14px 11px; pointer-events: auto; max-width: 52vw;
+        background: rgba(24,32,72,.85); box-shadow: 0 6px 24px rgba(10,16,60,.45);
+      }
+      #solarProgress .lpLine { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+      #solarProgress .lpLine b { color: #ffd93d; }
+      #solarSegments { display: flex; gap: 4px; margin-top: 7px; }
+      #solarSegments span {
+        width: 23px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.28);
+        transition: background .3s ease;
+      }
+      #solarSegments span.done { background: #2fbf9b; }
+      #solarSegments span.now { background: #ffd93d; }
+      #solarBtns { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end; }
+      .solarCtl {
+        appearance: none; border: 0; cursor: pointer; min-height: 42px; padding: 8px 13px;
+        border-radius: 999px; background: rgba(255,255,255,.94); color: #23405a;
+        font: 700 14px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        box-shadow: 0 4px 16px rgba(35,80,120,.25);
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: transform .12s ease, background .2s ease, color .2s ease;
+      }
+      .solarCtl:active { transform: scale(.94); }
+      .solarCtl svg { width: 16px; height: 16px; flex: none; }
+      .solarCtl.on { background: #364fc7; color: #fff; }
+      .solarCtl.on svg * { stroke: #fff; }
+      .solarCtl.rec { background: #ff5252; color: #fff; }
+      #solarExitBtn { background: #23405a; color: #fff; }
+      #solarExitBtn svg * { stroke: #fff; }
+      #solarBottom {
+        position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(94vw, 780px);
+        display: flex; flex-direction: column; gap: 10px; align-items: stretch;
+      }
+      #solarSubtitle {
+        background: rgba(24,32,72,.9); color: #fff; border-radius: 20px;
+        padding: 14px 20px 16px; text-align: center;
+        box-shadow: 0 8px 28px rgba(10,16,60,.5); backdrop-filter: blur(6px);
+      }
+      #solarSubtitle .speaker {
+        display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em;
+        color: #ffd93d; margin-bottom: 5px;
+      }
+      #solarSubtitleText {
+        display: block; font-size: clamp(20px, 4.8vw, 28px); font-weight: 700; line-height: 1.45;
+      }
+      #solarQuiz { display: none; padding: 16px 18px 14px; text-align: center; }
+      #solarQuiz.show { display: block; animation: cardInM .3s ease; }
+      #solarQuiz .quizTag {
+        display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+        background: #364fc7; border-radius: 999px; padding: 3px 12px; letter-spacing: .08em;
+      }
+      #solarQuizQ { margin: 9px 0 13px; font-size: clamp(19px, 4.4vw, 24px); font-weight: 700; color: #23405a; line-height: 1.4; }
+      #solarQuizOpts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .solarQuizOpt {
+        appearance: none; cursor: pointer; min-height: 54px; padding: 10px 16px;
+        border-radius: 16px; border: 3px solid #d7e6f2; background: #f4faff; color: #23405a;
+        font: 700 18px/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+        transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      }
+      .solarQuizOpt:active { transform: scale(.97); }
+      .solarQuizOpt.correct { background: #d3f9e5; border-color: #2fbf9b; color: #087f5b; }
+      .solarQuizOpt.wrong { background: #ffe3e3; border-color: #ffa8a8; color: #c92a2a; animation: quizShake .4s ease; }
+      .solarQuizOpt:disabled { cursor: default; opacity: .85; }
+      #solarQuizFeedback { min-height: 26px; margin-top: 10px; font-size: 17px; font-weight: 700; color: #e8590c; }
+      #solarQuizFeedback .stars { color: #ffb020; letter-spacing: .3em; }
+      #solarFinishBtn {
+        display: none; appearance: none; border: 0; cursor: pointer;
+        min-height: 54px; padding: 12px 34px; border-radius: 999px; color: #fff;
+        font: 700 19px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: linear-gradient(135deg, #2fbf9b, #20a37e);
+        box-shadow: 0 6px 20px rgba(47,191,155,.5); align-self: center;
+      }
+      #solarFinishBtn.show { display: block; animation: cardInM .3s ease; }
+      #solarFinishBtn:active { transform: scale(.96); }
+      #planetCard {
+        position: fixed; z-index: 21; left: 14px; top: 50%; width: 300px;
+        max-width: calc(100vw - 28px); padding: 16px 18px 14px; display: none;
+        transform: translateY(-50%);
+        background: rgba(24,32,72,.92); color: #fff;
+        box-shadow: 0 10px 32px rgba(10,16,60,.55); backdrop-filter: blur(6px);
+      }
+      #planetCard.show { display: block; animation: cardIn .3s ease; }
+      #planetCard .pTag {
+        display: inline-block; font-size: 12px; font-weight: 700; color: #5c4300;
+        background: #ffd93d; border-radius: 999px; padding: 3px 11px; letter-spacing: .06em;
+      }
+      #planetCard h2 {
+        margin: 7px 0 0; font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+        font-weight: 400; font-size: 31px; line-height: 1.15;
+      }
+      #planetCard h2 small { font-size: 15px; color: #a9c6ff; margin-left: 8px; letter-spacing: .04em; }
+      #planetFact { margin: 8px 0 13px; font-size: 15.5px; line-height: 1.65; color: #e6efff; }
+      #planetCloseBtn {
+        border: 0; cursor: pointer; min-height: 42px; padding: 8px 22px; border-radius: 999px;
+        background: rgba(255,255,255,.16); color: #fff;
+        font: 700 15px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      #planetCloseBtn:active { transform: scale(.96); }
+
       /* ---------- volleyball match mode ---------- */
       #matchBtn {
         background: linear-gradient(135deg, #1971c2, #2fbf9b); color: #fff;
@@ -492,6 +609,8 @@
         .quizOpt { min-height: 64px; }
         #paradeQuizOpts { grid-template-columns: repeat(3, 1fr); }
         .paradeQuizOpt { min-height: 62px; }
+        #solarQuizOpts { grid-template-columns: repeat(3, 1fr); }
+        .solarQuizOpt { min-height: 64px; }
       }
 
       @media (max-width: 640px) {
@@ -549,9 +668,25 @@
         .camBtn svg { display: none; }
         #paradeQuiz { padding: 13px 14px 11px; }
         .paradeQuizOpt { min-height: 50px; font-size: 17px; }
+        #solarBtn { font-size: 15px; padding: 10px 16px; }
+        #solarProgress { padding: 8px 11px 9px; max-width: 42vw; }
+        #solarProgress .lpLine { font-size: 12.5px; white-space: normal; line-height: 1.35; }
+        #solarSegments span { width: 15px; }
+        .solarCtl { padding: 8px 10px; font-size: 13px; min-height: 40px; }
+        #solarSubtitle { padding: 11px 15px 13px; border-radius: 17px; }
+        #solarQuiz { padding: 13px 14px 11px; }
+        .solarQuizOpt { min-height: 50px; font-size: 17px; }
+        #planetCard {
+          left: 12px; right: 12px; width: auto; top: auto; transform: none;
+          bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          max-height: 38vh; overflow-y: auto; padding: 13px 15px 12px;
+        }
+        #planetCard.show { animation: cardInM .3s ease; }
+        #planetCard h2 { font-size: 26px; }
+        #planetFact { font-size: 15px; margin-bottom: 10px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong { animation: none; }
+        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong { animation: none; }
         #card, #toast, .ctl, #lessonSegments span { transition: none; }
       }
     </style>
@@ -587,6 +722,7 @@
 
     <div id="controls">
       <button class="ctl" id="lessonBtn" type="button"></button>
+      <button class="ctl" id="solarBtn" type="button"></button>
       <button class="ctl" id="matchBtn" type="button"></button>
       <button class="ctl" id="paradeBtn" type="button"></button>
       <button class="ctl" id="dayNightBtn" type="button"></button>
@@ -623,6 +759,42 @@
           <span id="subtitleText"></span>
         </div>
       </div>
+    </div>
+
+    <div id="solarUI" aria-live="polite">
+      <div id="solarTop">
+        <div id="solarProgress" class="plate">
+          <div class="lpLine" id="solarProgressText">第 1 幕 / 共 7 幕</div>
+          <div id="solarSegments"></div>
+        </div>
+        <div id="solarBtns">
+          <button class="solarCtl" id="solarPauseBtn" type="button"></button>
+          <button class="solarCtl" id="solarSpeedBtn" type="button"></button>
+          <button class="solarCtl" id="solarNextBtn" type="button"></button>
+          <button class="solarCtl" id="solarRecBtn" type="button"></button>
+          <button class="solarCtl" id="solarExitBtn" type="button"></button>
+        </div>
+      </div>
+      <div id="solarBottom">
+        <div id="solarQuiz" class="plate">
+          <span class="quizTag" id="solarQuizTag">小测验</span>
+          <p id="solarQuizQ"></p>
+          <div id="solarQuizOpts"></div>
+          <div id="solarQuizFeedback"></div>
+        </div>
+        <button id="solarFinishBtn" type="button">完成太阳系课</button>
+        <div id="solarSubtitle">
+          <span class="speaker">慧慧老师 · 太阳系课</span>
+          <span id="solarSubtitleText"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="planetCard" class="plate" aria-live="polite">
+      <span class="pTag">行星小秘密</span>
+      <h2><span id="planetName">地球</span><small id="planetEn">Earth</small></h2>
+      <p id="planetFact"></p>
+      <button id="planetCloseBtn" type="button">知道了</button>
     </div>
 
     <div id="matchUI" aria-live="polite">
@@ -797,6 +969,7 @@
         parade: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v2.4M8.5 5.2h7"/><ellipse cx="12" cy="12" rx="6.2" ry="6.8"/><path d="M8.2 6.4c-1.6 3.4-1.6 7.8 0 11.2M15.8 6.4c1.6 3.4 1.6 7.8 0 11.2M12 5.2v13.6M9.5 21.2h5M12 18.8v2.4"/></svg>',
         camera: '<svg viewBox="0 0 24 24" fill="none" stroke="#dbe9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>',
         clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9.5 2.8h5M12 2.8V5"/></svg>',
+        planet: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="5.2"/><path d="M3.2 15.6c-1 .5-1.4 1.2-1 1.9.8 1.5 6 1.3 11.6-1.2 5.6-2.5 9.4-6 8.6-7.5-.4-.7-1.6-.9-3.2-.4"/><circle cx="10.4" cy="10.6" r="0.7" fill="#ffffff"/></svg>',
         quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="#9775fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18.5h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.6-1.1 1.3-1.3 2.2h-4.6c-.2-.9-.6-1.6-1.3-2.2A6 6 0 0 1 12 3z"/></svg>'
       };
 
@@ -2826,7 +2999,7 @@
         );
       }
       container.addEventListener("pointerdown", function (e) {
-        if (lessonActive || matchActive) return;
+        if (lessonActive || matchActive || solarActive) return;
         if (e.button != null && e.button > 0) return;
         propRaycaster.setFromCamera(pointerNDC(e), camera);
         var hits = propRaycaster.intersectObjects(props.map(function (p) { return p.mesh; }), true);
@@ -3213,7 +3386,7 @@
         downX = e.clientX; downY = e.clientY; downT = performance.now();
       });
       renderer.domElement.addEventListener("pointerup", function (e) {
-        if (lessonActive || matchActive || (typeof paradeActive !== "undefined" && paradeActive)) return;
+        if (lessonActive || matchActive || solarActive || (typeof paradeActive !== "undefined" && paradeActive)) return;
         var dx = e.clientX - downX, dy = e.clientY - downY;
         if (performance.now() < suppressTapUntil) return;
         if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
@@ -3230,6 +3403,10 @@
       window.addEventListener("keydown", function (e) {
         if (lessonActive) {
           if (e.key === "Escape") exitLesson(false);
+          return;
+        }
+        if (solarActive) {
+          if (e.key === "Escape") exitSolar(false);
           return;
         }
         if (matchActive) {
@@ -3420,6 +3597,7 @@
         var lessonRecBtn = document.getElementById("lessonRecBtn");
         var matchRecBtnEl = document.getElementById("matchRecBtn");
         var paradeRecBtnEl = document.getElementById("paradeRecBtn");
+        var solarRecBtnEl = document.getElementById("solarRecBtn");
         if (recorder && recorder.state === "recording") {
           recordBtn.innerHTML = '<span class="recdot"></span><span>停止录制</span>';
           recordBtn.classList.add("rec");
@@ -3435,6 +3613,10 @@
             paradeRecBtnEl.innerHTML = '<span class="recdot" style="background:#ff5252"></span><span>停止录制</span>';
             paradeRecBtnEl.classList.add("rec");
           }
+          if (solarRecBtnEl) {
+            solarRecBtnEl.innerHTML = '<span class="recdot" style="background:#fff"></span><span>停止</span>';
+            solarRecBtnEl.classList.add("rec");
+          }
         } else {
           recordBtn.innerHTML = ICONS.video + "<span>录制影片</span>";
           recordBtn.classList.remove("rec");
@@ -3449,6 +3631,10 @@
           if (paradeRecBtnEl) {
             paradeRecBtnEl.innerHTML = ICONS.video + "<span>录制巡游</span>";
             paradeRecBtnEl.classList.remove("rec");
+          }
+          if (solarRecBtnEl) {
+            solarRecBtnEl.innerHTML = ICONS.video + "<span>录制</span>";
+            solarRecBtnEl.classList.remove("rec");
           }
         }
       }
@@ -4562,7 +4748,7 @@
         lessonReturning = null;
       }
       function startLesson() {
-        if (lessonActive || matchActive || paradeActive) return;
+        if (lessonActive || matchActive || paradeActive || solarActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -4746,6 +4932,992 @@
         }
       }
 
+      /* ---------- solar system lesson: 太阳系与八大行星 ---------- */
+      var solarActive = false, solarPaused = false;
+      var solarSceneIdx = 0, solarStepIdx = 0, solarStepT = 0;
+      var solarWaiting = false, solarTimers = [], solarGen = 0;
+      var solarSaved = null, solarQuizIdx = 0, solarQuizLocked = false;
+      var solarSpeedMul = 1, solarAlign = false, solarFreeExplore = false;
+      var solarHighlight = null, solarFollow = null;
+      var solarFollowPos = new THREE.Vector3();
+      var solarReveal = 0;
+
+      var solarBtn = document.getElementById("solarBtn");
+      var solarUI = document.getElementById("solarUI");
+      var solarProgressText = document.getElementById("solarProgressText");
+      var solarSegments = document.getElementById("solarSegments");
+      var solarPauseBtn = document.getElementById("solarPauseBtn");
+      var solarSpeedBtn = document.getElementById("solarSpeedBtn");
+      var solarNextBtn = document.getElementById("solarNextBtn");
+      var solarRecBtn = document.getElementById("solarRecBtn");
+      var solarExitBtn = document.getElementById("solarExitBtn");
+      var solarFinishBtn = document.getElementById("solarFinishBtn");
+      var solarSubtitleText = document.getElementById("solarSubtitleText");
+      var solarQuiz = document.getElementById("solarQuiz");
+      var solarQuizTag = document.getElementById("solarQuizTag");
+      var solarQuizQ = document.getElementById("solarQuizQ");
+      var solarQuizOpts = document.getElementById("solarQuizOpts");
+      var solarQuizFeedback = document.getElementById("solarQuizFeedback");
+      var planetCard = document.getElementById("planetCard");
+      solarBtn.innerHTML = ICONS.planet + "<span>太阳系课：八大行星</span>";
+      solarNextBtn.innerHTML = ICONS.next + "<span>下一幕</span>";
+      solarExitBtn.innerHTML = ICONS.exit + "<span>退出</span>";
+      updateRecordBtn();
+      function updateSolarPauseBtn() {
+        solarPauseBtn.innerHTML = solarPaused
+          ? ICONS.play + "<span>继续</span>"
+          : ICONS.pause + "<span>暂停</span>";
+      }
+      function updateSolarSpeedBtn() {
+        solarSpeedBtn.innerHTML = ICONS.speed + "<span>" +
+          (solarSpeedMul > 1 ? "加速中 ×3" : "加速") + "</span>";
+        solarSpeedBtn.classList.toggle("on", solarSpeedMul > 1);
+      }
+      updateSolarPauseBtn();
+      updateSolarSpeedBtn();
+      function setSolarSubtitle(text) {
+        solarSubtitleText.textContent = text;
+        speakLesson(text);
+      }
+      function solarAfter(delay, fn) {
+        solarTimers.push({ t: delay, fn: fn, gen: solarGen });
+      }
+
+      /* --- the solar system model floating over the town --- */
+      var SOLAR_C = new THREE.Vector3(0, 25, 0);
+      var PLANET_DATA = [
+        { key: "mercury", name: "水星", en: "Mercury", r: 0.55, orbit: 6.5, period: 6,
+          color: 0xb8a89a, label: "#8d7d6b", spin: 0.25,
+          fact: "水星离太阳最近，跑得最快，绕太阳一圈只要 88 天。它白天很热，夜晚很冷。" },
+        { key: "venus", name: "金星", en: "Venus", r: 0.95, orbit: 9, period: 10,
+          color: 0xe8c47a, label: "#d9a441", spin: -0.12,
+          fact: "金星是最热的行星，厚厚的云层像棉被一样把热留住。它的自转方向和大多数行星相反。" },
+        { key: "earth", name: "地球", en: "Earth", r: 1.0, orbit: 12, period: 14,
+          color: 0x3f8fe0, label: "#1971c2", spin: 0.9,
+          fact: "地球是我们的家，有海洋、陆地和空气，是目前知道唯一有生命的行星。月亮一直陪着它转。" },
+        { key: "mars", name: "火星", en: "Mars", r: 0.75, orbit: 15, period: 19,
+          color: 0xd96c47, label: "#c24e2e", spin: 0.85,
+          fact: "火星是红色的行星，因为表面有很多铁锈色的尘土。科学家派了机器人探测车在火星上工作。" },
+        { key: "jupiter", name: "木星", en: "Jupiter", r: 2.3, orbit: 19.5, period: 30,
+          color: 0xd9b48a, label: "#b07a45", spin: 1.6,
+          fact: "木星是最大的行星，大到能装下 1300 个地球。那个大红斑，是一场刮了几百年的大风暴。" },
+        { key: "saturn", name: "土星", en: "Saturn", r: 1.9, orbit: 24.5, period: 42,
+          color: 0xe6d3a3, label: "#c2a15c", spin: 1.4,
+          fact: "土星有最漂亮的大光环，光环由无数冰块和碎石组成。土星很轻，理论上能浮在水面上。" },
+        { key: "uranus", name: "天王星", en: "Uranus", r: 1.35, orbit: 28.5, period: 55,
+          color: 0x8fd8dd, label: "#3aa6b5", spin: 0.7,
+          fact: "天王星是躺着自转的行星，像一个滚着走的球，颜色是淡淡的蓝绿色。" },
+        { key: "neptune", name: "海王星", en: "Neptune", r: 1.3, orbit: 32, period: 68,
+          color: 0x3f6fe0, label: "#364fc7", spin: 0.75,
+          fact: "海王星离太阳最远，蓝得像深海。它的风是太阳系里最快的。" }
+      ];
+      var SUN_INFO = {
+        key: "sun", name: "太阳", en: "Sun", r: 3.2, isSun: true,
+        fact: "太阳是一颗恒星，自己会发光发热。太阳系绝大部分的质量都在太阳身上，它的引力拉着八大行星绕它转。"
+      };
+      var solarGroup = null, solarPlanets = [], solarByKey = {}, solarSun = null;
+      var solarMoonPivot = null, solarMoonLabel = null, solarSunGlow = null;
+
+      function solarCanvasTexture(paint) {
+        var c = document.createElement("canvas"); c.width = 256; c.height = 128;
+        paint(c.getContext("2d"), 256, 128);
+        var tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+      function paintBands(g, w, h, colors, wobble) {
+        var y = 0, i = 0;
+        while (y < h) {
+          var bh = 9 + ((i * 37) % 13);
+          g.fillStyle = colors[i % colors.length];
+          g.beginPath();
+          g.moveTo(0, y);
+          for (var x = 0; x <= w; x += 16) {
+            g.lineTo(x, y + Math.sin(x * 0.05 + i * 1.7) * (wobble || 2));
+          }
+          g.lineTo(w, y + bh + 4); g.lineTo(0, y + bh + 4);
+          g.closePath(); g.fill();
+          y += bh; i++;
+        }
+      }
+      function planetTexture(key) {
+        return solarCanvasTexture(function (g, w, h) {
+          var i, x, y, r;
+          if (key === "sun") {
+            g.fillStyle = "#ffb020"; g.fillRect(0, 0, w, h);
+            for (i = 0; i < 220; i++) {
+              g.fillStyle = i % 3 ? "rgba(255,140,0,0.35)" : "rgba(255,230,140,0.5)";
+              g.beginPath();
+              g.arc(Math.random() * w, Math.random() * h, 3 + Math.random() * 11, 0, Math.PI * 2);
+              g.fill();
+            }
+          } else if (key === "earth") {
+            g.fillStyle = "#2b7cd3"; g.fillRect(0, 0, w, h);
+            g.fillStyle = "#3fae5a";
+            for (i = 0; i < 26; i++) {
+              x = Math.random() * w; y = 22 + Math.random() * (h - 44);
+              g.beginPath();
+              g.ellipse(x, y, 12 + Math.random() * 26, 7 + Math.random() * 13,
+                Math.random() * 3, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "rgba(255,255,255,0.75)";
+            for (i = 0; i < 30; i++) {
+              g.beginPath();
+              g.ellipse(Math.random() * w, Math.random() * h,
+                14 + Math.random() * 26, 3.5 + Math.random() * 4.5, 0, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "#ffffff";
+            g.fillRect(0, 0, w, 9); g.fillRect(0, h - 9, w, 9);
+          } else if (key === "jupiter") {
+            paintBands(g, w, h, ["#e8d3ae", "#c99a68", "#f2e4c4", "#b57f52", "#e2c491"], 3);
+            g.fillStyle = "#d95f43";
+            g.beginPath(); g.ellipse(172, 80, 27, 13, 0, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = "rgba(255,240,214,0.85)"; g.lineWidth = 4;
+            g.beginPath(); g.ellipse(172, 80, 30, 15, 0, 0, Math.PI * 2); g.stroke();
+          } else if (key === "saturn") {
+            paintBands(g, w, h, ["#efe0b8", "#e0c892", "#f6ecc9", "#d9bc7e"], 2);
+          } else if (key === "venus") {
+            paintBands(g, w, h, ["#eac987", "#dfb96e", "#f4dc9f", "#e2c078"], 6);
+          } else if (key === "mercury") {
+            g.fillStyle = "#a89a8c"; g.fillRect(0, 0, w, h);
+            for (i = 0; i < 130; i++) {
+              r = 2 + Math.random() * 7;
+              g.fillStyle = i % 2 ? "rgba(120,105,90,0.55)" : "rgba(205,192,175,0.6)";
+              g.beginPath();
+              g.arc(Math.random() * w, Math.random() * h, r, 0, Math.PI * 2);
+              g.fill();
+            }
+          } else if (key === "mars") {
+            g.fillStyle = "#c65a35"; g.fillRect(0, 0, w, h);
+            g.fillStyle = "rgba(140,62,36,0.55)";
+            for (i = 0; i < 18; i++) {
+              g.beginPath();
+              g.ellipse(Math.random() * w, 30 + Math.random() * (h - 45),
+                14 + Math.random() * 30, 7 + Math.random() * 12, 0, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "#fff4e8";
+            g.fillRect(0, 0, w, 10);
+          } else if (key === "uranus") {
+            paintBands(g, w, h, ["#9fe0e4", "#84d2da", "#a9e6ea"], 1.5);
+          } else if (key === "neptune") {
+            paintBands(g, w, h, ["#2f5fd0", "#3f74e6", "#2a52b8"], 3);
+            g.fillStyle = "rgba(255,255,255,0.8)";
+            for (i = 0; i < 12; i++) {
+              g.beginPath();
+              g.ellipse(Math.random() * w, Math.random() * h,
+                16 + Math.random() * 24, 2.6 + Math.random() * 2.6, 0, 0, Math.PI * 2);
+              g.fill();
+            }
+          }
+        });
+      }
+      function makeSolarSystem() {
+        if (solarGroup) return;
+        solarGroup = new THREE.Group();
+        solarGroup.position.copy(SOLAR_C);
+        solarGroup.visible = false;
+        scene.add(solarGroup);
+
+        /* the sun at the centre, glowing */
+        var sunHolder = new THREE.Group();
+        solarGroup.add(sunHolder);
+        var sunMesh2 = new THREE.Mesh(
+          new THREE.SphereGeometry(SUN_INFO.r, 36, 24),
+          new THREE.MeshBasicMaterial({ map: planetTexture("sun") })
+        );
+        sunHolder.add(sunMesh2);
+        solarSunGlow = glowSprite("rgba(255,190,60,0.9)");
+        solarSunGlow.scale.set(17, 17, 1);
+        sunHolder.add(solarSunGlow);
+        var sunLabel = makeLabel("太阳", "#e8590c", 1.0);
+        sunLabel.position.set(0, SUN_INFO.r + 1.5, 0);
+        sunHolder.add(sunLabel);
+        var sunRing = new THREE.Mesh(
+          new THREE.TorusGeometry(SUN_INFO.r * 1.42, 0.07, 10, 56),
+          new THREE.MeshBasicMaterial({ color: 0xffd93d, transparent: true, opacity: 0.95 })
+        );
+        sunRing.rotation.x = Math.PI / 2 - 0.35;
+        sunRing.visible = false;
+        sunHolder.add(sunRing);
+        solarSun = {
+          key: "sun", name: SUN_INFO.name, en: SUN_INFO.en, r: SUN_INFO.r,
+          isSun: true, fact: SUN_INFO.fact,
+          holder: sunHolder, mesh: sunMesh2, label: sunLabel, ring: sunRing, mat: null
+        };
+        sunMesh2.userData.planet = solarSun;
+        solarByKey.sun = solarSun;
+
+        PLANET_DATA.forEach(function (data, idx) {
+          /* orbit path */
+          var orbitRing = new THREE.Mesh(
+            new THREE.RingGeometry(data.orbit - 0.035, data.orbit + 0.035, 110),
+            new THREE.MeshBasicMaterial({
+              color: 0xa9c6ff, transparent: true, opacity: 0.4,
+              side: THREE.DoubleSide, depthWrite: false
+            })
+          );
+          orbitRing.rotation.x = -Math.PI / 2;
+          solarGroup.add(orbitRing);
+
+          var holder = new THREE.Group();
+          solarGroup.add(holder);
+          var planetMat = new THREE.MeshStandardMaterial({
+            map: planetTexture(data.key), roughness: 0.75,
+            emissive: data.color, emissiveIntensity: 0.16
+          });
+          var mesh = new THREE.Mesh(
+            new THREE.SphereGeometry(data.r, 30, 22), planetMat
+          );
+          if (data.key === "earth") {
+            var tilt = new THREE.Group();
+            tilt.rotation.z = 0.41;
+            tilt.add(mesh);
+            holder.add(tilt);
+          } else {
+            holder.add(mesh);
+          }
+          var label = makeLabel(data.name, data.label, 0.82);
+          label.position.set(0, data.r + 1.05, 0);
+          holder.add(label);
+          var ring = new THREE.Mesh(
+            new THREE.TorusGeometry(data.r * 1.5, 0.045, 10, 44),
+            new THREE.MeshBasicMaterial({ color: 0xffd93d, transparent: true, opacity: 0.95 })
+          );
+          ring.rotation.x = Math.PI / 2 - 0.35;
+          ring.visible = false;
+          holder.add(ring);
+
+          if (data.key === "saturn") {
+            var satRing = new THREE.Mesh(
+              new THREE.RingGeometry(data.r * 1.38, data.r * 2.18, 72),
+              new THREE.MeshStandardMaterial({
+                color: 0xe8d9ae, roughness: 0.8, side: THREE.DoubleSide,
+                transparent: true, opacity: 0.92,
+                emissive: 0x8a7648, emissiveIntensity: 0.3
+              })
+            );
+            satRing.rotation.x = -Math.PI / 2 + 0.42;
+            holder.add(satRing);
+            var satRing2 = new THREE.Mesh(
+              new THREE.RingGeometry(data.r * 2.24, data.r * 2.5, 72),
+              new THREE.MeshStandardMaterial({
+                color: 0xd9c491, roughness: 0.85, side: THREE.DoubleSide,
+                transparent: true, opacity: 0.5,
+                emissive: 0x8a7648, emissiveIntensity: 0.25
+              })
+            );
+            satRing2.rotation.x = -Math.PI / 2 + 0.42;
+            holder.add(satRing2);
+          }
+          if (data.key === "uranus") {
+            var urRing = new THREE.Mesh(
+              new THREE.RingGeometry(data.r * 1.52, data.r * 1.78, 56),
+              new THREE.MeshStandardMaterial({
+                color: 0xcff6f8, roughness: 0.7, side: THREE.DoubleSide,
+                transparent: true, opacity: 0.65,
+                emissive: 0x5aa8b0, emissiveIntensity: 0.35
+              })
+            );
+            urRing.rotation.x = 0.22;
+            holder.add(urRing);
+          }
+          if (data.key === "earth") {
+            solarMoonPivot = new THREE.Group();
+            holder.add(solarMoonPivot);
+            var moon = new THREE.Mesh(
+              new THREE.SphereGeometry(0.28, 20, 14),
+              new THREE.MeshStandardMaterial({
+                color: 0xd9dee6, roughness: 0.9,
+                emissive: 0x9aa7b5, emissiveIntensity: 0.35
+              })
+            );
+            moon.position.set(1.95, 0.25, 0);
+            solarMoonPivot.add(moon);
+            solarMoonLabel = makeLabel("月亮", "#5a72b8", 0.55);
+            solarMoonLabel.position.set(1.95, 0.95, 0);
+            solarMoonLabel.visible = false;
+            solarMoonPivot.add(solarMoonLabel);
+          }
+
+          var planet = {
+            key: data.key, name: data.name, en: data.en, r: data.r,
+            orbit: data.orbit, period: data.period, spin: data.spin,
+            fact: data.fact, holder: holder, mesh: mesh, label: label,
+            ring: ring, mat: planetMat,
+            angle: 0.7 + idx * 2.4
+          };
+          mesh.userData.planet = planet;
+          holder.position.set(
+            Math.cos(planet.angle) * data.orbit, 0,
+            Math.sin(planet.angle) * data.orbit
+          );
+          solarPlanets.push(planet);
+          solarByKey[data.key] = planet;
+        });
+      }
+      function setSolarHighlight(planet) {
+        solarHighlight = planet || null;
+        var all = solarPlanets.slice();
+        if (solarSun) all.push(solarSun);
+        all.forEach(function (pl) {
+          var on = pl === planet;
+          if (pl.ring) pl.ring.visible = on;
+          if (pl.mat) pl.mat.emissiveIntensity = on ? 0.55 : 0.16;
+          if (pl.label) {
+            var s = pl.isSun ? (on ? 1.2 : 1.0) : (on ? 1.05 : 0.82);
+            pl.label.scale.set(2.15 * s, 1.0 * s, 1);
+          }
+        });
+        if (solarMoonLabel) {
+          solarMoonLabel.visible = !!(planet && planet.key === "earth");
+        }
+      }
+      function highlightSequence(keys, gap) {
+        keys.forEach(function (key, i) {
+          solarAfter(0.35 + i * (gap || 1.35), function () {
+            setSolarHighlight(solarByKey[key]);
+            playTone(740 + i * 130, 740 + i * 130, 0.28, "triangle", 0.09, 0);
+          });
+        });
+      }
+      function solarFly(toPos, toTarget, dur, done) {
+        var fromPos = camera.position.clone(), fromTgt = controls.target.clone();
+        tween(dur || 1.7, function (k) {
+          var e = ease(k);
+          camera.position.lerpVectors(fromPos, toPos, e);
+          controls.target.lerpVectors(fromTgt, toTarget, e);
+        }, done);
+      }
+
+      /* --- the solar lesson script: seven scenes over the town --- */
+      var SOLAR_QUIZ = [
+        {
+          q: "离太阳最近的行星是哪一颗？",
+          options: ["水星", "地球", "火星"],
+          answer: 0,
+          praise: "答对啦！水星离太阳最近，跑得最快。",
+          hint: "再想一想，排队时站在最前面的是谁呀？"
+        },
+        {
+          q: "哪一颗行星最大？",
+          options: ["地球", "木星", "金星"],
+          answer: 1,
+          praise: "答对啦！木星是行星里的大个子冠军。",
+          hint: "想一想谁能装下 1300 个地球呢？"
+        },
+        {
+          q: "地球绕太阳转一圈，要多久？",
+          options: ["一天", "一个月", "一年"],
+          answer: 2,
+          praise: "答对啦！地球绕太阳一圈，正好是一年。",
+          hint: "春夏秋冬轮一遍，就是地球绕了一圈哦。"
+        }
+      ];
+      var SCAM_INTRO = shot(19, 13, 33, 0, 17, 0);
+      var SCAM_WIDE = shot(31, 44, 45, 0, 25, 0);
+      var SCAM_WIDE2 = shot(-34, 40, 42, 0, 25, 0);
+      var SCAM_LINE = shot(-6, 42, 52, 11, 25, -8);
+      var SCAM_TOP = shot(0.1, 74, 30, 0, 25, 0);
+      var SCAM_QUIZ = shot(17, 15, 32, -1, 11, 2);
+      function followShot(key, ox, oy, oz) {
+        return { follow: key, offset: new THREE.Vector3(ox, oy, oz) };
+      }
+
+      var SOLAR_SCENES = [
+        {
+          title: "太阳系全家福",
+          steps: [
+            {
+              text: "小朋友们集合啦！天黑下来，慧慧老师带大家去看太阳系。",
+              dur: 6.5, cam: SCAM_INTRO,
+              action: function () {
+                startGather();
+                solarReveal = 0;
+                if (solarGroup) {
+                  solarGroup.visible = true;
+                  solarGroup.scale.setScalar(0.55);
+                }
+              }
+            },
+            {
+              text: "看，小镇上空出现了一个太阳系模型，中间发光的是太阳。",
+              dur: 5.8, cam: SCAM_WIDE,
+              action: function () {
+                ensureGathered();
+                setSolarHighlight(solarSun);
+              }
+            },
+            {
+              text: "八颗行星排着队，绕着太阳一圈一圈地转。",
+              dur: 5.8, cam: SCAM_WIDE2,
+              action: function () { setSolarHighlight(null); }
+            }
+          ]
+        },
+        {
+          title: "太阳是大家长",
+          steps: [
+            {
+              text: "太阳是一颗恒星，自己会发光发热，是太阳系的大家长。",
+              dur: 6.0, cam: followShot("sun", 11, 4.5, 13),
+              action: function () {
+                ensureGathered();
+                setSolarHighlight(solarSun);
+              }
+            },
+            {
+              text: "还记得物理课的重力吗？太阳的引力拉着行星，不让它们飞走。",
+              dur: 6.2, cam: SCAM_WIDE
+            },
+            {
+              text: "没有太阳的光和热，地球上就不会有生命啦。",
+              dur: 5.4, cam: SCAM_WIDE2,
+              action: function () { setSolarHighlight(null); }
+            }
+          ]
+        },
+        {
+          title: "八大行星排排队",
+          onExit: function () {
+            solarAlign = false;
+            setSolarHighlight(null);
+          },
+          steps: [
+            {
+              text: "八大行星从离太阳近到远，排队啦！",
+              dur: 6.2, cam: SCAM_LINE,
+              action: function () {
+                ensureGathered();
+                solarAlign = true;
+                setSolarHighlight(null);
+              }
+            },
+            {
+              text: "水星、金星、地球、火星，这是四颗岩石行星。",
+              dur: 7.0, cam: SCAM_LINE,
+              action: function () {
+                highlightSequence(["mercury", "venus", "earth", "mars"], 1.45);
+              }
+            },
+            {
+              text: "木星、土星、天王星、海王星，这是四颗大个子行星。",
+              dur: 7.0, cam: SCAM_LINE,
+              action: function () {
+                highlightSequence(["jupiter", "saturn", "uranus", "neptune"], 1.45);
+              }
+            },
+            {
+              text: "记住口诀：水金地火，木土天海！",
+              dur: 5.4, cam: SCAM_WIDE,
+              action: function () {
+                setSolarHighlight(null);
+                cheerRobots(true);
+              }
+            }
+          ]
+        },
+        {
+          title: "地球和月亮",
+          steps: [
+            {
+              text: "这是我们的家——地球，蓝蓝的海洋，绿绿的陆地。",
+              dur: 6.0, cam: followShot("earth", 5.5, 2.6, 6.5),
+              action: function () {
+                ensureGathered();
+                solarSpeedMul = 0.3;
+                updateSolarSpeedBtn();
+                setSolarHighlight(solarByKey.earth);
+              }
+            },
+            {
+              text: "月亮绕着地球转，地球带着月亮，一起绕太阳转。",
+              dur: 6.2, cam: followShot("earth", -6.5, 3.2, 6.0)
+            },
+            {
+              text: "地球自转一圈是一天，绕太阳一圈是一年，365 天。",
+              dur: 6.4, cam: SCAM_WIDE,
+              action: function () {
+                solarSpeedMul = 1;
+                updateSolarSpeedBtn();
+                setSolarHighlight(null);
+              }
+            }
+          ]
+        },
+        {
+          title: "行星明星秀",
+          steps: [
+            {
+              text: "木星是最大的行星，大红斑是一场大风暴。",
+              dur: 6.0, cam: followShot("jupiter", 8, 3.5, 9.5),
+              action: function () {
+                ensureGathered();
+                solarSpeedMul = 0.3;
+                updateSolarSpeedBtn();
+                setSolarHighlight(solarByKey.jupiter);
+              }
+            },
+            {
+              text: "土星戴着最漂亮的光环，光环是冰块和碎石组成的。",
+              dur: 6.2, cam: followShot("saturn", 9, 4, 10.5),
+              action: function () { setSolarHighlight(solarByKey.saturn); }
+            },
+            {
+              text: "火星红红的，金星最热，海王星的风最快。",
+              dur: 6.8, cam: SCAM_WIDE2,
+              action: function () {
+                solarSpeedMul = 1;
+                updateSolarSpeedBtn();
+                highlightSequence(["mars", "venus", "neptune"], 1.7);
+              }
+            }
+          ]
+        },
+        {
+          title: "行星赛跑",
+          onExit: function () {
+            solarSpeedMul = 1;
+            updateSolarSpeedBtn();
+            setSolarHighlight(null);
+          },
+          steps: [
+            {
+              text: "行星赛跑开始！离太阳近的跑得快，远的跑得慢。",
+              dur: 6.0, cam: SCAM_TOP,
+              action: function () {
+                ensureGathered();
+                solarSpeedMul = 3;
+                updateSolarSpeedBtn();
+                setSolarHighlight(null);
+                playCheer();
+              }
+            },
+            {
+              text: "看水星，嗖嗖嗖，已经绕了好几圈啦！",
+              dur: 5.6, cam: SCAM_WIDE,
+              action: function () { setSolarHighlight(solarByKey.mercury); }
+            },
+            {
+              text: "海王星最远，一圈要走好久好久，慢慢来。",
+              dur: 5.8, cam: SCAM_WIDE2,
+              action: function () { setSolarHighlight(solarByKey.neptune); }
+            }
+          ]
+        },
+        {
+          title: "小测验",
+          steps: [
+            {
+              text: "最后来玩小测验，答对有星星庆祝哦！",
+              dur: 4.8, cam: SCAM_QUIZ,
+              action: function () {
+                ensureGathered();
+                setSolarHighlight(null);
+                solarQuizIdx = 0;
+                cheerRobots(false);
+              }
+            },
+            {
+              text: "选一选，答案是哪个呢？",
+              dur: 4, cam: SCAM_QUIZ, wait: true, quiz: true,
+              action: function () { showSolarQuizQuestion(0); }
+            },
+            {
+              text: "今天我们认识了太阳和八大行星：水金地火，木土天海！",
+              dur: 7.2, cam: SCAM_WIDE, finish: true,
+              action: function () {
+                spawnConfetti(EXP.x, 3.2, EXP.z, 1.35);
+                cheerRobots(true);
+              }
+            },
+            {
+              text: "点一点任意行星，听听它的秘密。点录制按钮，还能拍下来分享哦！",
+              dur: 6, cam: SCAM_WIDE2, wait: true, finish: true, free: true
+            }
+          ]
+        }
+      ];
+
+      /* --- solar lesson flow control --- */
+      function updateSolarProgress() {
+        var scene = SOLAR_SCENES[solarSceneIdx];
+        solarProgressText.innerHTML = "第 <b>" + (solarSceneIdx + 1) + "</b> 幕 / 共 " +
+          SOLAR_SCENES.length + " 幕 · " + scene.title;
+        for (var i = 0; i < solarSegments.children.length; i++) {
+          solarSegments.children[i].className =
+            i < solarSceneIdx ? "done" : (i === solarSceneIdx ? "now" : "");
+        }
+      }
+      function startSolarStep() {
+        var step = SOLAR_SCENES[solarSceneIdx].steps[solarStepIdx];
+        solarGen++;
+        solarStepT = 0;
+        solarTimers = [];
+        solarWaiting = !!step.wait;
+        solarFreeExplore = !!step.free;
+        solarQuiz.classList.toggle("show", !!step.quiz);
+        solarFinishBtn.classList.toggle("show", !!step.finish);
+        planetCard.classList.remove("show");
+        setSolarSubtitle(step.text);
+        solarFollow = null;
+        if (step.cam) {
+          var portraitView = window.innerWidth < window.innerHeight;
+          if (step.cam.follow) {
+            var pl = solarByKey[step.cam.follow];
+            var wp = new THREE.Vector3();
+            pl.holder.getWorldPosition(wp);
+            var offset = step.cam.offset.clone();
+            if (portraitView) offset.multiplyScalar(1.3);
+            var gen = solarGen;
+            solarFly(wp.clone().add(offset), wp, 1.7, function () {
+              if (solarActive && gen === solarGen) {
+                solarFollow = pl;
+                pl.holder.getWorldPosition(solarFollowPos);
+              }
+            });
+          } else {
+            var camPos = step.cam.pos;
+            if (portraitView) {
+              camPos = step.cam.target.clone()
+                .add(step.cam.pos.clone().sub(step.cam.target).multiplyScalar(1.35));
+            }
+            solarFly(camPos, step.cam.target, 1.7);
+          }
+        }
+        if (step.action) step.action();
+      }
+      function goToSolarScene(idx) {
+        if (idx >= SOLAR_SCENES.length) { exitSolar(true); return; }
+        solarSceneIdx = idx;
+        solarStepIdx = 0;
+        updateSolarProgress();
+        startSolarStep();
+      }
+      function leaveSolarScene() {
+        var scene = SOLAR_SCENES[solarSceneIdx];
+        if (scene && scene.onExit) scene.onExit();
+      }
+      function goNextSolarStep() {
+        if (!solarActive) return;
+        stopSpeech();
+        solarStepIdx++;
+        if (solarStepIdx >= SOLAR_SCENES[solarSceneIdx].steps.length) {
+          leaveSolarScene();
+          goToSolarScene(solarSceneIdx + 1);
+        } else {
+          startSolarStep();
+        }
+      }
+      function skipSolar() {
+        if (!solarActive) return;
+        if (solarPaused) setSolarPaused(false);
+        stopSpeech();
+        solarTimers = [];
+        ensureGathered();
+        if (solarSceneIdx === SOLAR_SCENES.length - 1 && solarStepIdx < 2) {
+          solarStepIdx = 2;
+          startSolarStep();
+          return;
+        }
+        leaveSolarScene();
+        goToSolarScene(solarSceneIdx + 1);
+      }
+      function setSolarPaused(paused) {
+        solarPaused = paused;
+        updateSolarPauseBtn();
+        if (window.speechSynthesis) {
+          try {
+            if (paused) window.speechSynthesis.pause();
+            else window.speechSynthesis.resume();
+          } catch (err) { /* subtitles carry on */ }
+        }
+      }
+      function showSolarQuizQuestion(idx) {
+        solarQuizIdx = idx;
+        solarQuizLocked = false;
+        var item = SOLAR_QUIZ[idx];
+        solarQuizTag.textContent = "小测验 · 第 " + (idx + 1) + " 题 / 共 " + SOLAR_QUIZ.length + " 题";
+        solarQuizQ.textContent = item.q;
+        solarQuizFeedback.textContent = "";
+        solarQuizOpts.innerHTML = "";
+        item.options.forEach(function (text, choice) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "solarQuizOpt";
+          btn.textContent = text;
+          btn.addEventListener("click", function () { answerSolarQuiz(choice, btn); });
+          solarQuizOpts.appendChild(btn);
+        });
+        solarQuiz.classList.add("show");
+        setSolarSubtitle(item.q);
+      }
+      function answerSolarQuiz(choice, btn) {
+        if (!solarActive || solarQuizLocked || solarPaused) return;
+        var item = SOLAR_QUIZ[solarQuizIdx];
+        if (choice === item.answer) {
+          solarQuizLocked = true;
+          btn.classList.add("correct");
+          Array.prototype.forEach.call(solarQuizOpts.children, function (b) { b.disabled = true; });
+          solarQuizFeedback.innerHTML = '<span class="stars">★★★</span> ' + item.praise;
+          setSolarSubtitle(item.praise);
+          playCheer();
+          spawnConfetti(EXP.x, 3.0, EXP.z, 1.15);
+          cheerRobots(false);
+          solarAfter(2.3, function () {
+            if (solarQuizIdx + 1 < SOLAR_QUIZ.length) showSolarQuizQuestion(solarQuizIdx + 1);
+            else goNextSolarStep();
+          });
+        } else {
+          btn.classList.add("wrong");
+          btn.disabled = true;
+          solarQuizFeedback.textContent = item.hint;
+          setSolarSubtitle(item.hint);
+          playGentleNo();
+          teacherRobot.hopPower = 4.2;
+          teacherRobot.hopDelay = 0.05;
+        }
+      }
+      function startSolar() {
+        if (solarActive || lessonActive || matchActive || paradeActive) return;
+        finishReturnInstant();
+        finishMatchReturnInstant();
+        finishParadeReturnInstant();
+        initAudio();
+        closeCardSilent();
+        followRobot = null;
+        updateFollowBtn();
+        selRing.visible = false;
+        makeSolarSystem();
+        solarSaved = {
+          cam: camera.position.clone(),
+          tgt: controls.target.clone(),
+          autoRotate: controls.autoRotate,
+          freeProps: parkFreeProps()
+        };
+        controls.autoRotate = false;
+        controls.enabled = false;
+        /* same plaza audience as the physics lesson */
+        lessonParticipants = lessonStageSpots().map(function (spot) {
+          var robot = spot.robot;
+          var entry = {
+            robot: robot,
+            pos: robot.group.position.clone(),
+            yaw: robot.yaw,
+            homeYaw: robot.homeYaw,
+            mode: robot.mode,
+            target: robot.target.clone(),
+            idle: robot.idle
+          };
+          robot.mode = "stationary";
+          robot.idle = 0;
+          robot.trickT = -1;
+          robot.hopDelay = -1;
+          return entry;
+        });
+        solarSpeedMul = 1;
+        solarAlign = false;
+        solarFreeExplore = false;
+        solarFollow = null;
+        updateSolarSpeedBtn();
+        setSolarHighlight(null);
+        if (solarGroup) solarGroup.visible = false;
+        /* night falls so the planets shine; restored on exit */
+        nightTarget = 1;
+        if (audioCtx && musicFilter) {
+          var mt = audioCtx.currentTime;
+          musicFilter.frequency.cancelScheduledValues(mt);
+          musicFilter.frequency.linearRampToValueAtTime(1500, mt + 1.6);
+        }
+        if (!solarSegments.children.length) {
+          for (var i = 0; i < SOLAR_SCENES.length; i++) {
+            solarSegments.appendChild(document.createElement("span"));
+          }
+        }
+        solarActive = true;
+        solarPaused = false;
+        updateSolarPauseBtn();
+        document.body.classList.add("solar-on");
+        solarUI.classList.add("show");
+        solarQuiz.classList.remove("show");
+        solarFinishBtn.classList.remove("show");
+        planetCard.classList.remove("show");
+        goToSolarScene(0);
+      }
+      function exitSolar(completed) {
+        if (!solarActive) return;
+        stopSpeech();
+        solarTimers = [];
+        solarGen++;
+        solarAlign = false;
+        solarFreeExplore = false;
+        solarFollow = null;
+        setSolarHighlight(null);
+        if (solarGroup) solarGroup.visible = false;
+        lessonGather = null;
+        solarActive = false;
+        solarPaused = false;
+        solarWaiting = false;
+        updateSolarPauseBtn();
+        document.body.classList.remove("solar-on");
+        solarUI.classList.remove("show");
+        solarQuiz.classList.remove("show");
+        solarFinishBtn.classList.remove("show");
+        planetCard.classList.remove("show");
+        nightTarget = isNight ? 1 : 0;
+        if (audioCtx && musicFilter) {
+          var mt = audioCtx.currentTime;
+          musicFilter.frequency.cancelScheduledValues(mt);
+          musicFilter.frequency.linearRampToValueAtTime(isNight ? 1500 : 5200, mt + 1.6);
+        }
+        var saved = solarSaved;
+        solarSaved = null;
+        controls.enabled = true;
+        if (saved) {
+          controls.autoRotate = saved.autoRotate;
+          restoreFreeProps(saved.freeProps);
+        }
+        returnRobotsHome();
+        if (completed) {
+          flyCamera(CAM_WIDE.pos, CAM_WIDE.target, 1.7);
+          toast("太阳系课完成啦，点录制影片分享给朋友吧");
+        } else {
+          if (saved) flyCamera(saved.cam, saved.tgt, 1.4);
+          toast("退出太阳系课，自由玩耍啦");
+        }
+      }
+      solarBtn.addEventListener("click", startSolar);
+      solarPauseBtn.addEventListener("click", function () { setSolarPaused(!solarPaused); });
+      solarSpeedBtn.addEventListener("click", function () {
+        solarSpeedMul = solarSpeedMul > 1 ? 1 : 3;
+        updateSolarSpeedBtn();
+        toast(solarSpeedMul > 1 ? "行星加速转起来啦" : "行星恢复正常速度");
+      });
+      solarNextBtn.addEventListener("click", skipSolar);
+      solarExitBtn.addEventListener("click", function () { exitSolar(false); });
+      solarFinishBtn.addEventListener("click", function () { exitSolar(true); });
+      solarRecBtn.addEventListener("click", function () { recordBtn.click(); });
+      document.getElementById("planetCloseBtn").addEventListener("click", function () {
+        planetCard.classList.remove("show");
+      });
+
+      /* tap a planet (or the sun) to hear its secret */
+      var solarRaycaster = new THREE.Raycaster();
+      var solarDownX = 0, solarDownY = 0, solarDownT = 0;
+      renderer.domElement.addEventListener("pointerdown", function (e) {
+        solarDownX = e.clientX; solarDownY = e.clientY;
+        solarDownT = performance.now();
+      });
+      renderer.domElement.addEventListener("pointerup", function (e) {
+        if (!solarActive || solarPaused || !solarGroup || !solarGroup.visible) return;
+        var dx = e.clientX - solarDownX, dy = e.clientY - solarDownY;
+        if (dx * dx + dy * dy > 64 || performance.now() - solarDownT > 450) return;
+        var ndc = new THREE.Vector2(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        solarRaycaster.setFromCamera(ndc, camera);
+        var meshes = solarPlanets.map(function (p) { return p.mesh; });
+        if (solarSun) meshes.push(solarSun.mesh);
+        var hits = solarRaycaster.intersectObjects(meshes, false);
+        if (!hits.length || !hits[0].object.userData.planet) return;
+        var planet = hits[0].object.userData.planet;
+        setSolarHighlight(planet);
+        document.getElementById("planetName").textContent = planet.name;
+        document.getElementById("planetEn").textContent = planet.en;
+        document.getElementById("planetFact").textContent = planet.fact;
+        planetCard.classList.add("show");
+        setSolarSubtitle(planet.name + "：" + planet.fact);
+        playTone(880, 1320, 0.3, "triangle", 0.09, 0);
+        if (solarFreeExplore) {
+          var wp = new THREE.Vector3();
+          planet.holder.getWorldPosition(wp);
+          var dir = camera.position.clone().sub(wp);
+          if (dir.lengthSq() < 0.01) dir.set(1, 0.4, 1);
+          dir.normalize();
+          var dist = planet.isSun ? 17 : Math.max(8.5, planet.r * 5.2);
+          var dest = wp.clone().add(dir.multiplyScalar(dist));
+          dest.y += planet.r * 1.1;
+          var gen = solarGen;
+          solarFollow = null;
+          solarFly(dest, wp, 1.5, function () {
+            if (solarActive && gen === solarGen) {
+              solarFollow = planet;
+              planet.holder.getWorldPosition(solarFollowPos);
+            }
+          });
+        }
+      });
+
+      function updateSolar(dt, time) {
+        updateGather(dt);
+        if (solarTimers.length) {
+          var due = solarTimers.slice();
+          solarTimers = solarTimers.filter(function (timer) {
+            timer.t -= dt;
+            return timer.t > 0;
+          });
+          for (var i = 0; i < due.length; i++) {
+            if (due[i].t <= 0 && due[i].gen === solarGen && solarActive) due[i].fn();
+            if (!solarActive) return;
+          }
+        }
+        if (!solarWaiting && solarActive) {
+          solarStepT += dt;
+          var step = SOLAR_SCENES[solarSceneIdx].steps[solarStepIdx];
+          if (step && solarStepT >= step.dur &&
+              (speechDone || solarStepT >= step.dur + 4.5)) {
+            goNextSolarStep();
+            if (!solarActive) return;
+          }
+        }
+        if (solarGroup && solarGroup.visible) {
+          if (solarReveal < 1) {
+            solarReveal = Math.min(1, solarReveal + dt / 1.6);
+            solarGroup.scale.setScalar(0.55 + 0.45 * ease(solarReveal));
+          }
+          solarPlanets.forEach(function (pl, idx) {
+            if (solarAlign) {
+              var target = -0.6 + idx * 0.015;
+              var d = (target - pl.angle) % (Math.PI * 2);
+              if (d > Math.PI) d -= Math.PI * 2;
+              if (d < -Math.PI) d += Math.PI * 2;
+              pl.angle += d * Math.min(1, dt * 1.1);
+            } else {
+              pl.angle += dt * solarSpeedMul * (Math.PI * 2 / pl.period);
+            }
+            pl.holder.position.set(
+              Math.cos(pl.angle) * pl.orbit,
+              Math.sin(time * 0.7 + idx * 1.3) * 0.12,
+              Math.sin(pl.angle) * pl.orbit
+            );
+            pl.mesh.rotation.y += dt * pl.spin * (0.4 + solarSpeedMul * 0.6);
+          });
+          if (solarSun) solarSun.mesh.rotation.y += dt * 0.05;
+          if (solarSunGlow) {
+            var glowS = 17 + Math.sin(time * 2.2) * 0.9 +
+              (solarHighlight === solarSun ? 2.2 : 0);
+            solarSunGlow.scale.set(glowS, glowS, 1);
+          }
+          if (solarMoonPivot) {
+            solarMoonPivot.rotation.y += dt * 1.5 * Math.max(0.35, solarSpeedMul);
+          }
+          if (solarHighlight && solarHighlight.ring) {
+            var pulse = 1 + Math.sin(time * 4.2) * 0.07;
+            solarHighlight.ring.scale.setScalar(pulse);
+          }
+        }
+        if (solarFollow) {
+          var wp = new THREE.Vector3();
+          solarFollow.holder.getWorldPosition(wp);
+          camera.position.add(wp.clone().sub(solarFollowPos));
+          controls.target.copy(wp);
+          solarFollowPos.copy(wp);
+        }
+      }
+
       /* ---------- volleyball match: 3 versus 3 on the sports field ---------- */
       var matchActive = false, matchPaused = false, matchSlow = false;
       var matchPhase = "idle", matchPhaseT = 0;
@@ -4885,7 +6057,7 @@
         diffDescEl.textContent = diff().desc;
       }
       function openLineup() {
-        if (matchActive || lessonActive || paradeActive) return;
+        if (matchActive || lessonActive || paradeActive || solarActive) return;
         initAudio();
         renderLineup();
         lineupShade.classList.add("show");
@@ -5188,7 +6360,7 @@
       }
 
       function startMatch() {
-        if (matchActive || lessonActive || paradeActive) return;
+        if (matchActive || lessonActive || paradeActive || solarActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -7442,7 +8614,7 @@
         });
       }
       function startParade() {
-        if (paradeActive || lessonActive || matchActive) return;
+        if (paradeActive || lessonActive || matchActive || solarActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -8120,6 +9292,7 @@
         governQuality(nowMs);
         var dt = Math.min(rawDt, 0.05);
         if (lessonActive && lessonPaused) dt = 0; /* pause freezes the whole stage */
+        if (solarActive && solarPaused) dt = 0;
         if (paradeActive && paradePaused) dt = 0;
         if (matchActive && matchPaused) dt = 0;
         else if (matchActive && matchSlow) dt *= 0.42; /* slow motion replay */
@@ -8145,7 +9318,7 @@
 
         /* lesson beat: teacher waves the pointer, students hop */
         var lessonPhaseNow = time % 6.5;
-        if (!lessonActive && !paradeActive && lessonPhaseNow > 4.55 && animate.lastLessonPhase <= 4.55) {
+        if (!lessonActive && !solarActive && !paradeActive && lessonPhaseNow > 4.55 && animate.lastLessonPhase <= 4.55) {
           studentRobots.forEach(function (s, idx) { s.hopDelay = 0.12 + idx * 0.17; });
           playSchoolBell();
         }
@@ -8182,6 +9355,7 @@
 
         /* guided physics lesson: staging, subtitles, quiz, effects */
         if (lessonActive) updateLesson(dt, time);
+        if (solarActive) updateSolar(dt, time);
         /* volleyball match: rally AI, scoring, commentary, camera */
         updateMatch(dt, time);
         /* new year parade: formation, lights, countdown, fireworks */
@@ -8281,7 +9455,7 @@
         var tg = controls.target;
         var tr = Math.hypot(tg.x, tg.z);
         if (tr > 52) { tg.x *= 52 / tr; tg.z *= 52 / tr; }
-        tg.y = Math.max(0.4, Math.min(16, tg.y));
+        tg.y = Math.max(0.4, Math.min(solarActive ? 42 : 16, tg.y));
 
         controls.update();
         renderer.render(scene, camera);
@@ -8297,7 +9471,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，点跨年巡游看灯光倒计时，或去上物理课、打排球"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，点太阳系课看八大行星，或去上物理课、打排球"); }, 700);
     }
     })();
     </script>
