@@ -352,6 +352,125 @@
       }
       #planetCloseBtn:active { transform: scale(.96); }
 
+      /* ---------- picture book story house mode ---------- */
+      #storyBtn {
+        background: linear-gradient(135deg, #ff6b9d, #ff922b 58%, #ffd93d); color: #fff;
+        font-size: 16px; padding: 10px 20px; min-height: 48px;
+        box-shadow: 0 6px 20px rgba(255,107,157,.5);
+      }
+      #storyBtn svg * { stroke: #fff; }
+      body.story-on #controls, body.story-on #places, body.story-on #titleCard { display: none; }
+      #storyUI { display: none; }
+      #storyUI.show { display: block; }
+      #storyTop {
+        position: fixed; z-index: 20; left: 10px; right: 10px;
+        top: max(10px, env(safe-area-inset-top));
+        display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+        pointer-events: none;
+      }
+      #storyProgress {
+        padding: 9px 14px 11px; pointer-events: auto; max-width: 54vw;
+        background: rgba(255,248,238,.94);
+      }
+      #storyProgress .lpLine { font-size: 14px; font-weight: 700; color: #23405a; white-space: nowrap; }
+      #storyProgress .lpLine b { color: #e8590c; }
+      #storyProgress .wordLine { font-size: 12.5px; font-weight: 700; color: #9775fa; margin-top: 3px; }
+      #storyProgress .wordLine .stars { color: #ffb020; letter-spacing: .12em; }
+      #storySegments { display: flex; gap: 4px; margin-top: 7px; }
+      #storySegments span {
+        width: 23px; height: 7px; border-radius: 99px; background: #f3ddc8;
+        transition: background .3s ease;
+      }
+      #storySegments span.done { background: #2fbf9b; }
+      #storySegments span.now { background: #ff6b9d; }
+      #storyBtns { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end; }
+      .storyCtl {
+        appearance: none; border: 0; cursor: pointer; min-height: 42px; padding: 8px 13px;
+        border-radius: 999px; background: rgba(255,255,255,.94); color: #23405a;
+        font: 700 14px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        box-shadow: 0 4px 16px rgba(35,80,120,.25);
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: transform .12s ease, background .2s ease, color .2s ease;
+      }
+      .storyCtl:active { transform: scale(.94); }
+      .storyCtl svg { width: 16px; height: 16px; flex: none; }
+      .storyCtl.on { background: #23405a; color: #fff; }
+      .storyCtl.on svg * { stroke: #fff; }
+      .storyCtl.rec { background: #ff5252; color: #fff; }
+      #storyExitBtn { background: #23405a; color: #fff; }
+      #storyExitBtn svg * { stroke: #fff; }
+      #storyBottom {
+        position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(94vw, 780px);
+        display: flex; flex-direction: column; gap: 10px; align-items: stretch;
+      }
+      #storySubtitle {
+        background: rgba(255,248,238,.96); color: #23405a; border-radius: 20px;
+        padding: 13px 20px 15px; text-align: center;
+        box-shadow: 0 8px 28px rgba(120,70,20,.35); backdrop-filter: blur(6px);
+        border: 3px solid #ffd8a8;
+      }
+      #storySubtitle .speaker {
+        display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em;
+        color: #e8590c; margin-bottom: 4px;
+      }
+      #storySubtitleZh {
+        display: block; font-size: clamp(20px, 4.8vw, 28px); font-weight: 700; line-height: 1.45;
+      }
+      #storySubtitleEn {
+        display: block; font-size: clamp(15px, 3.6vw, 20px); font-weight: 600;
+        line-height: 1.4; color: #9775fa; margin-top: 3px;
+      }
+      #storyWordRow { display: none; margin-top: 10px; }
+      #storyWordRow.show { display: block; }
+      #storyWordChip {
+        appearance: none; cursor: pointer; min-height: 46px; padding: 8px 20px;
+        border-radius: 999px; border: 3px dashed #ff922b; background: #fff6e0;
+        color: #23405a; display: inline-flex; align-items: center; gap: 9px;
+        font: 700 17px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        box-shadow: 0 4px 14px rgba(255,146,43,.35);
+        transition: transform .12s ease, background .2s ease;
+      }
+      #storyWordChip:active { transform: scale(.95); }
+      #storyWordChip .enWord { font-size: 21px; font-weight: 800; color: #e8590c; letter-spacing: .02em; }
+      #storyWordChip svg { width: 19px; height: 19px; flex: none; }
+      #storyWordChip.pop { animation: storyWordPop .45s ease; }
+      @keyframes storyWordPop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.13) rotate(-1.5deg); }
+        100% { transform: scale(1); }
+      }
+      #storyQuiz { display: none; padding: 16px 18px 14px; text-align: center; }
+      #storyQuiz.show { display: block; animation: cardInM .3s ease; }
+      #storyQuiz .quizTag {
+        display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+        background: #ff6b9d; border-radius: 999px; padding: 3px 12px; letter-spacing: .08em;
+      }
+      #storyQuizQ { margin: 9px 0 13px; font-size: clamp(19px, 4.4vw, 24px); font-weight: 700; color: #23405a; line-height: 1.4; }
+      #storyQuizOpts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .storyQuizOpt {
+        appearance: none; cursor: pointer; min-height: 54px; padding: 10px 16px;
+        border-radius: 16px; border: 3px solid #f3ddc8; background: #fff8ee; color: #23405a;
+        font: 700 18px/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+        transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      }
+      .storyQuizOpt:active { transform: scale(.97); }
+      .storyQuizOpt.correct { background: #d3f9e5; border-color: #2fbf9b; color: #087f5b; }
+      .storyQuizOpt.wrong { background: #ffe3e3; border-color: #ffa8a8; color: #c92a2a; animation: quizShake .4s ease; }
+      .storyQuizOpt:disabled { cursor: default; opacity: .85; }
+      #storyQuizFeedback { min-height: 26px; margin-top: 10px; font-size: 17px; font-weight: 700; color: #e8590c; }
+      #storyQuizFeedback .stars { color: #ffb020; letter-spacing: .3em; }
+      #storyFinishBtn {
+        display: none; appearance: none; border: 0; cursor: pointer;
+        min-height: 54px; padding: 12px 34px; border-radius: 999px; color: #fff;
+        font: 700 19px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: linear-gradient(135deg, #ff6b9d, #ff922b);
+        box-shadow: 0 6px 20px rgba(255,107,157,.5); align-self: center;
+      }
+      #storyFinishBtn.show { display: block; animation: cardInM .3s ease; }
+      #storyFinishBtn:active { transform: scale(.96); }
+
       /* ---------- volleyball match mode ---------- */
       #matchBtn {
         background: linear-gradient(135deg, #1971c2, #2fbf9b); color: #fff;
@@ -611,6 +730,8 @@
         .paradeQuizOpt { min-height: 62px; }
         #solarQuizOpts { grid-template-columns: repeat(3, 1fr); }
         .solarQuizOpt { min-height: 64px; }
+        #storyQuizOpts { grid-template-columns: repeat(3, 1fr); }
+        .storyQuizOpt { min-height: 64px; }
       }
 
       @media (max-width: 640px) {
@@ -684,9 +805,23 @@
         #planetCard.show { animation: cardInM .3s ease; }
         #planetCard h2 { font-size: 26px; }
         #planetFact { font-size: 15px; margin-bottom: 10px; }
+        #placeStory { grid-column: span 2; }
+        #storyBtn { font-size: 15px; padding: 10px 16px; }
+        #storyProgress { padding: 8px 11px 9px; max-width: 44vw; }
+        #storyProgress .lpLine { font-size: 12.5px; white-space: normal; line-height: 1.35; }
+        #storyProgress { max-width: 50vw; }
+        #storyProgress .wordLine { font-size: 11px; white-space: nowrap; }
+        #storyProgress .wordLine .stars { font-size: 10.5px; letter-spacing: .02em; }
+        #storySegments span { width: 15px; }
+        .storyCtl { padding: 8px 10px; font-size: 13px; min-height: 40px; }
+        #storySubtitle { padding: 11px 15px 13px; border-radius: 17px; }
+        #storyWordChip { min-height: 44px; padding: 7px 16px; font-size: 15px; }
+        #storyWordChip .enWord { font-size: 19px; }
+        #storyQuiz { padding: 13px 14px 11px; }
+        .storyQuizOpt { min-height: 50px; font-size: 17px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong { animation: none; }
+        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop { animation: none; }
         #card, #toast, .ctl, #lessonSegments span { transition: none; }
       }
     </style>
@@ -705,6 +840,7 @@
       <button class="placeBtn" id="placeSchool" type="button"></button>
       <button class="placeBtn" id="placeHospital" type="button"></button>
       <button class="placeBtn" id="placeField" type="button"></button>
+      <button class="placeBtn" id="placeStory" type="button"></button>
     </nav>
 
     <div id="recChip" class="plate"></div>
@@ -723,6 +859,7 @@
     <div id="controls">
       <button class="ctl" id="lessonBtn" type="button"></button>
       <button class="ctl" id="solarBtn" type="button"></button>
+      <button class="ctl" id="storyBtn" type="button"></button>
       <button class="ctl" id="matchBtn" type="button"></button>
       <button class="ctl" id="paradeBtn" type="button"></button>
       <button class="ctl" id="dayNightBtn" type="button"></button>
@@ -786,6 +923,40 @@
         <div id="solarSubtitle">
           <span class="speaker">慧慧老师 · 太阳系课</span>
           <span id="solarSubtitleText"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="storyUI" aria-live="polite">
+      <div id="storyTop">
+        <div id="storyProgress" class="plate">
+          <div class="lpLine" id="storyProgressText">第 1 页 / 共 7 页</div>
+          <div id="storySegments"></div>
+          <div class="wordLine" id="storyWordCount">单词卡 <span class="stars">☆☆☆☆☆☆☆☆☆☆</span> 0/10</div>
+        </div>
+        <div id="storyBtns">
+          <button class="storyCtl" id="storyPauseBtn" type="button"></button>
+          <button class="storyCtl" id="storyNextBtn" type="button"></button>
+          <button class="storyCtl" id="storyRecBtn" type="button"></button>
+          <button class="storyCtl" id="storySoundBtn" type="button"></button>
+          <button class="storyCtl" id="storyExitBtn" type="button"></button>
+        </div>
+      </div>
+      <div id="storyBottom">
+        <div id="storyQuiz" class="plate">
+          <span class="quizTag" id="storyQuizTag">单词小测验</span>
+          <p id="storyQuizQ"></p>
+          <div id="storyQuizOpts"></div>
+          <div id="storyQuizFeedback"></div>
+        </div>
+        <button id="storyFinishBtn" type="button">完成故事</button>
+        <div id="storySubtitle">
+          <span class="speaker">慧慧老师 · 绘本故事屋</span>
+          <span id="storySubtitleZh"></span>
+          <span id="storySubtitleEn"></span>
+          <div id="storyWordRow">
+            <button id="storyWordChip" type="button"></button>
+          </div>
         </div>
       </div>
     </div>
@@ -970,6 +1141,7 @@
         camera: '<svg viewBox="0 0 24 24" fill="none" stroke="#dbe9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>',
         clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9.5 2.8h5M12 2.8V5"/></svg>',
         planet: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="5.2"/><path d="M3.2 15.6c-1 .5-1.4 1.2-1 1.9.8 1.5 6 1.3 11.6-1.2 5.6-2.5 9.4-6 8.6-7.5-.4-.7-1.6-.9-3.2-.4"/><circle cx="10.4" cy="10.6" r="0.7" fill="#ffffff"/></svg>',
+        book: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.2 4.8 7.4 4.2 4 4.6v13.2c3.4-.4 6.2.2 8 1.9 1.8-1.7 4.6-2.3 8-1.9V4.6c-3.4-.4-6.2.2-8 1.9z"/><path d="M12 6.5v13.2"/></svg>',
         quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="#9775fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18.5h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.6-1.1 1.3-1.3 2.2h-4.6c-.2-.9-.6-1.6-1.3-2.2A6 6 0 0 1 12 3z"/></svg>'
       };
 
@@ -1414,7 +1586,7 @@
         return t;
       }
       var treeSpots = [[-13, -11], [12.5, -12], [-17, 6], [18, 8], [-9, 17], [10, 18], [-24, -16], [25, -18],
-        [-27, 15], [28, 16], [-15, -24], [16, -25], [-6, 27], [22, 26], [-24, 25], [-36, -13], [36, -14]];
+        [-29.8, 9.8], [28, 16], [-15, -24], [16, -25], [-6, 27], [22, 26], [-24, 25], [-36, -13], [36, -14]];
       treeSpots.forEach(function (s) { makeTree(s[0], s[1], 0.9 + Math.random() * 0.7); });
 
       var clouds = [];
@@ -2030,6 +2202,808 @@
       heartGroup.add(heartTip);
       heartGroup.position.set(26.1, 3.85, -4.6);
       scene.add(heartGroup);
+
+      /* ---------- picture book story house (southwest of the school) ---------- */
+      var STORY_POS = new THREE.Vector3(-33.5, 0, 16);
+      var storyTapTargets = [];
+      var storyBulbMats = [];
+      var storyRibbon = null;
+      var storyBookGroup = null;
+      var storyPageCanvasL = document.createElement("canvas");
+      var storyPageCanvasR = document.createElement("canvas");
+      storyPageCanvasL.width = storyPageCanvasR.width = 512;
+      storyPageCanvasL.height = storyPageCanvasR.height = 680;
+      var storyPageTexL = new THREE.CanvasTexture(storyPageCanvasL);
+      var storyPageTexR = new THREE.CanvasTexture(storyPageCanvasR);
+      storyPageTexL.colorSpace = THREE.SRGBColorSpace;
+      storyPageTexR.colorSpace = THREE.SRGBColorSpace;
+      storyPageTexL.anisotropy = 4;
+      storyPageTexR.anisotropy = 4;
+      var storyFlipPivot = null, storyFlipMesh = null;
+      var storyFlip = { t: 1, dur: 0.85, idx: -1, swapped: true };
+
+      /* each spread of the big book: illustration on the left,
+         the page title and its key English word on the right */
+      var STORY_PAGE_INFO = [
+        { zh: "故事开始", en: "The Story Begins", word: "book", wordZh: "绘本", art: "house" },
+        { zh: "乌龟和兔子", en: "The Turtle and the Rabbit", word: "turtle", wordZh: "乌龟", art: "friends" },
+        { zh: "比赛开始", en: "Ready, Set, Go!", word: "run", wordZh: "跑", art: "race" },
+        { zh: "兔子睡着了", en: "The Rabbit Sleeps", word: "sleep", wordZh: "睡觉", art: "sleep" },
+        { zh: "乌龟不停下", en: "Keep Going", word: "walk", wordZh: "走", art: "walk" },
+        { zh: "乌龟赢啦", en: "The Turtle Wins", word: "win", wordZh: "赢", art: "win" },
+        { zh: "单词小测验", en: "Word Quiz", word: "star", wordZh: "星星", art: "quiz" }
+      ];
+      function storyArtSun(g, x, y, r) {
+        g.strokeStyle = "#ffb020"; g.lineWidth = 9; g.lineCap = "round";
+        for (var i = 0; i < 8; i++) {
+          var a = i / 8 * Math.PI * 2;
+          g.beginPath();
+          g.moveTo(x + Math.cos(a) * (r + 8), y + Math.sin(a) * (r + 8));
+          g.lineTo(x + Math.cos(a) * (r + 30), y + Math.sin(a) * (r + 30));
+          g.stroke();
+        }
+        g.fillStyle = "#ffd93d";
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#e8590c";
+        g.beginPath(); g.arc(x - r * 0.35, y - r * 0.12, 5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(x + r * 0.35, y - r * 0.12, 5, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#e8590c"; g.lineWidth = 6;
+        g.beginPath(); g.arc(x, y + r * 0.08, r * 0.45, 0.25, Math.PI - 0.25); g.stroke();
+      }
+      function storyArtCloud(g, x, y, s) {
+        g.fillStyle = "#ffffff";
+        [[0, 0, 42], [44, 8, 32], [-44, 10, 30], [6, -20, 34]].forEach(function (c) {
+          g.beginPath(); g.arc(x + c[0] * s, y + c[1] * s, c[2] * s, 0, Math.PI * 2); g.fill();
+        });
+      }
+      function storyArtTree(g, x, y, s) {
+        g.fillStyle = "#9a6a45";
+        g.fillRect(x - 13 * s, y - 95 * s, 26 * s, 100 * s);
+        g.fillStyle = "#3fae5a";
+        [[0, -150, 78], [-58, -105, 54], [58, -105, 54]].forEach(function (c) {
+          g.beginPath(); g.arc(x + c[0] * s, y + c[1] * s, c[2] * s, 0, Math.PI * 2); g.fill();
+        });
+        g.fillStyle = "#ff6b6b";
+        [[-40, -140], [30, -175], [55, -95], [-62, -90], [5, -115]].forEach(function (p) {
+          g.beginPath(); g.arc(x + p[0] * s, y + p[1] * s, 11 * s, 0, Math.PI * 2); g.fill();
+        });
+      }
+      function storyArtTurtle(g, x, y, s) {
+        g.fillStyle = "#2f9e6e";
+        [[-52, 26], [48, 26]].forEach(function (p) {
+          g.beginPath(); g.ellipse(x + p[0] * s, y + p[1] * s, 20 * s, 14 * s, 0, 0, Math.PI * 2); g.fill();
+        });
+        g.fillStyle = "#51c46e";
+        g.beginPath(); g.arc(x + 88 * s, y - 6 * s, 27 * s, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#1d7a4c";
+        g.beginPath(); g.ellipse(x, y, 78 * s, 58 * s, 0, Math.PI, Math.PI * 2); g.fill();
+        g.fillRect(x - 78 * s, y - 4 * s, 156 * s, 12 * s);
+        g.strokeStyle = "#b7e8c8"; g.lineWidth = 6 * s;
+        g.beginPath(); g.ellipse(x, y - 8 * s, 42 * s, 32 * s, 0, Math.PI, Math.PI * 2); g.stroke();
+        g.beginPath(); g.moveTo(x - 42 * s, y - 8 * s); g.lineTo(x - 72 * s, y - 30 * s); g.stroke();
+        g.beginPath(); g.moveTo(x + 42 * s, y - 8 * s); g.lineTo(x + 72 * s, y - 30 * s); g.stroke();
+        g.fillStyle = "#23405a";
+        g.beginPath(); g.arc(x + 96 * s, y - 14 * s, 5.5 * s, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ffb3c6";
+        g.beginPath(); g.arc(x + 104 * s, y + 2 * s, 8 * s, 0, Math.PI * 2); g.fill();
+      }
+      function storyArtRabbit(g, x, y, s, sleeping) {
+        g.fillStyle = "#ffffff";
+        g.strokeStyle = "#d7e6f2"; g.lineWidth = 4 * s;
+        [[-20, -118, -0.24], [20, -122, 0.2]].forEach(function (e) {
+          g.save();
+          g.translate(x + e[0] * s, y + e[1] * s);
+          g.rotate(e[2]);
+          g.beginPath(); g.ellipse(0, 0, 17 * s, 52 * s, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.fillStyle = "#ffb3c6";
+          g.beginPath(); g.ellipse(0, 4 * s, 8 * s, 36 * s, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff";
+          g.restore();
+        });
+        g.beginPath(); g.ellipse(x, y + 18 * s, 52 * s, 44 * s, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.arc(x + 8 * s, y - 42 * s, 42 * s, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = "#23405a";
+        if (sleeping) {
+          g.strokeStyle = "#23405a"; g.lineWidth = 5 * s; g.lineCap = "round";
+          g.beginPath(); g.arc(x + 24 * s, y - 48 * s, 9 * s, 0.3, Math.PI - 0.6); g.stroke();
+        } else {
+          g.beginPath(); g.arc(x + 26 * s, y - 50 * s, 5.5 * s, 0, Math.PI * 2); g.fill();
+        }
+        g.fillStyle = "#ff8fab";
+        g.beginPath(); g.ellipse(x + 46 * s, y - 34 * s, 7 * s, 5 * s, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ffb3c6";
+        g.beginPath(); g.arc(x + 34 * s, y - 24 * s, 9 * s, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.ellipse(x + 34 * s, y + 56 * s, 30 * s, 13 * s, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      }
+      function storyArtStar(g, x, y, r, color) {
+        g.fillStyle = color || "#ffd93d";
+        g.beginPath();
+        for (var i = 0; i < 10; i++) {
+          var a = -Math.PI / 2 + i * Math.PI / 5;
+          var rr = i % 2 ? r * 0.46 : r;
+          var px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.closePath(); g.fill();
+      }
+      function storyPageBg(g, side) {
+        g.fillStyle = "#fff8ee";
+        g.fillRect(0, 0, 512, 680);
+        g.fillStyle = side === "left" ? "#e3f6ff" : "#fff1f6";
+        g.fillRect(26, 26, 460, 628);
+        g.strokeStyle = "#ffd8a8"; g.lineWidth = 8;
+        g.strokeRect(26, 26, 460, 628);
+        g.fillStyle = "rgba(35,64,90,0.10)";
+        for (var i = 0; i < 5; i++) g.fillRect(58, 566 + i * 20, 396, 5);
+      }
+      function drawStoryLeftPage(idx) {
+        var g = storyPageCanvasL.getContext("2d");
+        storyPageBg(g, "left");
+        var art = idx < 0 ? "cover" : STORY_PAGE_INFO[idx].art;
+        /* grassy hill along the bottom of every illustration */
+        g.fillStyle = "#8fdd7e";
+        g.beginPath(); g.ellipse(256, 700, 340, 150, 0, Math.PI, Math.PI * 2); g.fill();
+        if (art === "cover" || art === "house") {
+          storyArtSun(g, 105, 118, 44);
+          storyArtCloud(g, 380, 105, 0.85);
+          /* the story house with its open-book roof */
+          g.fillStyle = "#fff1d6"; g.fillRect(146, 330, 220, 190);
+          g.fillStyle = "#ff6b9d";
+          g.beginPath(); g.moveTo(256, 238); g.lineTo(392, 318); g.lineTo(392, 348); g.lineTo(256, 272); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(256, 238); g.lineTo(120, 318); g.lineTo(120, 348); g.lineTo(256, 272); g.closePath(); g.fill();
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.moveTo(256, 252); g.lineTo(378, 322); g.lineTo(256, 288); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(256, 252); g.lineTo(134, 322); g.lineTo(256, 288); g.closePath(); g.fill();
+          g.fillStyle = "#2fbf9b"; g.fillRect(226, 420, 60, 100);
+          g.fillStyle = "#ffd93d"; g.beginPath(); g.arc(274, 472, 6, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#bfe8ff";
+          g.beginPath(); g.arc(182, 392, 26, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#ffffff"; g.lineWidth = 8;
+          g.beginPath(); g.arc(182, 392, 26, 0, Math.PI * 2); g.stroke();
+          g.fillStyle = "#ff8fab"; g.fillRect(312, 368, 38, 52);
+          storyArtTree(g, 92, 540, 0.72);
+          storyArtTree(g, 428, 548, 0.62);
+          if (art === "cover") {
+            storyArtTurtle(g, 168, 592, 0.62);
+            storyArtRabbit(g, 356, 566, 0.62, false);
+          }
+        } else if (art === "friends") {
+          storyArtSun(g, 420, 112, 42);
+          storyArtCloud(g, 130, 100, 0.8);
+          storyArtTree(g, 82, 520, 0.8);
+          storyArtTurtle(g, 180, 500, 1.05);
+          storyArtRabbit(g, 372, 470, 1.0, false);
+          g.strokeStyle = "#ff922b"; g.lineWidth = 7; g.lineCap = "round";
+          [0, 1, 2].forEach(function (i) {
+            g.beginPath();
+            g.moveTo(282 + i * 6, 452 + i * 26);
+            g.lineTo(322 + i * 6, 452 + i * 26);
+            g.stroke();
+          });
+        } else if (art === "race") {
+          storyArtSun(g, 105, 112, 42);
+          storyArtCloud(g, 360, 96, 0.8);
+          /* checkered start flag */
+          g.strokeStyle = "#8a5a3b"; g.lineWidth = 10;
+          g.beginPath(); g.moveTo(120, 560); g.lineTo(120, 250); g.stroke();
+          for (var fy = 0; fy < 4; fy++) {
+            for (var fx = 0; fx < 5; fx++) {
+              g.fillStyle = (fx + fy) % 2 ? "#23405a" : "#ffffff";
+              g.fillRect(124 + fx * 26, 252 + fy * 26, 26, 26);
+            }
+          }
+          storyArtRabbit(g, 368, 462, 1.02, false);
+          storyArtTurtle(g, 196, 540, 0.95);
+          g.strokeStyle = "#4dabf7"; g.lineWidth = 8; g.lineCap = "round";
+          [0, 1, 2].forEach(function (i) {
+            g.beginPath();
+            g.moveTo(238, 420 + i * 34);
+            g.lineTo(300, 420 + i * 34);
+            g.stroke();
+          });
+        } else if (art === "sleep") {
+          g.fillStyle = "#ffe9a8";
+          g.beginPath(); g.arc(408, 118, 46, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#e3f6ff";
+          g.beginPath(); g.arc(432, 100, 40, 0, Math.PI * 2); g.fill();
+          storyArtStar(g, 110, 105, 22, "#ffd93d");
+          storyArtStar(g, 215, 72, 15, "#ffb3c6");
+          storyArtStar(g, 320, 150, 16, "#a9c6ff");
+          storyArtTree(g, 256, 545, 1.35);
+          storyArtRabbit(g, 330, 512, 0.92, true);
+          storyArtTurtle(g, 128, 566, 0.72);
+          g.fillStyle = "#9775fa";
+          g.font = "800 54px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.textAlign = "center";
+          g.fillText("Z", 408, 392);
+          g.font = "800 40px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText("Z", 442, 344);
+          g.font = "800 30px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText("Z", 466, 308);
+        } else if (art === "walk") {
+          storyArtSun(g, 420, 112, 44);
+          storyArtCloud(g, 140, 100, 0.85);
+          storyArtTree(g, 420, 520, 0.85);
+          storyArtRabbit(g, 420, 500, 0.7, true);
+          /* dotted path the turtle follows */
+          g.fillStyle = "#ffffff";
+          for (var di = 0; di < 7; di++) {
+            g.beginPath();
+            g.arc(80 + di * 52, 592 - Math.sin(di * 0.8) * 16, 13, 0, Math.PI * 2);
+            g.fill();
+          }
+          storyArtTurtle(g, 238, 500, 1.12);
+          g.fillStyle = "#e8590c";
+          g.font = "800 44px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.textAlign = "center";
+          g.fillText("一步，一步", 256, 205);
+        } else if (art === "win") {
+          storyArtSun(g, 105, 112, 42);
+          storyArtCloud(g, 370, 100, 0.8);
+          /* finish arch with a red ribbon */
+          g.fillStyle = "#2fbf9b";
+          g.fillRect(96, 300, 20, 250); g.fillRect(396, 300, 20, 250);
+          g.fillRect(86, 272, 340, 34);
+          g.fillStyle = "#ffffff";
+          g.font = "800 30px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.textAlign = "center";
+          g.fillText("FINISH 终点", 256, 297);
+          g.fillStyle = "#ff5252";
+          g.fillRect(116, 452, 280, 22);
+          storyArtTurtle(g, 256, 522, 1.1);
+          /* gold medal */
+          g.strokeStyle = "#ff6b9d"; g.lineWidth = 12;
+          g.beginPath(); g.moveTo(292, 470); g.lineTo(316, 516); g.lineTo(340, 470); g.stroke();
+          g.fillStyle = "#ffd93d";
+          g.beginPath(); g.arc(316, 532, 27, 0, Math.PI * 2); g.fill();
+          storyArtStar(g, 316, 532, 17, "#e8590c");
+          var confColors = ["#ff6b6b", "#ffd93d", "#2fbf9b", "#4dabf7", "#ff8fab"];
+          for (var ci = 0; ci < 26; ci++) {
+            g.fillStyle = confColors[ci % confColors.length];
+            g.save();
+            g.translate(70 + (ci * 67) % 380, 150 + (ci * 41) % 150);
+            g.rotate(ci * 0.7);
+            g.fillRect(-7, -3, 14, 6);
+            g.restore();
+          }
+        } else if (art === "quiz") {
+          storyArtStar(g, 256, 250, 105, "#ffd93d");
+          g.fillStyle = "#23405a";
+          g.beginPath(); g.arc(222, 238, 9, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(290, 238, 9, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#e8590c"; g.lineWidth = 8; g.lineCap = "round";
+          g.beginPath(); g.arc(256, 262, 42, 0.3, Math.PI - 0.3); g.stroke();
+          g.fillStyle = "#ffb3c6";
+          g.beginPath(); g.arc(202, 272, 15, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(310, 272, 15, 0, Math.PI * 2); g.fill();
+          storyArtStar(g, 105, 130, 30, "#ff8fab");
+          storyArtStar(g, 415, 150, 26, "#74c0fc");
+          storyArtStar(g, 130, 420, 24, "#2fbf9b");
+          storyArtStar(g, 398, 430, 30, "#9775fa");
+          storyArtTurtle(g, 165, 562, 0.7);
+          storyArtRabbit(g, 362, 540, 0.7, false);
+        }
+        storyPageTexL.needsUpdate = true;
+      }
+      function drawStoryRightPage(idx) {
+        var g = storyPageCanvasR.getContext("2d");
+        storyPageBg(g, "right");
+        g.textAlign = "center";
+        if (idx < 0) {
+          g.fillStyle = "#e8590c";
+          g.font = "800 76px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText("龟兔赛跑", 256, 190);
+          g.fillStyle = "#9775fa";
+          g.font = "700 37px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText("The Turtle", 256, 262);
+          g.fillText("and the Rabbit", 256, 312);
+          storyArtTurtle(g, 160, 470, 0.85);
+          storyArtRabbit(g, 362, 442, 0.85, false);
+          g.fillStyle = "#ff6b9d";
+          g.font = "700 34px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText("中英双语绘本", 256, 590);
+        } else {
+          var info = STORY_PAGE_INFO[idx];
+          g.fillStyle = "#23405a";
+          g.font = "800 58px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText(info.zh, 256, 150);
+          g.fillStyle = "#9775fa";
+          g.font = "700 33px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText(info.en, 256, 208);
+          /* the key word card drawn on the page */
+          g.fillStyle = "#ffffff";
+          g.strokeStyle = "#ff922b"; g.lineWidth = 7;
+          g.setLineDash([16, 11]);
+          g.beginPath();
+          if (g.roundRect) g.roundRect(86, 268, 340, 196, 30); else g.rect(86, 268, 340, 196);
+          g.fill(); g.stroke();
+          g.setLineDash([]);
+          g.fillStyle = "#e8590c";
+          g.font = "800 82px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText(info.word, 256, 372);
+          g.fillStyle = "#23405a";
+          g.font = "700 44px 'PingFang SC','Microsoft YaHei',sans-serif";
+          g.fillText(info.wordZh, 256, 434);
+          storyArtStar(g, 256, 548, 34, "#ffd93d");
+        }
+        storyPageTexR.needsUpdate = true;
+      }
+      function setStoryBookPage(idx) {
+        drawStoryLeftPage(idx);
+        drawStoryRightPage(idx);
+      }
+      function startStoryPageFlip(idx) {
+        storyFlip.t = 0;
+        storyFlip.idx = idx;
+        storyFlip.swapped = false;
+        if (storyFlipMesh) storyFlipMesh.visible = true;
+        if (storyFlipPivot) storyFlipPivot.rotation.y = 0;
+        /* soft paper whoosh */
+        if (audioCtx && soundOn && noiseBuffer) {
+          var t = audioCtx.currentTime;
+          var src = audioCtx.createBufferSource();
+          src.buffer = noiseBuffer;
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = "bandpass"; bp.Q.value = 1.1;
+          bp.frequency.setValueAtTime(700, t);
+          bp.frequency.exponentialRampToValueAtTime(2600, t + 0.42);
+          bp.frequency.exponentialRampToValueAtTime(900, t + 0.8);
+          var ng = audioCtx.createGain();
+          ng.gain.setValueAtTime(0, t);
+          ng.gain.linearRampToValueAtTime(0.07, t + 0.22);
+          ng.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
+          src.connect(bp); bp.connect(ng); ng.connect(sfxBus);
+          src.start(t); src.stop(t + 0.9);
+        }
+      }
+      function updateStoryYard(dt, time) {
+        /* page flip animation, frozen while a mode is paused (dt = 0) */
+        if (storyFlip.t < 1 && storyFlipPivot) {
+          storyFlip.t = Math.min(1, storyFlip.t + dt / storyFlip.dur);
+          var k = storyFlip.t;
+          var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          storyFlipPivot.rotation.y = -Math.PI * e;
+          if (k >= 0.5 && !storyFlip.swapped) {
+            storyFlip.swapped = true;
+            setStoryBookPage(storyFlip.idx);
+          }
+          if (k >= 1 && storyFlipMesh) storyFlipMesh.visible = false;
+        }
+        /* string lights twinkle, brighter after dark */
+        storyBulbMats.forEach(function (m, i) {
+          m.emissiveIntensity = 0.35 + nightT * 1.7 +
+            Math.sin(time * 2.6 + i * 1.9) * (0.12 + nightT * 0.35);
+        });
+        if (storyRibbon && storyRibbon.visible) {
+          storyRibbon.rotation.z = Math.sin(time * 2.2) * 0.03;
+        }
+      }
+
+      (function buildStoryHouse() {
+        var house = new THREE.Group();
+        var plinth = rbox(9.2, 0.45, 6.8, 0xf2c894, 0.85); plinth.position.y = 0.22; house.add(plinth);
+        var body = rbox(8.6, 4.4, 6.2, 0xfff1d6, 0.85); body.position.y = 2.65; house.add(body);
+        [-4.22, 4.22].forEach(function (cx) {
+          var trim = box(0.34, 4.4, 0.34, 0x2fbf9b, 0.8);
+          trim.position.set(cx, 2.65, 3.02); house.add(trim);
+        });
+        /* open-book roof: red cover under cream pages with printed lines */
+        var roofCanvas = document.createElement("canvas");
+        roofCanvas.width = 512; roofCanvas.height = 256;
+        var rg = roofCanvas.getContext("2d");
+        rg.fillStyle = "#fff8ee"; rg.fillRect(0, 0, 512, 256);
+        rg.fillStyle = "rgba(35,64,90,0.28)";
+        for (var rl = 0; rl < 7; rl++) {
+          rg.fillRect(48, 34 + rl * 30, 416 - (rl % 3) * 60, 9);
+        }
+        rg.fillStyle = "#ff8fab";
+        rg.beginPath(); rg.arc(430, 62, 30, 0, Math.PI * 2); rg.fill();
+        var roofTex = new THREE.CanvasTexture(roofCanvas);
+        roofTex.colorSpace = THREE.SRGBColorSpace;
+        var roofPageMat = new THREE.MeshStandardMaterial({ map: roofTex, roughness: 0.85 });
+        [1, -1].forEach(function (s) {
+          var cover = box(9.7, 0.2, 4.15, 0xff5252, 0.7);
+          cover.position.set(0, 5.72, s * 1.74);
+          cover.rotation.x = s * 0.44;
+          house.add(cover);
+          var page = new THREE.Mesh(new THREE.BoxGeometry(9.35, 0.15, 3.9),
+            [mat(0xfff8ee, 0.85), mat(0xfff8ee, 0.85), roofPageMat,
+             mat(0xfff8ee, 0.85), mat(0xfff8ee, 0.85), mat(0xfff8ee, 0.85)]);
+          page.position.set(0, 5.9, s * 1.66);
+          page.rotation.x = s * 0.44;
+          page.castShadow = true; page.receiveShadow = true;
+          house.add(page);
+          var gableShape = new THREE.Shape();
+          gableShape.moveTo(-3.1, 0); gableShape.lineTo(3.1, 0);
+          gableShape.lineTo(0, 1.72); gableShape.closePath();
+          var gable = new THREE.Mesh(new THREE.ShapeGeometry(gableShape),
+            new THREE.MeshStandardMaterial({ color: 0xffe3c2, roughness: 0.85, side: THREE.DoubleSide }));
+          gable.rotation.y = Math.PI / 2;
+          gable.position.set(s * 4.28, 4.85, 0);
+          gable.castShadow = true;
+          house.add(gable);
+        });
+        var spine = cyl(0.24, 0.24, 9.8, 0xe03131, 14, 0.6);
+        spine.rotation.z = Math.PI / 2; spine.position.y = 6.74; house.add(spine);
+        [-4.95, 4.95].forEach(function (sx) {
+          var spineCap = ball(0.3, 0xffd93d, 0.4);
+          spineCap.position.set(sx, 6.74, 0); house.add(spineCap);
+        });
+        /* red bookmark ribbon draped over the front slope */
+        var bookmark = box(0.55, 2.7, 0.07, 0xff3b30, 0.65);
+        bookmark.position.set(-1.8, 5.28, 3.34);
+        bookmark.rotation.x = 0.34;
+        house.add(bookmark);
+        /* a little stack of books for a chimney */
+        [[0xff6b6b, 0], [0x4dabf7, 0.34], [0x2fbf9b, -0.22]].forEach(function (bk, i) {
+          var chimBook = rbox(0.95 - i * 0.14, 0.3, 0.72 - i * 0.08, bk[0], 0.65);
+          chimBook.position.set(3.15, 6.28 + i * 0.32, -1.15);
+          chimBook.rotation.y = bk[1];
+          chimBook.rotation.x = -0.2;
+          house.add(chimBook);
+        });
+        var sign = makeSign("绘本故事屋", "#ff6b9d", "#ffffff", 4.2);
+        sign.position.set(0, 4.3, 3.24); house.add(sign);
+        /* arched teal door with a round window */
+        var doorArch = cyl(0.74, 0.74, 0.16, 0xff922b, 24, 0.7);
+        doorArch.rotation.x = Math.PI / 2; doorArch.position.set(0, 3.32, 3.12); house.add(doorArch);
+        var door = rbox(1.42, 2.92, 0.16, 0x2fbf9b, 0.6);
+        door.position.set(0, 1.91, 3.14); house.add(door);
+        var doorWinMat = new THREE.MeshStandardMaterial({
+          color: 0xbfe8ff, roughness: 0.2, metalness: 0.25,
+          emissive: 0xffc94d, emissiveIntensity: 0
+        });
+        windowMats.push(doorWinMat);
+        var doorWin = cyl(0.34, 0.34, 0.1, 0xbfe8ff, 22, 0.25);
+        doorWin.material = doorWinMat;
+        doorWin.rotation.x = Math.PI / 2; doorWin.position.set(0, 2.72, 3.24); house.add(doorWin);
+        var knob = ball(0.09, 0xffd93d, 0.35);
+        knob.position.set(0.5, 1.8, 3.28); house.add(knob);
+        for (var stp = 0; stp < 2; stp++) {
+          var step = box(2.2 - stp * 0.35, 0.2, 0.55, 0xf2c894, 0.85);
+          step.position.set(0, 0.32 - stp * 0.15, 3.55 + stp * 0.42);
+          house.add(step);
+        }
+        /* round window on the south half of the facade */
+        var roundFrame = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.12, 12, 30), mat(0xffffff, 0.6));
+        roundFrame.position.set(-2.7, 3.05, 3.14); roundFrame.castShadow = true; house.add(roundFrame);
+        var roundGlassMat = new THREE.MeshStandardMaterial({
+          color: 0xbfe8ff, roughness: 0.2, metalness: 0.25,
+          emissive: 0xffc94d, emissiveIntensity: 0
+        });
+        windowMats.push(roundGlassMat);
+        var roundGlass = new THREE.Mesh(new THREE.CircleGeometry(0.68, 28), roundGlassMat);
+        roundGlass.position.set(-2.7, 3.05, 3.13); house.add(roundGlass);
+        var roundBarV = box(0.08, 1.36, 0.06, 0xffffff, 0.6);
+        roundBarV.position.set(-2.7, 3.05, 3.18); house.add(roundBarV);
+        var roundBarH = box(1.36, 0.08, 0.06, 0xffffff, 0.6);
+        roundBarH.position.set(-2.7, 3.05, 3.18); house.add(roundBarH);
+        var frontWin = windowUnit(1.2, 1.4);
+        frontWin.position.set(2.7, 2.75, 3.14); house.add(frontWin);
+        var flowerBox = box(1.35, 0.3, 0.42, 0xff8fab, 0.8);
+        flowerBox.position.set(2.7, 1.82, 3.3); house.add(flowerBox);
+        [-0.4, 0, 0.4].forEach(function (fx) {
+          var bloom = ball(0.15, 0xff6b9d, 0.6);
+          bloom.position.set(2.7 + fx, 2.08, 3.34); house.add(bloom);
+        });
+        /* book spines lining the south wall */
+        var spineColors = [0xff6b6b, 0xff922b, 0xffd93d, 0x2fbf9b, 0x4dabf7, 0x9775fa, 0xff6b9d, 0x3bc9db];
+        for (var bi = 0; bi < 8; bi++) {
+          var bh = 2.35 + ((bi * 37) % 5) * 0.17;
+          var spineBook = rbox(0.22, bh, 0.56, spineColors[bi], 0.65);
+          spineBook.position.set(-4.4, 0.5 + bh / 2, -2.2 + bi * 0.63);
+          if (bi === 7) spineBook.rotation.x = 0.16;
+          house.add(spineBook);
+          var spineBand = box(0.24, 0.16, 0.58, 0xffffff, 0.7);
+          spineBand.position.set(-4.4, 0.5 + bh - 0.42, -2.2 + bi * 0.63);
+          house.add(spineBand);
+        }
+        var spineShelf = box(0.42, 0.16, 5.6, 0xc98a5a, 0.85);
+        spineShelf.position.set(-4.42, 0.46, 0); house.add(spineShelf);
+        [-1.7, 1.7].forEach(function (wz) {
+          var sideWin = windowUnit(1.2, 1.4);
+          sideWin.rotation.y = Math.PI / 2;
+          sideWin.position.set(4.32, 2.8, wz);
+          house.add(sideWin);
+        });
+        house.position.copy(STORY_POS);
+        house.rotation.y = Math.PI / 2;
+        scene.add(house);
+        addStaticBox(STORY_POS.x, 2.4, STORY_POS.z, 3.25, 2.4, 4.5, 0);
+        aoPool(STORY_POS.x, STORY_POS.z, 5.4, 6.0, 0.15);
+        storyTapTargets.push({ obj: house, en: "house", zh: "故事屋" });
+
+        /* giant pencil leaning by the south corner */
+        var pencil = new THREE.Group();
+        var eraser = cyl(0.37, 0.37, 0.52, 0xffb3c6, 14, 0.6); eraser.position.y = 0.26; pencil.add(eraser);
+        var ferrule = cyl(0.38, 0.38, 0.3, 0xc9d6e2, 14, 0.35); ferrule.position.y = 0.66; pencil.add(ferrule);
+        var pencilBody = cyl(0.35, 0.35, 4.1, 0xffd93d, 6, 0.55); pencilBody.position.y = 2.86; pencil.add(pencilBody);
+        var pencilWood = cyl(0.03, 0.35, 0.95, 0xf2d492, 14, 0.7); pencilWood.position.y = 5.38; pencil.add(pencilWood);
+        var pencilLead = cyl(0.005, 0.1, 0.42, 0x33536e, 10, 0.5); pencilLead.position.y = 5.78; pencil.add(pencilLead);
+        pencil.position.set(-30.05, 0, 20.95);
+        pencil.rotation.z = 0.13;
+        scene.add(pencil);
+        addStaticCircle(-30.05, 20.95, 0.5, 1.2);
+        storyTapTargets.push({ obj: pencil, en: "pencil", zh: "铅笔" });
+
+        /* low bookshelf against the facade */
+        var shelf = new THREE.Group();
+        var shelfBack = box(0.12, 2.25, 2.7, 0xc98a5a, 0.85);
+        shelfBack.position.set(-0.24, 1.12, 0); shelf.add(shelfBack);
+        [0.28, 1.08, 1.88].forEach(function (sy) {
+          var board = box(0.62, 0.13, 2.7, 0xe0aa72, 0.85);
+          board.position.set(0, sy, 0); shelf.add(board);
+        });
+        [-1.32, 1.32].forEach(function (sz) {
+          var side = box(0.62, 2.25, 0.13, 0xc98a5a, 0.85);
+          side.position.set(0, 1.12, sz); shelf.add(side);
+        });
+        [0.62, 1.42].forEach(function (rowY, row) {
+          for (var si = 0; si < 6; si++) {
+            var bookH = 0.58 + ((si * 29 + row * 13) % 3) * 0.09;
+            var shelfBook = rbox(0.42, bookH, 0.3, spineColors[(si + row * 3) % spineColors.length], 0.65);
+            shelfBook.position.set(0.02, rowY + bookH / 2 - 0.28, -1.05 + si * 0.42);
+            if (si === 5) shelfBook.rotation.x = -0.18;
+            shelf.add(shelfBook);
+          }
+        });
+        var globe = ball(0.34, 0x4dabf7, 0.45);
+        globe.position.set(0, 2.32, -0.8); shelf.add(globe);
+        var globeStand = cyl(0.05, 0.16, 0.3, 0x8a5a3b, 10, 0.7);
+        globeStand.position.set(0, 2.02, -0.8); shelf.add(globeStand);
+        shelf.position.set(-30.0, 0, 19.15);
+        scene.add(shelf);
+        addStaticBox(-30.0, 1.1, 19.15, 0.42, 1.1, 1.42, 0);
+        storyTapTargets.push({ obj: shelf, en: "books", zh: "好多绘本" });
+
+        /* ---- the story yard: rug, race track, finish arch ---- */
+        var rugColors = [0x8fe3d4, 0xfff3d6, 0xffc9d6, 0xffe9a8];
+        [4.7, 3.95, 3.2, 2.45].forEach(function (rr, i) {
+          var rug = new THREE.Mesh(new THREE.CircleGeometry(rr, 44), mat(rugColors[i], 0.95));
+          rug.rotation.x = -Math.PI / 2;
+          rug.position.set(-24.6, 0.03 + i * 0.011, 18.7);
+          rug.receiveShadow = true;
+          scene.add(rug);
+        });
+        [18.85, 20.2, 21.55].forEach(function (lz) {
+          for (var dx = 0; dx < 7; dx++) {
+            var dash = box(0.58, 0.035, 0.15, 0xffffff, 0.8);
+            dash.position.set(-28.1 + dx * 1.12, 0.085, lz);
+            dash.castShadow = false;
+            scene.add(dash);
+          }
+        });
+        var checkCanvas = document.createElement("canvas");
+        checkCanvas.width = 64; checkCanvas.height = 256;
+        var cg = checkCanvas.getContext("2d");
+        for (var cy = 0; cy < 8; cy++) {
+          for (var cx2 = 0; cx2 < 2; cx2++) {
+            cg.fillStyle = (cx2 + cy) % 2 ? "#23405a" : "#ffffff";
+            cg.fillRect(cx2 * 32, cy * 32, 32, 32);
+          }
+        }
+        var checkTex = new THREE.CanvasTexture(checkCanvas);
+        checkTex.colorSpace = THREE.SRGBColorSpace;
+        var startStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 2.72),
+          new THREE.MeshStandardMaterial({ map: checkTex, roughness: 0.85 }));
+        startStrip.rotation.x = -Math.PI / 2;
+        startStrip.position.set(-28.55, 0.085, 20.2);
+        startStrip.receiveShadow = true;
+        scene.add(startStrip);
+
+        var arch = new THREE.Group();
+        [18.75, 21.65].forEach(function (pz, i) {
+          var pole = cyl(0.11, 0.13, 3.6, i ? 0xff922b : 0x2fbf9b, 12, 0.55);
+          pole.position.set(0, 1.8, pz - 20.2); arch.add(pole);
+          var cap = ball(0.19, 0xffd93d, 0.4);
+          cap.position.set(0, 3.72, pz - 20.2); arch.add(cap);
+        });
+        var bannerCanvas = document.createElement("canvas");
+        bannerCanvas.width = 1024; bannerCanvas.height = 280;
+        var bgd = bannerCanvas.getContext("2d");
+        bgd.fillStyle = "#ff6b9d"; bgd.fillRect(0, 0, 1024, 280);
+        bgd.strokeStyle = "#ffffff"; bgd.lineWidth = 14;
+        bgd.strokeRect(16, 16, 992, 248);
+        bgd.fillStyle = "#ffffff";
+        bgd.font = "800 118px 'PingFang SC','Microsoft YaHei',sans-serif";
+        bgd.textAlign = "center"; bgd.textBaseline = "middle";
+        bgd.fillText("FINISH 终点", 512, 148);
+        var bannerTex = new THREE.CanvasTexture(bannerCanvas);
+        bannerTex.colorSpace = THREE.SRGBColorSpace;
+        bannerTex.anisotropy = 4;
+        var bannerMat = new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.7 });
+        var bannerE = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 0.86), bannerMat);
+        bannerE.rotation.y = Math.PI / 2;
+        bannerE.position.set(0.09, 3.32, 0); arch.add(bannerE);
+        var bannerW = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 0.86), bannerMat);
+        bannerW.rotation.y = -Math.PI / 2;
+        bannerW.position.set(-0.09, 3.32, 0); arch.add(bannerW);
+        var bannerBar = box(0.16, 0.16, 3.25, 0xff6b9d, 0.6);
+        bannerBar.position.y = 3.8; arch.add(bannerBar);
+        var flagColors = [0xff6b6b, 0xffd93d, 0x2fbf9b, 0x4dabf7, 0xff8fab];
+        for (var fi2 = 0; fi2 < 7; fi2++) {
+          var triShape = new THREE.Shape();
+          triShape.moveTo(-0.21, 0); triShape.lineTo(0.21, 0); triShape.lineTo(0, -0.42);
+          triShape.closePath();
+          var tri = new THREE.Mesh(new THREE.ShapeGeometry(triShape),
+            new THREE.MeshStandardMaterial({ color: flagColors[fi2 % flagColors.length], roughness: 0.8, side: THREE.DoubleSide }));
+          tri.rotation.y = Math.PI / 2;
+          tri.position.set(0, 3.86, -1.32 + fi2 * 0.44);
+          arch.add(tri);
+        }
+        storyRibbon = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 0.34),
+          new THREE.MeshStandardMaterial({ color: 0xff3b30, roughness: 0.6, side: THREE.DoubleSide }));
+        storyRibbon.rotation.y = Math.PI / 2;
+        storyRibbon.position.set(0, 1.05, 0);
+        storyRibbon.castShadow = true;
+        arch.add(storyRibbon);
+        arch.position.set(-20.9, 0, 20.2);
+        scene.add(arch);
+        addStaticCircle(-20.9, 18.75, 0.32, 1.2);
+        addStaticCircle(-20.9, 21.65, 0.32, 1.2);
+        storyTapTargets.push({ obj: arch, en: "finish", zh: "终点" });
+
+        /* the big open picture book on its stand */
+        storyBookGroup = new THREE.Group();
+        [-0.85, 0.85].forEach(function (lx) {
+          var leg = box(0.16, 1.7, 0.16, 0x9a6a45, 0.85);
+          leg.position.set(lx, 0.8, -0.18);
+          leg.rotation.x = 0.22;
+          storyBookGroup.add(leg);
+          var leg2 = box(0.16, 1.7, 0.16, 0x9a6a45, 0.85);
+          leg2.position.set(lx, 0.8, 0.34);
+          leg2.rotation.x = -0.3;
+          storyBookGroup.add(leg2);
+        });
+        var standBar = box(2.5, 0.15, 0.5, 0xc98a5a, 0.85);
+        standBar.position.set(0, 1.28, 0.18);
+        storyBookGroup.add(standBar);
+        var bookTilt = new THREE.Group();
+        bookTilt.position.y = 2.32;
+        bookTilt.rotation.x = -0.15;
+        storyBookGroup.add(bookTilt);
+        var bookCover = rbox(3.3, 2.24, 0.12, 0xff5252, 0.6);
+        bookCover.position.z = -0.08;
+        bookTilt.add(bookCover);
+        var pageGeo = new THREE.PlaneGeometry(1.52, 2.02);
+        var leftPage = new THREE.Mesh(pageGeo,
+          new THREE.MeshStandardMaterial({ map: storyPageTexL, roughness: 0.9 }));
+        leftPage.position.set(-0.78, 0, 0.02);
+        bookTilt.add(leftPage);
+        var rightPage = new THREE.Mesh(pageGeo,
+          new THREE.MeshStandardMaterial({ map: storyPageTexR, roughness: 0.9 }));
+        rightPage.position.set(0.78, 0, 0.02);
+        bookTilt.add(rightPage);
+        var bookSpine = cyl(0.07, 0.07, 2.14, 0xffd93d, 10, 0.5);
+        bookSpine.position.set(0, 0, 0.04);
+        bookTilt.add(bookSpine);
+        var flipCanvas = document.createElement("canvas");
+        flipCanvas.width = 256; flipCanvas.height = 340;
+        var fg3 = flipCanvas.getContext("2d");
+        fg3.fillStyle = "#fff8ee"; fg3.fillRect(0, 0, 256, 340);
+        fg3.fillStyle = "rgba(35,64,90,0.22)";
+        for (var fl2 = 0; fl2 < 8; fl2++) fg3.fillRect(30, 44 + fl2 * 34, 196 - (fl2 % 3) * 34, 8);
+        storyArtStar(fg3, 128, 150, 44, "#ffd93d");
+        var flipTex = new THREE.CanvasTexture(flipCanvas);
+        flipTex.colorSpace = THREE.SRGBColorSpace;
+        storyFlipPivot = new THREE.Group();
+        storyFlipPivot.position.set(0, 0, 0.06);
+        bookTilt.add(storyFlipPivot);
+        storyFlipMesh = new THREE.Mesh(pageGeo,
+          new THREE.MeshStandardMaterial({ map: flipTex, roughness: 0.9, side: THREE.DoubleSide }));
+        storyFlipMesh.position.x = 0.78;
+        storyFlipMesh.visible = false;
+        storyFlipPivot.add(storyFlipMesh);
+        storyBookGroup.position.set(-29.55, 0, 14.05);
+        storyBookGroup.rotation.y = Math.PI / 2 - 0.42;
+        scene.add(storyBookGroup);
+        addStaticCircle(-29.55, 14.05, 0.95, 1.0);
+        setStoryBookPage(-1);
+        storyTapTargets.push({ obj: storyBookGroup, en: "book", zh: "绘本" });
+
+        /* sleepy apple tree in the southeast corner of the yard */
+        var storyTree = makeTree(-20.2, 22.9, 1.08);
+        [[-0.9, 2.6, 0.7], [0.8, 3.1, -0.5], [0.2, 2.3, 1.0]].forEach(function (ap) {
+          var apple = ball(0.17, 0xff5252, 0.45);
+          apple.position.set(-20.2 + ap[0], ap[1], 22.9 + ap[2]);
+          scene.add(apple);
+        });
+        storyTapTargets.push({ obj: storyTree, en: "tree", zh: "大树" });
+
+        /* cushions for the audience and mushroom stools */
+        var cushionData = [
+          [-25.8, 24.05, 0xff8fab], [-23.6, 24.45, 0x74c0fc],
+          [-21.9, 24.2, 0xffd93d], [-28.6, 23.25, 0x8ce8c3]
+        ];
+        cushionData.forEach(function (cd) {
+          var cushion = ball(0.58, cd[2], 0.85);
+          cushion.scale.y = 0.36;
+          cushion.position.set(cd[0], 0.2, cd[1]);
+          scene.add(cushion);
+        });
+        [[-29.35, 18.7, 1], [-28.65, 17.55, 0.68], [-20.05, 16.15, 0.8]].forEach(function (ms) {
+          var stem = cyl(0.2 * ms[2], 0.27 * ms[2], 0.62 * ms[2], 0xfff4e0, 12, 0.85);
+          stem.position.set(ms[0], 0.31 * ms[2], ms[1]);
+          scene.add(stem);
+          var cap = ball(0.52 * ms[2], 0xff6b6b, 0.65);
+          cap.scale.y = 0.58;
+          cap.position.set(ms[0], 0.68 * ms[2], ms[1]);
+          scene.add(cap);
+          [[0.2, 0.16], [-0.24, -0.1], [0.02, -0.3]].forEach(function (dot) {
+            var spot = ball(0.09 * ms[2], 0xffffff, 0.7);
+            spot.scale.y = 0.4;
+            spot.position.set(ms[0] + dot[0] * ms[2], 0.92 * ms[2], ms[1] + dot[1] * ms[2]);
+            scene.add(spot);
+          });
+          addStaticCircle(ms[0], ms[1], 0.42 * ms[2], 0.5);
+        });
+
+        /* string lights over the yard */
+        var bulbColors = [0xffd93d, 0xff8fab, 0x74c0fc, 0x8ce8c3];
+        bulbColors.forEach(function (bc) {
+          var bm = new THREE.MeshStandardMaterial({
+            color: bc, roughness: 0.4, emissive: bc, emissiveIntensity: 0.4
+          });
+          storyBulbMats.push(bm);
+        });
+        var lightPoles = [[-29.7, 22.1], [-18.9, 22.6], [-19.9, 14.0]];
+        lightPoles.forEach(function (lp) {
+          var pole = cyl(0.09, 0.12, 3.5, 0x9a6a45, 10, 0.8);
+          pole.position.set(lp[0], 1.75, lp[1]);
+          scene.add(pole);
+          var poleCap = ball(0.16, 0xffd93d, 0.45);
+          poleCap.position.set(lp[0], 3.58, lp[1]);
+          scene.add(poleCap);
+          addStaticCircle(lp[0], lp[1], 0.3, 1.0);
+        });
+        var lightRuns = [
+          [new THREE.Vector3(-30.35, 5.0, 12.4), new THREE.Vector3(-19.9, 3.55, 14.0)],
+          [new THREE.Vector3(-19.9, 3.55, 14.0), new THREE.Vector3(-18.9, 3.55, 22.6)],
+          [new THREE.Vector3(-18.9, 3.55, 22.6), new THREE.Vector3(-29.7, 3.55, 22.1)],
+          [new THREE.Vector3(-29.7, 3.55, 22.1), new THREE.Vector3(-30.35, 5.0, 19.7)]
+        ];
+        var bulbIdx = 0;
+        lightRuns.forEach(function (run) {
+          var mid = run[0].clone().add(run[1]).multiplyScalar(0.5);
+          mid.y -= 0.62;
+          var curve = new THREE.QuadraticBezierCurve3(run[0], mid, run[1]);
+          var lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+          var line = new THREE.Line(lineGeo,
+            new THREE.LineBasicMaterial({ color: 0x5b4636, transparent: true, opacity: 0.65 }));
+          scene.add(line);
+          var nBulbs = Math.max(5, Math.floor(run[0].distanceTo(run[1]) / 1.35));
+          for (var bb = 1; bb < nBulbs; bb++) {
+            var bp = curve.getPoint(bb / nBulbs);
+            var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10),
+              storyBulbMats[bulbIdx % storyBulbMats.length]);
+            bulb.position.copy(bp);
+            bulb.position.y -= 0.13;
+            scene.add(bulb);
+            bulbIdx++;
+          }
+        });
+
+        /* low fence with an east entrance, path stones and a signpost */
+        fenceRun(-30.5, 24.7, -18.7, 24.7);
+        fenceRun(-18.7, 24.7, -18.7, 20.4);
+        fenceRun(-18.7, 17.8, -18.7, 12.6);
+        [[-15.7, 14.7], [-16.8, 16.1], [-17.7, 17.5], [-18.45, 19.0], [-19.7, 19.65], [-21.1, 20.0]].forEach(function (sp) {
+          var stone = new THREE.Mesh(new THREE.CircleGeometry(0.46, 14), mat(0xffe9c4, 0.9));
+          stone.rotation.x = -Math.PI / 2;
+          stone.position.set(sp[0], 0.035, sp[1]);
+          stone.receiveShadow = true;
+          scene.add(stone);
+        });
+        var signPost = cyl(0.09, 0.12, 2.3, 0x8a5a3b, 10);
+        signPost.position.set(-18.15, 1.15, 16.85);
+        scene.add(signPost);
+        var yardSign = makeSign("绘本故事屋", "#ff6b9d", "#ffffff", 3.1);
+        yardSign.position.set(-18.15, 2.55, 16.85);
+        yardSign.rotation.y = 0.95;
+        scene.add(yardSign);
+        addStaticCircle(-18.15, 16.85, 0.32, 0.9);
+      })();
 
       /* ---------- sports field (south, past the town arch) ---------- */
       var FIELD_Z = 40;
@@ -2847,7 +3821,7 @@
       /* school scene: teacher Huihui and three little students */
       var teacherRobot = addRobot("teacher",
         { main: 0x9775fa, sub: 0xf3e8ff, accent: 0xffb020 }, "老师慧慧",
-        "机器人学校的老师，戴着眼镜拿着教鞭，每天在学校门口给小机器人上课，讲故事也讲科学。",
+        "机器人学校的老师，戴着眼镜拿着教鞭，每天在学校和绘本故事屋给小机器人上课，讲故事也讲科学。",
         "机器人学习靠的是数据和传感器。传感器像眼睛和耳朵，把看到听到的变成数字，机器人看多了例子，就慢慢学会认东西啦。",
         new THREE.Vector3(-24.6, 0, 0), 1.02, { mode: "stationary", yaw: Math.PI / 2 });
       var studentRobots = [
@@ -2999,7 +3973,8 @@
         );
       }
       container.addEventListener("pointerdown", function (e) {
-        if (lessonActive || matchActive || solarActive) return;
+        if (lessonActive || matchActive || solarActive ||
+            (typeof storyActive !== "undefined" && storyActive)) return;
         if (e.button != null && e.button > 0) return;
         propRaycaster.setFromCamera(pointerNDC(e), camera);
         var hits = propRaycaster.intersectObjects(props.map(function (p) { return p.mesh; }), true);
@@ -3230,7 +4205,7 @@
         playTone(1250, 900, 0.06, "sine", 0.045, 0);
       }
       document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .lessonCtl, .matchCtl, .paradeCtl, .camBtn, .quizOpt, .paradeQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #lineupStart, #lineupCancel")) playClick();
+        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
       });
       function nearVolume(x, z) {
         var d = Math.hypot(camera.position.x - x, camera.position.z - z);
@@ -3386,7 +4361,9 @@
         downX = e.clientX; downY = e.clientY; downT = performance.now();
       });
       renderer.domElement.addEventListener("pointerup", function (e) {
-        if (lessonActive || matchActive || solarActive || (typeof paradeActive !== "undefined" && paradeActive)) return;
+        if (lessonActive || matchActive || solarActive ||
+            (typeof paradeActive !== "undefined" && paradeActive) ||
+            (typeof storyActive !== "undefined" && storyActive)) return;
         var dx = e.clientX - downX, dy = e.clientY - downY;
         if (performance.now() < suppressTapUntil) return;
         if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
@@ -3407,6 +4384,10 @@
         }
         if (solarActive) {
           if (e.key === "Escape") exitSolar(false);
+          return;
+        }
+        if (typeof storyActive !== "undefined" && storyActive) {
+          if (e.key === "Escape") exitStory(false);
           return;
         }
         if (matchActive) {
@@ -3521,6 +4502,12 @@
             "<span>" + (soundOn ? "声音开" : "声音关") + "</span>";
           paradeSoundBtnEl.classList.toggle("on", !soundOn);
         }
+        var storySoundBtnEl = document.getElementById("storySoundBtn");
+        if (storySoundBtnEl) {
+          storySoundBtnEl.innerHTML = (soundOn ? ICONS.soundOn : ICONS.soundOff) +
+            "<span>" + (soundOn ? "声音开" : "声音关") + "</span>";
+          storySoundBtnEl.classList.toggle("on", !soundOn);
+        }
       }
       soundBtn.addEventListener("click", function () {
         soundOn = !soundOn;
@@ -3541,12 +4528,14 @@
         plaza: document.getElementById("placePlaza"),
         school: document.getElementById("placeSchool"),
         hospital: document.getElementById("placeHospital"),
-        field: document.getElementById("placeField")
+        field: document.getElementById("placeField"),
+        story: document.getElementById("placeStory")
       };
       placeBtns.plaza.innerHTML = ICONS.plaza + "<span>广场</span>";
       placeBtns.school.innerHTML = ICONS.school + "<span>学校</span>";
       placeBtns.hospital.innerHTML = ICONS.hospital + "<span>医院</span>";
       placeBtns.field.innerHTML = ICONS.field + "<span>运动场</span>";
+      placeBtns.story.innerHTML = ICONS.book.replace('stroke="#ffffff"', 'stroke="#ff6b9d"') + "<span>故事屋</span>";
       function setActivePlace(name) {
         Object.keys(placeBtns).forEach(function (key) {
           placeBtns[key].classList.toggle("on", key === name);
@@ -3574,6 +4563,11 @@
             pos: narrow ? [16, 30, 78] : [18, 18, 70],
             target: [0, 1.6, 40],
             msg: "到运动场啦，点排球赛征集机器人来比赛"
+          },
+          story: {
+            pos: narrow ? [-3.5, 12.5, 9.5] : [-9.5, 9.5, 11.5],
+            target: [-25.5, 2, 17.5],
+            msg: "到绘本故事屋啦，点绘本故事屋听慧慧讲故事"
           }
         };
         var view = views[name];
@@ -3598,6 +4592,7 @@
         var matchRecBtnEl = document.getElementById("matchRecBtn");
         var paradeRecBtnEl = document.getElementById("paradeRecBtn");
         var solarRecBtnEl = document.getElementById("solarRecBtn");
+        var storyRecBtnEl = document.getElementById("storyRecBtn");
         if (recorder && recorder.state === "recording") {
           recordBtn.innerHTML = '<span class="recdot"></span><span>停止录制</span>';
           recordBtn.classList.add("rec");
@@ -3617,6 +4612,10 @@
             solarRecBtnEl.innerHTML = '<span class="recdot" style="background:#fff"></span><span>停止</span>';
             solarRecBtnEl.classList.add("rec");
           }
+          if (storyRecBtnEl) {
+            storyRecBtnEl.innerHTML = '<span class="recdot" style="background:#fff"></span><span>停止</span>';
+            storyRecBtnEl.classList.add("rec");
+          }
         } else {
           recordBtn.innerHTML = ICONS.video + "<span>录制影片</span>";
           recordBtn.classList.remove("rec");
@@ -3635,6 +4634,10 @@
           if (solarRecBtnEl) {
             solarRecBtnEl.innerHTML = ICONS.video + "<span>录制</span>";
             solarRecBtnEl.classList.remove("rec");
+          }
+          if (storyRecBtnEl) {
+            storyRecBtnEl.innerHTML = ICONS.video + "<span>录制</span>";
+            storyRecBtnEl.classList.remove("rec");
           }
         }
       }
@@ -3745,24 +4748,27 @@
       }
       updatePauseBtn();
 
-      /* --- narration: Chinese speech, subtitles always on screen --- */
-      var zhVoice = null, speechDone = true;
-      function pickZhVoice() {
+      /* --- narration: Chinese and English speech, subtitles always on --- */
+      var zhVoice = null, enVoice = null, speechDone = true, speechPending = 0;
+      function pickVoices() {
         if (!window.speechSynthesis) return;
         var voices = window.speechSynthesis.getVoices() || [];
         zhVoice = null;
+        enVoice = null;
         for (var i = 0; i < voices.length; i++) {
           var lang = (voices[i].lang || "").toLowerCase().replace("_", "-");
-          if (lang === "zh-cn") { zhVoice = voices[i]; break; }
-          if (!zhVoice && lang.indexOf("zh") === 0) zhVoice = voices[i];
+          if (lang === "zh-cn") zhVoice = voices[i];
+          else if (!zhVoice && lang.indexOf("zh") === 0) zhVoice = voices[i];
+          if (lang === "en-us") enVoice = voices[i];
+          else if (!enVoice && lang.indexOf("en") === 0) enVoice = voices[i];
         }
       }
       if (window.speechSynthesis) {
-        pickZhVoice();
+        pickVoices();
         if (window.speechSynthesis.addEventListener) {
-          window.speechSynthesis.addEventListener("voiceschanged", pickZhVoice);
+          window.speechSynthesis.addEventListener("voiceschanged", pickVoices);
         } else if ("onvoiceschanged" in window.speechSynthesis) {
-          window.speechSynthesis.onvoiceschanged = pickZhVoice;
+          window.speechSynthesis.onvoiceschanged = pickVoices;
         }
       }
       function duckMusic(duck) {
@@ -3771,34 +4777,72 @@
         musicBus.gain.cancelScheduledValues(t);
         musicBus.gain.linearRampToValueAtTime(duck ? 0.11 : (isNight ? 0.36 : 0.5), t + 0.35);
       }
-      function speakLesson(text) {
-        speechDone = true;
-        if (!window.speechSynthesis || !soundOn) return;
-        try {
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "zh-CN";
+      function queueUtterance(text, lang) {
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        if (lang === "en-US") {
+          if (enVoice) utter.voice = enVoice;
+          utter.rate = 0.88;
+          utter.pitch = 1.08;
+        } else {
           if (zhVoice) utter.voice = zhVoice;
           utter.rate = 0.94;
           utter.pitch = 1.06;
-          utter.volume = 1;
-          speechDone = false;
-          utter.onstart = function () { duckMusic(true); };
-          utter.onend = function () { speechDone = true; duckMusic(false); };
-          utter.onerror = function () { speechDone = true; duckMusic(false); };
-          window.speechSynthesis.speak(utter);
+        }
+        utter.volume = 1;
+        speechPending++;
+        speechDone = false;
+        utter.onstart = function () { duckMusic(true); };
+        utter.onend = utter.onerror = function () {
+          speechPending = Math.max(0, speechPending - 1);
+          if (speechPending === 0) { speechDone = true; duckMusic(false); }
+        };
+        window.speechSynthesis.speak(utter);
+      }
+      /* Speak a list of {text, lang} lines in order. With append=true the
+         lines queue after whatever is already being read (word cards). */
+      function speakLines(lines, append) {
+        var wasPending = speechPending;
+        speechDone = true;
+        speechPending = 0;
+        if (!window.speechSynthesis || !soundOn) return;
+        try {
+          if (!append) window.speechSynthesis.cancel();
+          else speechPending = wasPending;
+          lines.forEach(function (line) {
+            if (line.text) queueUtterance(line.text, line.lang || "zh-CN");
+          });
+          if (speechPending === 0) speechDone = true;
           /* some browsers never fire events without a voice: do not stall */
           setTimeout(function () {
-            if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-              speechDone = true; duckMusic(false);
+            if (window.speechSynthesis &&
+                !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+              speechPending = 0;
+              speechDone = true;
+              duckMusic(false);
             }
-          }, 1200);
+          }, 1500);
         } catch (err) {
+          speechPending = 0;
           speechDone = true;
         }
       }
+      function speakLesson(text) {
+        speakLines([{ text: text, lang: "zh-CN" }], false);
+      }
+      /* Huihui reads the Chinese line first, then the English line */
+      function speakBilingual(zh, en) {
+        var lines = [{ text: zh, lang: "zh-CN" }];
+        if (en) lines.push({ text: en, lang: "en-US" });
+        speakLines(lines, false);
+      }
+      /* one English word, queued after the current narration */
+      function speakWord(en) {
+        speakLines([{ text: en, lang: "en-US" }], true);
+      }
       function stopSpeech() {
         speechDone = true;
+        speechPending = 0;
         if (window.speechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (err) { /* muted is fine */ }
         }
@@ -4748,10 +5792,11 @@
         lessonReturning = null;
       }
       function startLesson() {
-        if (lessonActive || matchActive || paradeActive || solarActive) return;
+        if (lessonActive || matchActive || paradeActive || solarActive || storyActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
+        finishStoryReturnInstant();
         initAudio();
         closeCardSilent();
         followRobot = null;
@@ -5681,10 +6726,11 @@
         }
       }
       function startSolar() {
-        if (solarActive || lessonActive || matchActive || paradeActive) return;
+        if (solarActive || lessonActive || matchActive || paradeActive || storyActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
+        finishStoryReturnInstant();
         initAudio();
         closeCardSilent();
         followRobot = null;
@@ -5918,6 +6964,1220 @@
         }
       }
 
+      /* ---------- picture book story house: 龟兔赛跑 bilingual story ---------- */
+      var storyActive = false, storyPaused = false;
+      var storySceneIdx = 0, storyStepIdx = 0, storyStepT = 0;
+      var storyWaiting = false, storyTimers = [], storyGen = 0;
+      var storySaved = null, storyQuizIdx = 0, storyQuizLocked = false;
+      var storyFreeExplore = false;
+      var storyGather = null, storyReturning = null;
+      var storyMoves = [], storyLabels = [];
+      var storyRabbitSleep = false;
+      var storyRibbonDrop = 0; /* 0 = up, 1 = fallen */
+      var storyCollected = {};
+      var STORY_WORDS = ["book", "story", "turtle", "rabbit", "run",
+        "sleep", "walk", "win", "friend", "star"];
+      var turtleRobot = studentRobots[1];  /* 小绿 plays the turtle */
+      var rabbitRobot = studentRobots[2];  /* 小黄 plays the rabbit */
+      var judgeRobot = studentRobots[0];   /* 小蓝 holds the start flag */
+
+      var storyBtn = document.getElementById("storyBtn");
+      var storyUI = document.getElementById("storyUI");
+      var storyProgressText = document.getElementById("storyProgressText");
+      var storySegments = document.getElementById("storySegments");
+      var storyWordCount = document.getElementById("storyWordCount");
+      var storyPauseBtn = document.getElementById("storyPauseBtn");
+      var storyNextBtn = document.getElementById("storyNextBtn");
+      var storyRecBtn = document.getElementById("storyRecBtn");
+      var storySoundBtn = document.getElementById("storySoundBtn");
+      var storyExitBtn = document.getElementById("storyExitBtn");
+      var storyFinishBtn = document.getElementById("storyFinishBtn");
+      var storySubtitleZh = document.getElementById("storySubtitleZh");
+      var storySubtitleEn = document.getElementById("storySubtitleEn");
+      var storyWordRow = document.getElementById("storyWordRow");
+      var storyWordChip = document.getElementById("storyWordChip");
+      var storyQuiz = document.getElementById("storyQuiz");
+      var storyQuizTag = document.getElementById("storyQuizTag");
+      var storyQuizQ = document.getElementById("storyQuizQ");
+      var storyQuizOpts = document.getElementById("storyQuizOpts");
+      var storyQuizFeedback = document.getElementById("storyQuizFeedback");
+      storyBtn.innerHTML = ICONS.book + "<span>绘本故事屋</span>";
+      storyNextBtn.innerHTML = ICONS.next + "<span>下一页</span>";
+      storyExitBtn.innerHTML = ICONS.exit + "<span>退出</span>";
+      updateRecordBtn();
+      updateSoundBtn();
+      function updateStoryPauseBtn() {
+        storyPauseBtn.innerHTML = storyPaused
+          ? ICONS.play + "<span>继续</span>"
+          : ICONS.pause + "<span>暂停</span>";
+      }
+      updateStoryPauseBtn();
+      function storyAfter(delay, fn) {
+        storyTimers.push({ t: delay, fn: fn, gen: storyGen });
+      }
+      function updateStoryWordCount() {
+        var n = 0, stars = "";
+        STORY_WORDS.forEach(function (w) {
+          if (storyCollected[w]) { n++; stars += "★"; }
+          else stars += "☆";
+        });
+        storyWordCount.innerHTML = "单词卡 <span class=\"stars\">" + stars +
+          "</span> " + n + "/" + STORY_WORDS.length;
+      }
+      var storyCurrentWord = null;
+      function showStoryWord(word) {
+        storyCurrentWord = word || null;
+        if (!word) { storyWordRow.classList.remove("show"); return; }
+        storyCollected[word.en] = true;
+        updateStoryWordCount();
+        storyWordChip.innerHTML = ICONS.soundOn +
+          "<span class=\"enWord\">" + word.en + "</span><span>" + word.zh +
+          "</span><span>点我读一读</span>";
+        storyWordRow.classList.add("show");
+        storyWordChip.classList.remove("pop");
+        void storyWordChip.offsetWidth;
+        storyWordChip.classList.add("pop");
+      }
+      storyWordChip.addEventListener("click", function () {
+        if (!storyCurrentWord) return;
+        speakWord(storyCurrentWord.en);
+        playTone(880, 1320, 0.28, "triangle", 0.08, 0);
+        storyWordChip.classList.remove("pop");
+        void storyWordChip.offsetWidth;
+        storyWordChip.classList.add("pop");
+      });
+      function setStorySubtitle(zh, en, word) {
+        storySubtitleZh.textContent = zh;
+        storySubtitleEn.textContent = en || "";
+        showStoryWord(word || null);
+        speakBilingual(zh, en);
+      }
+
+      /* --- costumes: turtle shell, rabbit ears, judge flag, medal, star --- */
+      var storyCostumes = [];
+      var storyMedal = null, storyStarWand = null;
+      (function buildStoryCostumes() {
+        var shell = new THREE.Group();
+        var dome = ball(0.88, 0x1d8a5f, 0.55);
+        dome.scale.set(1.02, 1.14, 0.62);
+        dome.position.set(0, 2.5, -0.56);
+        shell.add(dome);
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.11, 12, 32), mat(0xb7e8c8, 0.6));
+        rim.position.set(0, 2.5, -0.96);
+        rim.scale.set(1, 1.14, 1);
+        rim.castShadow = true;
+        shell.add(rim);
+        [[0, 2.95], [-0.42, 2.35], [0.42, 2.35], [0, 2.05]].forEach(function (sp) {
+          var spot = ball(0.2, 0x51c46e, 0.6);
+          spot.scale.z = 0.35;
+          spot.position.set(sp[0], sp[1], -1.06);
+          shell.add(spot);
+        });
+        shell.visible = false;
+        turtleRobot.parts.body.add(shell);
+        storyCostumes.push(shell);
+
+        var ears = new THREE.Group();
+        [-0.3, 0.3].forEach(function (ex) {
+          var ear = new THREE.Group();
+          ear.position.set(ex, 0.5, 0);
+          ear.rotation.z = ex < 0 ? 0.2 : -0.14;
+          var outer = cyl(0.12, 0.17, 0.92, 0xffffff, 12, 0.6);
+          outer.position.y = 0.46; ear.add(outer);
+          var tip = ball(0.13, 0xffffff, 0.6);
+          tip.position.y = 0.94; ear.add(tip);
+          var inner = cyl(0.06, 0.09, 0.66, 0xffb3c6, 10, 0.65);
+          inner.position.set(0, 0.44, 0.1); ear.add(inner);
+          ears.add(ear);
+        });
+        ears.visible = false;
+        rabbitRobot.parts.head.add(ears);
+        storyCostumes.push(ears);
+        var tail = ball(0.3, 0xffffff, 0.75);
+        tail.position.set(0, 1.78, -0.64);
+        tail.visible = false;
+        rabbitRobot.parts.body.add(tail);
+        storyCostumes.push(tail);
+
+        var flagCanvas = document.createElement("canvas");
+        flagCanvas.width = 160; flagCanvas.height = 104;
+        var fg4 = flagCanvas.getContext("2d");
+        for (var fy2 = 0; fy2 < 4; fy2++) {
+          for (var fx3 = 0; fx3 < 6; fx3++) {
+            fg4.fillStyle = (fx3 + fy2) % 2 ? "#23405a" : "#ffffff";
+            fg4.fillRect(fx3 * 27, fy2 * 26, 27, 26);
+          }
+        }
+        var flagTex2 = new THREE.CanvasTexture(flagCanvas);
+        flagTex2.colorSpace = THREE.SRGBColorSpace;
+        var flag = new THREE.Group();
+        flag.position.set(0, -1.32, 0.05);
+        var flagPole2 = cyl(0.035, 0.035, 1.6, 0x8a5a3b, 8, 0.6);
+        flagPole2.position.y = 0.62; flag.add(flagPole2);
+        var flagCloth = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.64),
+          new THREE.MeshStandardMaterial({ map: flagTex2, roughness: 0.8, side: THREE.DoubleSide }));
+        flagCloth.position.set(0.52, 1.08, 0);
+        flagCloth.castShadow = true;
+        flag.add(flagCloth);
+        flag.visible = false;
+        judgeRobot.parts.arms[1].add(flag);
+        storyCostumes.push(flag);
+
+        storyMedal = new THREE.Group();
+        [-0.16, 0.16].forEach(function (mx) {
+          var strap = box(0.14, 0.62, 0.05, 0xff6b9d, 0.65);
+          strap.position.set(mx, 2.52, 0.56);
+          strap.rotation.z = mx < 0 ? -0.32 : 0.32;
+          storyMedal.add(strap);
+        });
+        var medalDisc = cyl(0.27, 0.27, 0.09, 0xffd93d, 24, 0.35);
+        medalDisc.rotation.x = Math.PI / 2;
+        medalDisc.position.set(0, 2.14, 0.62);
+        storyMedal.add(medalDisc);
+        var medalCore = cyl(0.16, 0.16, 0.11, 0xff922b, 20, 0.4);
+        medalCore.rotation.x = Math.PI / 2;
+        medalCore.position.set(0, 2.14, 0.63);
+        storyMedal.add(medalCore);
+        storyMedal.visible = false;
+        turtleRobot.parts.body.add(storyMedal);
+
+        var droneRobot = robotByName("小飞");
+        if (droneRobot) {
+          storyStarWand = new THREE.Group();
+          var string = cyl(0.018, 0.018, 0.95, 0x8a5a3b, 6, 0.7);
+          string.position.y = -1.15;
+          storyStarWand.add(string);
+          var starShape = new THREE.Shape();
+          for (var si2 = 0; si2 < 10; si2++) {
+            var sa = -Math.PI / 2 + si2 * Math.PI / 5;
+            var sr = si2 % 2 ? 0.2 : 0.44;
+            var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
+            if (si2 === 0) starShape.moveTo(sx, sy); else starShape.lineTo(sx, sy);
+          }
+          starShape.closePath();
+          var starMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(starShape, { depth: 0.14, bevelEnabled: false }),
+            new THREE.MeshStandardMaterial({
+              color: 0xffd93d, roughness: 0.4,
+              emissive: 0xffb020, emissiveIntensity: 0.55
+            }));
+          starMesh.position.set(0, -1.95, -0.07);
+          starMesh.castShadow = true;
+          storyStarWand.add(starMesh);
+          storyStarWand.visible = false;
+          droneRobot.parts.body.add(storyStarWand);
+          storyCostumes.push(storyStarWand);
+        }
+        if (storyRibbon) storyRibbon.material.transparent = true;
+        /* tap targets for the actors, on top of the yard props */
+        storyTapTargets.push({ obj: turtleRobot.group, en: "turtle", zh: "乌龟" });
+        storyTapTargets.push({ obj: rabbitRobot.group, en: "rabbit", zh: "兔子" });
+        storyTapTargets.push({ obj: teacherRobot.group, en: "teacher", zh: "老师" });
+        storyTapTargets.push({ obj: judgeRobot.group, en: "flag", zh: "旗子" });
+        if (droneRobot) {
+          storyTapTargets.push({ obj: droneRobot.group, en: "star", zh: "星星" });
+        }
+      })();
+      function setStoryCostumes(on) {
+        storyCostumes.forEach(function (c) { c.visible = on; });
+        if (!on && storyMedal) storyMedal.visible = false;
+      }
+
+      /* --- floating word labels over the stage --- */
+      var storyFx = new THREE.Group();
+      scene.add(storyFx);
+      function clearStoryFx() {
+        for (var i = storyFx.children.length - 1; i >= 0; i--) {
+          var child = storyFx.children[i];
+          storyFx.remove(child);
+          child.traverse(function (o) {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) {
+              if (o.material.map) o.material.map.dispose();
+              o.material.dispose();
+            }
+          });
+        }
+        storyLabels = [];
+      }
+      function addStoryLabel(text, bg, x, y, z, scale, rise) {
+        var label = makeLabel(text, bg, scale || 0.95);
+        label.position.set(x, y, z);
+        storyFx.add(label);
+        storyLabels.push({
+          mesh: label, baseY: y, phase: Math.random() * Math.PI * 2,
+          rise: !!rise, riseT: Math.random()
+        });
+        return label;
+      }
+      function robotLabel(robot, text, bg) {
+        var p = robot.group.position;
+        return addStoryLabel(text, bg, p.x, p.y + robot.height + 0.85, p.z, 0.95);
+      }
+
+      /* --- stage marks in the story yard --- */
+      var STORY_MARKS = {
+        teacher: { to: new THREE.Vector3(-28.8, 0, 12.9), yaw: 0.85 },
+        turtle: { to: new THREE.Vector3(-28.2, 0, 19.5), yaw: Math.PI / 2 },
+        rabbit: { to: new THREE.Vector3(-28.2, 0, 20.9), yaw: Math.PI / 2 },
+        judge: { to: new THREE.Vector3(-28.6, 0, 22.6), yaw: 2.82 },
+        bigStep: { to: new THREE.Vector3(-25.8, 0, 23.4), yaw: 2.92 },
+        tuantuan: { to: new THREE.Vector3(-23.6, 0, 23.85), yaw: -2.92 },
+        dog: { to: new THREE.Vector3(-21.9, 0, 23.55), yaw: -3.03 },
+        helper: { to: new THREE.Vector3(-20.3, 0, 18.35), yaw: -0.75 },
+        drone: { to: new THREE.Vector3(-26, 8.6, 15.5), yaw: 0.4 }
+      };
+      function storyStageSpots() {
+        return [
+          { robot: teacherRobot, mark: STORY_MARKS.teacher, school: true },
+          { robot: turtleRobot, mark: STORY_MARKS.turtle, school: true },
+          { robot: rabbitRobot, mark: STORY_MARKS.rabbit, school: true },
+          { robot: judgeRobot, mark: STORY_MARKS.judge, school: true },
+          { robot: robotByName("大步"), mark: STORY_MARKS.bigStep },
+          { robot: robotByName("团团"), mark: STORY_MARKS.tuantuan },
+          { robot: robotByName("汪汪机"), mark: STORY_MARKS.dog },
+          { robot: robotByName("帮帮"), mark: STORY_MARKS.helper },
+          { robot: robotByName("小飞"), mark: STORY_MARKS.drone }
+        ].filter(function (s) { return !!s.robot; });
+      }
+      function storyPathPoints(spot, from) {
+        var to = spot.mark.to;
+        if (spot.robot.info.fly) {
+          var mid = from.clone().add(to).multiplyScalar(0.5);
+          mid.y = Math.max(from.y, to.y) + 2.6;
+          return [from.clone(), mid, to.clone()];
+        }
+        if (spot.school) {
+          var pts = [
+            from.clone(),
+            new THREE.Vector3(-20.4, 0, 0.3),
+            new THREE.Vector3(-18.1, 0, 6.8)
+          ];
+          if (spot.robot === teacherRobot) {
+            /* around the north side of the pink house to the big book */
+            pts.push(new THREE.Vector3(-20.6, 0, 9.7));
+            pts.push(new THREE.Vector3(-25.6, 0, 10.7));
+            pts.push(new THREE.Vector3(-27.6, 0, 11.9));
+          } else {
+            pts.push(new THREE.Vector3(-18.7, 0, 14.6));
+          }
+          pts.push(to.clone());
+          return pts;
+        }
+        return [
+          from.clone(),
+          new THREE.Vector3(-15.6, 0, 15.2),
+          new THREE.Vector3(-17.9, 0, 19.1),
+          to.clone()
+        ];
+      }
+      function startStoryGather() {
+        var items = storyStageSpots().map(function (spot) {
+          var from = spot.robot.group.position.clone();
+          var pts = storyPathPoints(spot, from);
+          /* remember the route so everyone can walk home the same way */
+          for (var i = 0; i < lessonParticipants.length; i++) {
+            if (lessonParticipants[i].robot === spot.robot) {
+              lessonParticipants[i].storyPath = pts;
+            }
+          }
+          spot.robot.homeYaw = spot.mark.yaw;
+          return {
+            robot: spot.robot,
+            curve: new THREE.CatmullRomCurve3(pts, false, "centripetal"),
+            yaw: spot.mark.yaw
+          };
+        });
+        storyGather = { t: 0, dur: 3.9, items: items };
+      }
+      function ensureStoryGathered() {
+        if (!storyGather) return;
+        storyGather.items.forEach(function (item) {
+          item.curve.getPoint(1, item.robot.group.position);
+          item.robot.yaw = item.yaw;
+          item.robot.homeYaw = item.yaw;
+          item.robot.moving = 0;
+        });
+        storyGather = null;
+      }
+      function updateStoryGather(dt) {
+        if (!storyGather) return;
+        storyGather.t += dt;
+        var k = Math.min(1, storyGather.t / storyGather.dur);
+        var e = ease(k);
+        var pos = new THREE.Vector3(), ahead = new THREE.Vector3();
+        storyGather.items.forEach(function (item) {
+          item.curve.getPoint(e, pos);
+          item.curve.getPoint(Math.min(1, e + 0.02), ahead);
+          item.robot.group.position.copy(pos);
+          if (ahead.distanceToSquared(pos) > 0.0004) {
+            item.robot.yaw = Math.atan2(ahead.x - pos.x, ahead.z - pos.z);
+          }
+          item.robot.moving = 1;
+          item.robot.physBody.position.set(pos.x, pos.y + item.robot.radius, pos.z);
+        });
+        if (k >= 1) ensureStoryGathered();
+      }
+      function storyReturnHome() {
+        var items = lessonParticipants.map(function (entry) {
+          var from = entry.robot.group.position.clone();
+          var pts;
+          if (entry.storyPath && entry.storyPath.length > 2) {
+            pts = [from];
+            for (var i = entry.storyPath.length - 2; i >= 1; i--) {
+              pts.push(entry.storyPath[i].clone());
+            }
+            pts.push(entry.pos.clone());
+          } else {
+            var mid = from.clone().add(entry.pos).multiplyScalar(0.5);
+            mid.z += 2.6;
+            if (entry.robot.info.fly) mid.y = Math.max(from.y, entry.pos.y) + 2.4;
+            pts = [from, mid, entry.pos.clone()];
+          }
+          return {
+            entry: entry,
+            curve: new THREE.CatmullRomCurve3(pts, false, "centripetal")
+          };
+        });
+        var state = { cancelled: false, items: items };
+        storyReturning = state;
+        tween(3.1, function (k) {
+          if (state.cancelled) return;
+          var e = ease(k);
+          var pos = new THREE.Vector3(), ahead = new THREE.Vector3();
+          items.forEach(function (item) {
+            item.curve.getPoint(e, pos);
+            item.curve.getPoint(Math.min(1, e + 0.02), ahead);
+            item.entry.robot.group.position.copy(pos);
+            if (ahead.distanceToSquared(pos) > 0.0004) {
+              item.entry.robot.yaw = Math.atan2(ahead.x - pos.x, ahead.z - pos.z);
+            }
+            item.entry.robot.moving = 1;
+          });
+        }, function () {
+          if (state.cancelled) return;
+          items.forEach(function (item) { restoreParticipant(item.entry); });
+          if (storyReturning === state) storyReturning = null;
+        });
+      }
+      function finishStoryReturnInstant() {
+        if (!storyReturning) return;
+        storyReturning.cancelled = true;
+        storyReturning.items.forEach(function (item) { restoreParticipant(item.entry); });
+        storyReturning = null;
+      }
+
+      /* --- actor moves on the stage --- */
+      function storyMove(robot, to, yaw, dur, opts) {
+        opts = opts || {};
+        robot.homeYaw = yaw;
+        storyMoves.push({
+          robot: robot,
+          from: robot.group.position.clone(),
+          via: opts.via || null,
+          to: to.clone(),
+          yaw: yaw, dur: dur, t: 0,
+          steady: !!opts.steady,
+          movingScale: opts.movingScale || 1,
+          hopEvery: opts.hopEvery || 0,
+          hopPower: opts.hopPower || 5.2,
+          nextHop: 0.12
+        });
+      }
+      function ensureStoryStaged() {
+        storyMoves.forEach(function (move) {
+          move.robot.group.position.copy(move.to);
+          move.robot.yaw = move.yaw;
+          move.robot.homeYaw = move.yaw;
+          move.robot.moving = 0;
+        });
+        storyMoves = [];
+      }
+      function updateStoryMoves(dt) {
+        for (var i = storyMoves.length - 1; i >= 0; i--) {
+          var move = storyMoves[i];
+          move.t += dt;
+          var k = Math.min(1, move.t / move.dur);
+          var e = move.steady ? k : ease(k);
+          var pos = new THREE.Vector3();
+          if (move.via) bezierPoint(move.from, move.via, move.to, e, pos);
+          else pos.lerpVectors(move.from, move.to, e);
+          var robot = move.robot;
+          var dx = pos.x - robot.group.position.x;
+          var dz = pos.z - robot.group.position.z;
+          robot.group.position.copy(pos);
+          if (dx * dx + dz * dz > 0.000004 && k < 1) {
+            robot.yaw = Math.atan2(dx, dz);
+          }
+          robot.moving = move.movingScale;
+          robot.physBody.position.set(pos.x, pos.y + robot.radius, pos.z);
+          if (move.hopEvery && move.t >= move.nextHop && k < 1) {
+            move.nextHop += move.hopEvery;
+            robot.hopPower = move.hopPower;
+            robot.hopDelay = 0.01;
+          }
+          if (k >= 1) {
+            robot.yaw = move.yaw;
+            robot.homeYaw = move.yaw;
+            robot.moving = 0;
+            storyMoves.splice(i, 1);
+          }
+        }
+      }
+      function storyFace(robot, yaw) {
+        robot.homeYaw = yaw;
+      }
+      function resetStoryRibbon() {
+        storyRibbonDrop = 0;
+        if (storyRibbon) {
+          storyRibbon.visible = true;
+          storyRibbon.position.y = 1.05;
+          storyRibbon.material.opacity = 1;
+        }
+      }
+      function dropStoryRibbon() {
+        storyRibbonDrop = 0.0001;
+      }
+      function playStoryWhistle() {
+        if (!audioCtx || !soundOn) return;
+        playTone(2350, 2280, 0.16, "square", 0.035, 0);
+        playTone(2480, 2400, 0.16, "square", 0.022, 0.02);
+        playTone(2350, 2280, 0.3, "square", 0.035, 0.24);
+      }
+      function playStoryBeep(last) {
+        playTone(last ? 1320 : 880, last ? 1320 : 880, last ? 0.4 : 0.22,
+          "triangle", 0.1, 0);
+      }
+      function playStorySnore() {
+        if (!audioCtx || !soundOn) return;
+        playTone(196, 147, 0.55, "sine", 0.06, 0);
+        playTone(147, 196, 0.45, "sine", 0.045, 0.62);
+      }
+
+      /* --- the story script: seven pages in the story yard --- */
+      var STORY_QUIZ = [
+        {
+          zh: "“turtle”是什么意思？",
+          en: "What does turtle mean?",
+          word: "turtle",
+          options: ["乌龟", "兔子", "小鸟"],
+          answer: 0,
+          praiseZh: "答对啦！turtle 是乌龟。",
+          praiseEn: "Yes! Turtle means 乌龟。",
+          hintZh: "再想一想，慢慢走的是谁呀？",
+          hintEn: "Who walks slowly?"
+        },
+        {
+          zh: "哪个单词是“快”的意思？",
+          en: "Which word means fast?",
+          word: "fast",
+          options: ["slow", "fast", "sleep"],
+          answer: 1,
+          praiseZh: "答对啦！fast 是快，slow 是慢。",
+          praiseEn: "Yes! Fast means 快。",
+          hintZh: "兔子跑起来像一阵风，它是 fast 还是 slow？",
+          hintEn: "The rabbit is fast!"
+        },
+        {
+          zh: "“Slow and steady”是什么意思？",
+          en: "What does slow and steady mean?",
+          word: "steady",
+          options: ["慢慢走，不停下", "跑得最快", "睡个大觉"],
+          answer: 0,
+          praiseZh: "答对啦！慢慢走，不停下，就能到达。",
+          praiseEn: "Slow and steady wins the race!",
+          hintZh: "想一想乌龟是怎么赢的呢？",
+          hintEn: "The turtle never gave up."
+        }
+      ];
+      /* cameras approach from the east/northeast: the portrait pull-back
+         must stay clear of the houses southeast of the yard */
+      var STCAM_WIDE = shot(-9.5, 9.5, 11.5, -25.5, 2, 17.5);
+      var STCAM_BOOK = shot(-21.5, 4.6, 19.8, -29, 2.6, 14.2);
+      var STCAM_START = shot(-19.5, 4.6, 15.5, -27.8, 1.5, 20.4);
+      var STCAM_TRACK = shot(-18.5, 5.2, 15, -24.8, 1.4, 19.9);
+      var STCAM_TREE = shot(-14.8, 5, 17.5, -21.4, 1.8, 21.3);
+      var STCAM_FINISH = shot(-14.5, 5.2, 19.5, -21.2, 1.8, 20);
+      var STCAM_QUIZ = shot(-13, 8.5, 13, -24.5, 2, 18.5);
+
+      var STORY_SCENES = [
+        {
+          title: "故事开始",
+          steps: [
+            {
+              zh: "小朋友们集合啦！欢迎来到绘本故事屋，今天慧慧老师讲一个中英双语故事。",
+              en: "Welcome to the Story House! Today we will read a story together.",
+              dur: 8.5, cam: STCAM_WIDE,
+              action: function () { startStoryGather(); }
+            },
+            {
+              zh: "故事的名字叫《龟兔赛跑》。看，大绘本翻开啦！",
+              en: "The story is The Turtle and the Rabbit.",
+              dur: 7.5, cam: STCAM_BOOK,
+              word: { en: "book", zh: "绘本" },
+              action: function () {
+                ensureStoryGathered();
+                addStoryLabel("book", "#ff6b9d", -29.55, 4.35, 14.05, 1.0);
+                teacherRobot.hopPower = 4.6;
+                teacherRobot.hopDelay = 0.1;
+              }
+            },
+            {
+              zh: "听故事的时候，看到英文单词卡，就点一点，跟着读一读哦。",
+              en: "Tap the word cards and read with me!",
+              dur: 7.5, cam: STCAM_WIDE,
+              word: { en: "story", zh: "故事" },
+              action: function () {
+                ensureStoryGathered();
+                cheerRobots(false);
+              }
+            }
+          ]
+        },
+        {
+          title: "乌龟和兔子",
+          steps: [
+            {
+              zh: "森林边住着一只小乌龟，它走路慢慢的，一步一步。",
+              en: "This is Tilly the turtle. She walks slowly, step by step.",
+              dur: 8, cam: STCAM_START,
+              word: { en: "turtle", zh: "乌龟" },
+              action: function () {
+                ensureStoryGathered();
+                robotLabel(turtleRobot, "turtle", "#1d8a5f");
+                turtleRobot.hopPower = 3.6;
+                turtleRobot.hopDelay = 0.15;
+              }
+            },
+            {
+              zh: "还有一只小兔子，它跑起来快极了，像一阵风。",
+              en: "This is Benny the rabbit. He runs very fast!",
+              dur: 8, cam: STCAM_START,
+              word: { en: "rabbit", zh: "兔子" },
+              action: function () {
+                ensureStoryGathered();
+                robotLabel(rabbitRobot, "rabbit", "#ff8fab");
+                storyMove(rabbitRobot, new THREE.Vector3(-25.7, 0, 20.9),
+                  Math.PI / 2, 1.15, { hopEvery: 0.42, hopPower: 5.6 });
+                storyAfter(1.45, function () {
+                  storyMove(rabbitRobot, STORY_MARKS.rabbit.to,
+                    Math.PI / 2, 1.15, { hopEvery: 0.42, hopPower: 5.6 });
+                });
+              }
+            },
+            {
+              zh: "兔子说：乌龟太慢啦，我们比赛跑步吧！乌龟点点头：好呀。",
+              en: "Let's race! says the rabbit. Okay, says the turtle.",
+              dur: 8.5, cam: STCAM_TRACK,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyFace(turtleRobot, 0);
+                storyFace(rabbitRobot, Math.PI);
+                storyAfter(3.6, function () {
+                  storyFace(turtleRobot, Math.PI / 2);
+                  storyFace(rabbitRobot, Math.PI / 2);
+                });
+              }
+            }
+          ]
+        },
+        {
+          title: "比赛开始",
+          steps: [
+            {
+              zh: "小蓝裁判举起旗子：各就各位——",
+              en: "Ready...",
+              dur: 5.5, cam: STCAM_START,
+              action: function () {
+                ensureStoryGathered();
+                judgeRobot.hopPower = 5.2;
+                judgeRobot.hopDelay = 0.1;
+                playStoryBeep(false);
+              }
+            },
+            {
+              zh: "预备——",
+              en: "Set...",
+              dur: 5, cam: STCAM_START,
+              action: function () {
+                judgeRobot.hopPower = 5.2;
+                judgeRobot.hopDelay = 0.1;
+                playStoryBeep(false);
+              }
+            },
+            {
+              zh: "跑！兔子嗖地冲了出去，乌龟一步一步往前走。",
+              en: "Go! The rabbit runs fast. The turtle walks slowly.",
+              dur: 9, cam: STCAM_TRACK,
+              word: { en: "run", zh: "跑" },
+              action: function () {
+                ensureStoryGathered();
+                playStoryBeep(true);
+                playStoryWhistle();
+                judgeRobot.hopPower = 6.2;
+                judgeRobot.hopDelay = 0.05;
+                storyMove(rabbitRobot, new THREE.Vector3(-23.4, 0, 20.9),
+                  Math.PI / 2, 2.1, { hopEvery: 0.45, hopPower: 5.8 });
+                storyMove(turtleRobot, new THREE.Vector3(-26.7, 0, 19.5),
+                  Math.PI / 2, 7.2, { steady: true, movingScale: 0.55 });
+                cheerRobots(true);
+              }
+            }
+          ]
+        },
+        {
+          title: "兔子睡着了",
+          steps: [
+            {
+              zh: "兔子跑到大树下，回头一看，乌龟还远远的呢。",
+              en: "The rabbit stops under the tree. The turtle is far away.",
+              dur: 8.5, cam: STCAM_TREE,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyMove(rabbitRobot, new THREE.Vector3(-21.6, 0, 22.0),
+                  0.8, 2.6, {
+                    via: new THREE.Vector3(-22.6, 0, 21.6),
+                    hopEvery: 0.5, hopPower: 5.2
+                  });
+                storyMove(turtleRobot, new THREE.Vector3(-25.3, 0, 19.5),
+                  Math.PI / 2, 7.2, { steady: true, movingScale: 0.55 });
+              }
+            },
+            {
+              zh: "兔子打了个哈欠：我先睡一小觉，乌龟追不上我的。",
+              en: "I will take a nap, says the rabbit.",
+              dur: 8.5, cam: STCAM_TREE,
+              word: { en: "sleep", zh: "睡觉" },
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyRabbitSleep = true;
+                robotLabel(rabbitRobot, "sleep", "#9775fa");
+                addStoryLabel("Z z z", "#5a72b8", -21.1, 3.1, 21.9, 0.8, true);
+                playStorySnore();
+                storyAfter(2.6, playStorySnore);
+                storyMove(turtleRobot, new THREE.Vector3(-24.1, 0, 19.5),
+                  Math.PI / 2, 7.2, { steady: true, movingScale: 0.55 });
+              }
+            },
+            {
+              zh: "呼——呼——兔子睡着啦，梦里还在吃胡萝卜呢。",
+              en: "Zzz... The rabbit is sleeping.",
+              dur: 8, cam: STCAM_TREE,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                addStoryLabel("Z z z", "#5a72b8", -20.9, 3.5, 21.7, 0.65, true);
+                playStorySnore();
+                storyMove(turtleRobot, new THREE.Vector3(-23.2, 0, 19.5),
+                  Math.PI / 2, 6.8, { steady: true, movingScale: 0.55 });
+              }
+            }
+          ]
+        },
+        {
+          title: "乌龟不停下",
+          steps: [
+            {
+              zh: "乌龟走呀走，经过大树，看见了睡着的兔子。",
+              en: "The turtle walks past the sleeping rabbit.",
+              dur: 8.5, cam: STCAM_TREE,
+              word: { en: "walk", zh: "走" },
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                addStoryLabel("walk", "#1d8a5f", -22.7, 3.3, 19.5, 0.95);
+                storyMove(turtleRobot, new THREE.Vector3(-22.15, 0, 19.5),
+                  Math.PI / 2, 6.8, { steady: true, movingScale: 0.55 });
+              }
+            },
+            {
+              zh: "乌龟没有停下，一步，一步，离终点越来越近啦。",
+              en: "Step by step, the turtle keeps going.",
+              dur: 8.5, cam: STCAM_TRACK,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyMove(turtleRobot, new THREE.Vector3(-21.55, 0, 19.5),
+                  Math.PI / 2, 6.4, { steady: true, movingScale: 0.55 });
+                cheerRobots(false);
+              }
+            },
+            {
+              zh: "大家小声加油：加油，乌龟！慢慢走，也能到！",
+              en: "Go, turtle, go! Slow and steady!",
+              dur: 8.5, cam: STCAM_FINISH,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyMove(turtleRobot, new THREE.Vector3(-21.2, 0, 19.5),
+                  Math.PI / 2, 4.2, { steady: true, movingScale: 0.55 });
+                cheerRobots(true);
+              }
+            }
+          ]
+        },
+        {
+          title: "乌龟赢啦",
+          steps: [
+            {
+              zh: "乌龟冲过终点线啦！它赢啦！",
+              en: "The turtle wins the race!",
+              dur: 8, cam: STCAM_FINISH,
+              word: { en: "win", zh: "赢" },
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyMove(turtleRobot, new THREE.Vector3(-20.1, 0, 19.5),
+                  Math.PI / 2, 2.9, { steady: true, movingScale: 0.7 });
+                storyAfter(1.5, function () {
+                  dropStoryRibbon();
+                  if (storyMedal) storyMedal.visible = true;
+                  spawnConfetti(-20.9, 3.1, 20.2, 1.3);
+                  cheerRobots(true);
+                  robotLabel(turtleRobot, "win", "#e8590c");
+                });
+                storyAfter(2.8, function () {
+                  storyRabbitSleep = false;
+                  rabbitRobot.hopPower = 6.4;
+                  rabbitRobot.hopDelay = 0.05;
+                });
+              }
+            },
+            {
+              zh: "兔子醒啦，它跑过来，不好意思地笑了。",
+              en: "The rabbit wakes up and runs to the finish.",
+              dur: 8.5, cam: STCAM_FINISH,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyRabbitSleep = false;
+                storyMove(rabbitRobot, new THREE.Vector3(-20.15, 0, 20.9),
+                  Math.PI, 2.5, { hopEvery: 0.45, hopPower: 5.8 });
+                storyFace(turtleRobot, 0);
+              }
+            },
+            {
+              zh: "乌龟说：我们还是好朋友。慢慢走，不停下，就能到达。",
+              en: "We are friends. Slow and steady wins the race.",
+              dur: 9, cam: STCAM_WIDE,
+              word: { en: "friend", zh: "朋友" },
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyMove(turtleRobot, new THREE.Vector3(-23.7, 0, 19.3),
+                  0.15, 3.4, { steady: true, movingScale: 0.6 });
+                storyMove(rabbitRobot, new THREE.Vector3(-23.7, 0, 20.75),
+                  -0.15, 3.4, { hopEvery: 0.55, hopPower: 5.0 });
+                storyAfter(3.6, function () {
+                  addStoryLabel("好朋友", "#ff6b9d", -23.7, 3.9, 20, 1.0);
+                  spawnConfetti(-23.7, 3.4, 20, 1.25);
+                  cheerRobots(true);
+                });
+              }
+            },
+            {
+              zh: "故事讲完啦！你记住几个英文单词了呢？",
+              en: "The end! How many words do you remember?",
+              dur: 7.5, cam: STCAM_QUIZ,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                cheerRobots(false);
+              }
+            }
+          ]
+        },
+        {
+          title: "单词小测验",
+          steps: [
+            {
+              zh: "最后来玩单词小测验，答对有星星庆祝哦！",
+              en: "Time for the word quiz!",
+              dur: 7, cam: STCAM_QUIZ,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                storyQuizIdx = 0;
+                cheerRobots(false);
+              }
+            },
+            {
+              zh: "选一选，答案是哪个呢？",
+              en: "Choose the right answer!",
+              dur: 4, cam: STCAM_QUIZ, wait: true, quiz: true,
+              action: function () { showStoryQuizQuestion(0); }
+            },
+            {
+              zh: "今天我们读了《龟兔赛跑》，还学会了好多英文单词：turtle、rabbit、run、sleep、walk、win！",
+              en: "Great job! You learned many English words today!",
+              dur: 9.5, cam: STCAM_WIDE, finish: true,
+              word: { en: "star", zh: "星星" },
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+                spawnConfetti(-24.6, 3.6, 19.5, 1.4);
+                cheerRobots(true);
+              }
+            },
+            {
+              zh: "点一点乌龟、兔子、大树和大绘本，听听它们的英文名字。点录制按钮，还能拍下来分享哦！",
+              en: "Tap the turtle, the rabbit, the tree and the book!",
+              dur: 8, cam: STCAM_WIDE, wait: true, finish: true, free: true,
+              action: function () {
+                ensureStoryGathered();
+                ensureStoryStaged();
+              }
+            }
+          ]
+        }
+      ];
+
+      /* --- story flow control --- */
+      function updateStoryProgress() {
+        var scene = STORY_SCENES[storySceneIdx];
+        storyProgressText.innerHTML = "第 <b>" + (storySceneIdx + 1) + "</b> 页 / 共 " +
+          STORY_SCENES.length + " 页 · " + scene.title;
+        for (var i = 0; i < storySegments.children.length; i++) {
+          storySegments.children[i].className =
+            i < storySceneIdx ? "done" : (i === storySceneIdx ? "now" : "");
+        }
+      }
+      function startStoryStep() {
+        var step = STORY_SCENES[storySceneIdx].steps[storyStepIdx];
+        storyGen++;
+        storyStepT = 0;
+        storyTimers = [];
+        storyWaiting = !!step.wait;
+        storyFreeExplore = !!step.free;
+        storyQuiz.classList.toggle("show", !!step.quiz);
+        storyFinishBtn.classList.toggle("show", !!step.finish);
+        setStorySubtitle(step.zh, step.en, step.word || null);
+        if (step.cam) {
+          var camPos = step.cam.pos;
+          if (window.innerWidth < window.innerHeight) {
+            camPos = step.cam.target.clone()
+              .add(step.cam.pos.clone().sub(step.cam.target).multiplyScalar(1.38));
+          }
+          flyCamera(camPos, step.cam.target, 1.7);
+        }
+        if (step.action) step.action();
+      }
+      function goToStoryScene(idx) {
+        if (idx >= STORY_SCENES.length) { exitStory(true); return; }
+        storySceneIdx = idx;
+        storyStepIdx = 0;
+        /* flipping to a page collects its word cards, even when skipping */
+        STORY_SCENES[idx].steps.forEach(function (step) {
+          if (step.word) storyCollected[step.word.en] = true;
+        });
+        updateStoryWordCount();
+        clearStoryFx();
+        ensureStoryStaged();
+        startStoryPageFlip(idx);
+        updateStoryProgress();
+        startStoryStep();
+      }
+      function goNextStoryStep() {
+        if (!storyActive) return;
+        stopSpeech();
+        storyStepIdx++;
+        if (storyStepIdx >= STORY_SCENES[storySceneIdx].steps.length) {
+          goToStoryScene(storySceneIdx + 1);
+        } else {
+          startStoryStep();
+        }
+      }
+      function skipStory() {
+        if (!storyActive) return;
+        if (storyPaused) setStoryPaused(false);
+        stopSpeech();
+        storyTimers = [];
+        ensureStoryGathered();
+        ensureStoryStaged();
+        /* inside the quiz, skipping jumps to the summary */
+        if (storySceneIdx === STORY_SCENES.length - 1 && storyStepIdx < 2) {
+          storyStepIdx = 2;
+          startStoryStep();
+          return;
+        }
+        goToStoryScene(storySceneIdx + 1);
+      }
+      function setStoryPaused(paused) {
+        storyPaused = paused;
+        updateStoryPauseBtn();
+        if (window.speechSynthesis) {
+          try {
+            if (paused) window.speechSynthesis.pause();
+            else window.speechSynthesis.resume();
+          } catch (err) { /* subtitles carry on */ }
+        }
+      }
+      function showStoryQuizQuestion(idx) {
+        storyQuizIdx = idx;
+        storyQuizLocked = false;
+        var item = STORY_QUIZ[idx];
+        storyQuizTag.textContent = "单词小测验 · 第 " + (idx + 1) + " 题 / 共 " +
+          STORY_QUIZ.length + " 题";
+        storyQuizQ.textContent = item.zh;
+        storyQuizFeedback.textContent = "";
+        storyQuizOpts.innerHTML = "";
+        item.options.forEach(function (text, choice) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "storyQuizOpt";
+          btn.textContent = text;
+          btn.addEventListener("click", function () { answerStoryQuiz(choice, btn); });
+          storyQuizOpts.appendChild(btn);
+        });
+        storyQuiz.classList.add("show");
+        setStorySubtitle(item.zh, item.en, null);
+        speakWord(item.word);
+      }
+      function answerStoryQuiz(choice, btn) {
+        if (!storyActive || storyQuizLocked || storyPaused) return;
+        var item = STORY_QUIZ[storyQuizIdx];
+        if (choice === item.answer) {
+          storyQuizLocked = true;
+          btn.classList.add("correct");
+          Array.prototype.forEach.call(storyQuizOpts.children, function (b) { b.disabled = true; });
+          storyQuizFeedback.innerHTML = '<span class="stars">★★★</span> ' + item.praiseZh;
+          setStorySubtitle(item.praiseZh, item.praiseEn, null);
+          playCheer();
+          spawnConfetti(-24.6, 3.2, 19.5, 1.15);
+          cheerRobots(false);
+          storyAfter(2.6, function () {
+            if (storyQuizIdx + 1 < STORY_QUIZ.length) showStoryQuizQuestion(storyQuizIdx + 1);
+            else goNextStoryStep();
+          });
+        } else {
+          btn.classList.add("wrong");
+          btn.disabled = true;
+          storyQuizFeedback.textContent = item.hintZh;
+          setStorySubtitle(item.hintZh, item.hintEn, null);
+          playGentleNo();
+          teacherRobot.hopPower = 4.2;
+          teacherRobot.hopDelay = 0.05;
+        }
+      }
+      function startStory() {
+        if (storyActive || lessonActive || solarActive || matchActive || paradeActive) return;
+        finishReturnInstant();
+        finishMatchReturnInstant();
+        finishParadeReturnInstant();
+        finishStoryReturnInstant();
+        initAudio();
+        closeCardSilent();
+        followRobot = null;
+        updateFollowBtn();
+        selRing.visible = false;
+        storySaved = {
+          cam: camera.position.clone(),
+          tgt: controls.target.clone(),
+          autoRotate: controls.autoRotate,
+          freeProps: parkFreeProps()
+        };
+        controls.autoRotate = false;
+        controls.enabled = false;
+        lessonParticipants = storyStageSpots().map(function (spot) {
+          var robot = spot.robot;
+          var entry = {
+            robot: robot,
+            pos: robot.group.position.clone(),
+            yaw: robot.yaw,
+            homeYaw: robot.homeYaw,
+            mode: robot.mode,
+            target: robot.target.clone(),
+            idle: robot.idle
+          };
+          robot.mode = "stationary";
+          robot.idle = 0;
+          robot.trickT = -1;
+          robot.hopDelay = -1;
+          return entry;
+        });
+        storyCollected = {};
+        updateStoryWordCount();
+        storyMoves = [];
+        storyRabbitSleep = false;
+        rabbitRobot.parts.body.rotation.x = 0;
+        setStoryCostumes(true);
+        resetStoryRibbon();
+        clearStoryFx();
+        setStoryBookPage(-1);
+        if (!storySegments.children.length) {
+          for (var i = 0; i < STORY_SCENES.length; i++) {
+            storySegments.appendChild(document.createElement("span"));
+          }
+        }
+        storyActive = true;
+        storyPaused = false;
+        updateStoryPauseBtn();
+        document.body.classList.add("story-on");
+        storyUI.classList.add("show");
+        storyQuiz.classList.remove("show");
+        storyFinishBtn.classList.remove("show");
+        goToStoryScene(0);
+      }
+      function exitStory(completed) {
+        if (!storyActive) return;
+        stopSpeech();
+        storyTimers = [];
+        storyGen++;
+        storyMoves = [];
+        storyGather = null;
+        storyRabbitSleep = false;
+        rabbitRobot.parts.body.rotation.x = 0;
+        setStoryCostumes(false);
+        resetStoryRibbon();
+        clearStoryFx();
+        setStoryBookPage(-1);
+        storyFreeExplore = false;
+        storyActive = false;
+        storyPaused = false;
+        storyWaiting = false;
+        updateStoryPauseBtn();
+        document.body.classList.remove("story-on");
+        storyUI.classList.remove("show");
+        storyQuiz.classList.remove("show");
+        storyFinishBtn.classList.remove("show");
+        var saved = storySaved;
+        storySaved = null;
+        controls.enabled = true;
+        if (saved) {
+          controls.autoRotate = saved.autoRotate;
+          restoreFreeProps(saved.freeProps);
+        }
+        storyReturnHome();
+        if (completed) {
+          flyCamera(STCAM_WIDE.pos, STCAM_WIDE.target, 1.7);
+          toast("故事讲完啦，点录制影片分享给朋友吧");
+        } else {
+          if (saved) flyCamera(saved.cam, saved.tgt, 1.4);
+          toast("退出故事屋，自由玩耍啦");
+        }
+      }
+      storyBtn.addEventListener("click", startStory);
+      storyPauseBtn.addEventListener("click", function () { setStoryPaused(!storyPaused); });
+      storyNextBtn.addEventListener("click", skipStory);
+      storyExitBtn.addEventListener("click", function () { exitStory(false); });
+      storyFinishBtn.addEventListener("click", function () { exitStory(true); });
+      storyRecBtn.addEventListener("click", function () { recordBtn.click(); });
+      storySoundBtn.addEventListener("click", function () { soundBtn.click(); });
+
+      /* tap the actors and props in free explore to hear their names */
+      var storyRaycaster = new THREE.Raycaster();
+      var storyDownX = 0, storyDownY = 0, storyDownT = 0;
+      var STORY_LABEL_Y = {
+        house: 7.9, pencil: 6.4, books: 3.2, finish: 4.6, book: 4.4, tree: 5.4
+      };
+      renderer.domElement.addEventListener("pointerdown", function (e) {
+        storyDownX = e.clientX; storyDownY = e.clientY;
+        storyDownT = performance.now();
+      });
+      renderer.domElement.addEventListener("pointerup", function (e) {
+        if (!storyActive || storyPaused || !storyFreeExplore) return;
+        var dx = e.clientX - storyDownX, dy = e.clientY - storyDownY;
+        if (dx * dx + dy * dy > 64 || performance.now() - storyDownT > 450) return;
+        var ndc = new THREE.Vector2(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        storyRaycaster.setFromCamera(ndc, camera);
+        var hits = storyRaycaster.intersectObjects(
+          storyTapTargets.map(function (t) { return t.obj; }), true);
+        if (!hits.length) return;
+        var node = hits[0].object, found = null;
+        while (node && !found) {
+          for (var i = 0; i < storyTapTargets.length; i++) {
+            if (storyTapTargets[i].obj === node) { found = storyTapTargets[i]; break; }
+          }
+          node = node.parent;
+        }
+        if (!found) return;
+        var wp = new THREE.Vector3();
+        found.obj.getWorldPosition(wp);
+        var labelY = STORY_LABEL_Y[found.en];
+        if (labelY == null) {
+          labelY = wp.y + 3.4;
+          for (var r = 0; r < robots.length; r++) {
+            if (robots[r].group === found.obj) {
+              labelY = wp.y + robots[r].height + 0.85;
+              break;
+            }
+          }
+        }
+        clearStoryFx();
+        addStoryLabel(found.en, "#ff6b9d", wp.x, labelY, wp.z, 1.0);
+        storySubtitleZh.textContent = found.en + " —— " + found.zh;
+        storySubtitleEn.textContent = "Tap the word card and read with me!";
+        showStoryWord({ en: found.en, zh: found.zh });
+        speakLines([
+          { text: found.en, lang: "en-US" },
+          { text: found.zh, lang: "zh-CN" }
+        ], false);
+        playTone(880, 1320, 0.3, "triangle", 0.09, 0);
+      });
+
+      function updateStory(dt, time) {
+        updateStoryGather(dt);
+        updateStoryMoves(dt);
+        if (storyTimers.length) {
+          var due = storyTimers.slice();
+          storyTimers = storyTimers.filter(function (timer) {
+            timer.t -= dt;
+            return timer.t > 0;
+          });
+          for (var i = 0; i < due.length; i++) {
+            if (due[i].t <= 0 && due[i].gen === storyGen && storyActive) due[i].fn();
+            if (!storyActive) return;
+          }
+        }
+        if (!storyWaiting && storyActive) {
+          storyStepT += dt;
+          var step = STORY_SCENES[storySceneIdx].steps[storyStepIdx];
+          if (step && storyStepT >= step.dur &&
+              (speechDone || storyStepT >= step.dur + 5)) {
+            goNextStoryStep();
+            if (!storyActive) return;
+          }
+        }
+        /* floating labels bob; the Zzz drift upward and fade */
+        storyLabels.forEach(function (entry) {
+          if (entry.rise) {
+            entry.riseT += dt * 0.32;
+            if (entry.riseT > 1) entry.riseT -= 1;
+            entry.mesh.position.y = entry.baseY + entry.riseT * 1.1;
+            entry.mesh.material.opacity = 1 - entry.riseT * 0.75;
+          } else {
+            entry.mesh.position.y = entry.baseY +
+              Math.sin(time * 2.4 + entry.phase) * 0.09;
+          }
+        });
+        /* the rabbit leans back against the tree while asleep */
+        var leanTarget = storyRabbitSleep ? -0.42 : 0;
+        var body = rabbitRobot.parts.body;
+        body.rotation.x += (leanTarget - body.rotation.x) * Math.min(1, dt * 3.2);
+        if (storyRabbitSleep) {
+          rabbitRobot.parts.eyes.forEach(function (eye) { eye.scale.y = 0.12; });
+        }
+        /* the finish ribbon flutters down when the turtle crosses */
+        if (storyRibbonDrop > 0 && storyRibbonDrop < 1 && storyRibbon) {
+          storyRibbonDrop = Math.min(1, storyRibbonDrop + dt / 0.9);
+          var rk = storyRibbonDrop;
+          storyRibbon.position.y = 1.05 - rk * 0.78;
+          storyRibbon.material.opacity = 1 - rk * 0.85;
+          if (rk >= 1) storyRibbon.visible = false;
+        }
+        /* the drone's star sways on its string */
+        if (storyStarWand && storyStarWand.visible) {
+          storyStarWand.rotation.z = Math.sin(time * 1.9) * 0.16;
+          storyStarWand.rotation.x = Math.cos(time * 1.5) * 0.1;
+        }
+      }
+
       /* ---------- volleyball match: 3 versus 3 on the sports field ---------- */
       var matchActive = false, matchPaused = false, matchSlow = false;
       var matchPhase = "idle", matchPhaseT = 0;
@@ -6057,7 +8317,7 @@
         diffDescEl.textContent = diff().desc;
       }
       function openLineup() {
-        if (matchActive || lessonActive || paradeActive || solarActive) return;
+        if (matchActive || lessonActive || paradeActive || solarActive || storyActive) return;
         initAudio();
         renderLineup();
         lineupShade.classList.add("show");
@@ -6360,10 +8620,11 @@
       }
 
       function startMatch() {
-        if (matchActive || lessonActive || paradeActive || solarActive) return;
+        if (matchActive || lessonActive || paradeActive || solarActive || storyActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
+        finishStoryReturnInstant();
         initAudio();
         closeCardSilent();
         followRobot = null;
@@ -8614,10 +10875,11 @@
         });
       }
       function startParade() {
-        if (paradeActive || lessonActive || matchActive || solarActive) return;
+        if (paradeActive || lessonActive || matchActive || solarActive || storyActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
+        finishStoryReturnInstant();
         initAudio();
         closeCardSilent();
         followRobot = null;
@@ -9293,6 +11555,7 @@
         var dt = Math.min(rawDt, 0.05);
         if (lessonActive && lessonPaused) dt = 0; /* pause freezes the whole stage */
         if (solarActive && solarPaused) dt = 0;
+        if (storyActive && storyPaused) dt = 0;
         if (paradeActive && paradePaused) dt = 0;
         if (matchActive && matchPaused) dt = 0;
         else if (matchActive && matchSlow) dt *= 0.42; /* slow motion replay */
@@ -9318,7 +11581,7 @@
 
         /* lesson beat: teacher waves the pointer, students hop */
         var lessonPhaseNow = time % 6.5;
-        if (!lessonActive && !solarActive && !paradeActive && lessonPhaseNow > 4.55 && animate.lastLessonPhase <= 4.55) {
+        if (!lessonActive && !solarActive && !paradeActive && !storyActive && lessonPhaseNow > 4.55 && animate.lastLessonPhase <= 4.55) {
           studentRobots.forEach(function (s, idx) { s.hopDelay = 0.12 + idx * 0.17; });
           playSchoolBell();
         }
@@ -9356,6 +11619,8 @@
         /* guided physics lesson: staging, subtitles, quiz, effects */
         if (lessonActive) updateLesson(dt, time);
         if (solarActive) updateSolar(dt, time);
+        if (storyActive) updateStory(dt, time);
+        updateStoryYard(dt, time);
         /* volleyball match: rally AI, scoring, commentary, camera */
         updateMatch(dt, time);
         /* new year parade: formation, lights, countdown, fireworks */
@@ -9471,7 +11736,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，点太阳系课看八大行星，或去上物理课、打排球"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，点绘本故事屋听故事，或去上物理课、看太阳系、打排球"); }, 700);
     }
     })();
     </script>
