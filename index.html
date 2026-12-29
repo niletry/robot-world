@@ -478,6 +478,12 @@
         box-shadow: 0 6px 20px rgba(25,113,194,.45);
       }
       #matchBtn svg * { stroke: #fff; }
+      #soccerBtn {
+        background: linear-gradient(135deg, #2f9e44, #94d82d); color: #fff;
+        font-size: 16px; padding: 10px 20px; min-height: 48px;
+        box-shadow: 0 6px 20px rgba(47,158,68,.45);
+      }
+      #soccerBtn svg * { stroke: #fff; }
       body.match-on #controls, body.match-on #places, body.match-on #titleCard { display: none; }
       #matchUI { display: none; }
       #matchUI.show { display: block; }
@@ -759,6 +765,7 @@
         .quizOpt { min-height: 50px; font-size: 17px; }
         #lessonBtn { font-size: 15px; padding: 10px 17px; }
         #matchBtn { font-size: 15px; padding: 10px 16px; }
+        #soccerBtn { font-size: 15px; padding: 10px 16px; }
         #places { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; }
         .placeBtn { justify-content: center; }
         #matchScore { padding: 8px 11px 9px; font-size: 16px; max-width: 42vw; }
@@ -805,7 +812,6 @@
         #planetCard.show { animation: cardInM .3s ease; }
         #planetCard h2 { font-size: 26px; }
         #planetFact { font-size: 15px; margin-bottom: 10px; }
-        #placeStory { grid-column: span 2; }
         #storyBtn { font-size: 15px; padding: 10px 16px; }
         #storyProgress { padding: 8px 11px 9px; max-width: 44vw; }
         #storyProgress .lpLine { font-size: 12.5px; white-space: normal; line-height: 1.35; }
@@ -841,6 +847,7 @@
       <button class="placeBtn" id="placeHospital" type="button"></button>
       <button class="placeBtn" id="placeField" type="button"></button>
       <button class="placeBtn" id="placeStory" type="button"></button>
+      <button class="placeBtn" id="placeSoccer" type="button"></button>
     </nav>
 
     <div id="recChip" class="plate"></div>
@@ -861,6 +868,7 @@
       <button class="ctl" id="solarBtn" type="button"></button>
       <button class="ctl" id="storyBtn" type="button"></button>
       <button class="ctl" id="matchBtn" type="button"></button>
+      <button class="ctl" id="soccerBtn" type="button"></button>
       <button class="ctl" id="paradeBtn" type="button"></button>
       <button class="ctl" id="dayNightBtn" type="button"></button>
       <button class="ctl" id="followBtn" type="button"></button>
@@ -982,7 +990,7 @@
       <div id="matchBottom">
         <div id="matchHint" aria-live="polite"></div>
         <div id="matchSubtitle">
-          <span class="speaker">排球赛解说</span>
+          <span class="speaker" id="matchSpeaker">排球赛解说</span>
           <span id="matchSubtitleText"></span>
         </div>
       </div>
@@ -1025,10 +1033,10 @@
     </div>
 
     <div id="lineupShade"></div>
-    <div id="lineupCard" class="plate" role="dialog" aria-modal="true" aria-label="机器人排球赛阵容">
+    <div id="lineupCard" class="plate" role="dialog" aria-modal="true" aria-label="机器人比赛阵容">
       <div class="lineupHead">
-        <h2>机器人排球赛</h2>
-        <p>3 人一队，先到 5 分。机器人会自己判断落点、喊球、选战术。</p>
+        <h2 id="lineupTitle">机器人排球赛</h2>
+        <p id="lineupDesc">3 人一队，先到 5 分。机器人会自己判断落点、喊球、选战术。</p>
       </div>
       <div id="lineupTeams"></div>
       <div class="diffRow" role="group" aria-label="智能程度">
@@ -1136,6 +1144,7 @@
         exit: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
         field: '<svg viewBox="0 0 24 24" fill="none" stroke="#2fbf9b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c3.2-1.8 6.2 1.6 9.5 0v6c-3.3 1.6-6.3-1.8-9.5 0"/><path d="M3 21h18"/></svg>',
         volleyball: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.8 3 3.6 6.6 2.4 10.2M3.6 9.5c4.4-.6 8.2.8 10.8 3.7M20.4 9.2c-3.4 2.2-5 5.4-4.9 9.6M7.2 19.8c1.2-3.6 3.8-6 7.2-6.6"/></svg>',
+        soccer: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l2.7 2-1 3.2h-3.4l-1-3.2z"/><path d="M12 3v5.2M20.6 9.4l-5.9.8M17.9 19l-4.2-5.6M6.1 19l4.2-5.6M3.4 9.4l5.9.8"/></svg>',
         speed: '<svg viewBox="0 0 24 24" fill="none" stroke="#9775fa" stroke-width="2.2" stroke-linecap="round"><path d="M4 15a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4.2-5.2"/><circle cx="12" cy="15" r="1.4" fill="#9775fa"/></svg>',
         parade: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v2.4M8.5 5.2h7"/><ellipse cx="12" cy="12" rx="6.2" ry="6.8"/><path d="M8.2 6.4c-1.6 3.4-1.6 7.8 0 11.2M15.8 6.4c1.6 3.4 1.6 7.8 0 11.2M12 5.2v13.6M9.5 21.2h5M12 18.8v2.4"/></svg>',
         camera: '<svg viewBox="0 0 24 24" fill="none" stroke="#dbe9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>',
@@ -1201,8 +1210,8 @@
       sunLight.position.set(38, 52, 24);
       sunLight.castShadow = true;
       sunLight.shadow.mapSize.set(1536, 1536);
-      sunLight.shadow.camera.left = -62; sunLight.shadow.camera.right = 62;
-      sunLight.shadow.camera.top = 62; sunLight.shadow.camera.bottom = -62;
+      sunLight.shadow.camera.left = -74; sunLight.shadow.camera.right = 74;
+      sunLight.shadow.camera.top = 74; sunLight.shadow.camera.bottom = -74;
       sunLight.shadow.camera.far = 190;
       sunLight.shadow.bias = -0.0004;
       sunLight.shadow.normalBias = 0.03;
@@ -1510,6 +1519,7 @@
         var da = Math.random() * Math.PI * 2, dr = 18 + Math.random() * 26;
         var dotX = Math.cos(da) * dr, dotZ = Math.sin(da) * dr;
         if (Math.abs(dotX) < 15.5 && dotZ > 26 && dotZ < 53) continue; /* keep the sports field clear */
+        if (Math.abs(dotX - 34) < 15.5 && Math.abs(dotZ - 40) < 12) continue; /* and the football pitch */
         var dot = new THREE.Mesh(new THREE.CircleGeometry(0.35 + Math.random() * 0.5, 10),
           mat(Math.random() < 0.5 ? 0x8fdd7e : 0x6cc45e, 0.95));
         dot.rotation.x = -Math.PI / 2;
@@ -1523,6 +1533,7 @@
         var fa = Math.random() * Math.PI * 2, fr = 10.5 + Math.random() * 30;
         var flX = Math.cos(fa) * fr, flZ = Math.sin(fa) * fr;
         if (Math.abs(flX) < 15.5 && flZ > 26 && flZ < 53) continue; /* no flowers on the court */
+        if (Math.abs(flX - 34) < 15.5 && Math.abs(flZ - 40) < 12) continue; /* nor on the pitch */
         if (Math.abs(flX) < 2.4 && flZ > 8 && flZ < 33) continue; /* nor on the field path */
         var fl = ball(0.13, flowerColors[f % flowerColors.length], 0.6);
         fl.position.set(flX, 0.22, flZ);
@@ -1553,7 +1564,7 @@
       aoPool(0, 0, 3.6, 3.6, 0.1);
 
       /* ---------- hills, trees, clouds ---------- */
-      var hillData = [[-52, -38, 20, 8], [48, -46, 24, 10], [-62, 14, 18, 7], [60, 26, 20, 8], [4, -68, 28, 11], [-30, 58, 22, 8], [38, 58, 18, 7]];
+      var hillData = [[-52, -38, 20, 8], [48, -46, 24, 10], [-62, 14, 18, 7], [60, 26, 20, 8], [4, -68, 28, 11], [-30, 58, 22, 8], [57, 69, 17, 7]];
       hillData.forEach(function (h, idx) {
         var hill = ball(h[2], idx % 2 ? 0x63bd63 : 0x74cc70, 0.95, true);
         hill.scale.y = h[3] / h[2];
@@ -3018,8 +3029,8 @@
       var scoreTex = new THREE.CanvasTexture(scoreCanvas);
       scoreTex.colorSpace = THREE.SRGBColorSpace;
       scoreTex.anisotropy = 4;
-      function drawScoreboard(red, blue) {
-        var g = scoreCanvas.getContext("2d");
+      function drawScoreboardOn(canvas, tex, title, footer, red, blue) {
+        var g = canvas.getContext("2d");
         g.fillStyle = "#1d3557";
         g.fillRect(0, 0, 1024, 320);
         g.strokeStyle = "#ffd93d"; g.lineWidth = 10;
@@ -3027,7 +3038,7 @@
         g.textAlign = "center"; g.textBaseline = "middle";
         g.fillStyle = "#ffd93d";
         g.font = "700 54px 'PingFang SC','Microsoft YaHei',sans-serif";
-        g.fillText("机器人排球赛", 512, 58);
+        g.fillText(title, 512, 58);
         g.fillStyle = "#e03131";
         g.beginPath(); if (g.roundRect) g.roundRect(70, 108, 330, 150, 28); else g.rect(70, 108, 330, 150); g.fill();
         g.fillStyle = "#1971c2";
@@ -3044,8 +3055,11 @@
         g.fillText(":", 512, 180);
         g.fillStyle = "#a9c6de";
         g.font = "700 36px 'PingFang SC','Microsoft YaHei',sans-serif";
-        g.fillText("先到 5 分获胜", 512, 286);
-        scoreTex.needsUpdate = true;
+        g.fillText(footer, 512, 286);
+        tex.needsUpdate = true;
+      }
+      function drawScoreboard(red, blue) {
+        drawScoreboardOn(scoreCanvas, scoreTex, "机器人排球赛", "先到 5 分获胜", red, blue);
       }
       drawScoreboard(0, 0);
 
@@ -3369,6 +3383,370 @@
           field.add(buntingLine);
         });
         aoPool(0, FIELD_Z, 14.6, 8.6, 0.07);
+      })();
+
+      /* ---------- football pitch (east of the sports field) ---------- */
+      var SOCCER_CX = 34, SOCCER_CZ = 40;
+      var PITCH_HALF_L = 13, PITCH_HALF_W = 9.5;
+      var GOAL_HALF_W = 2.8, GOAL_H = 2.3;
+      var soccerScoreCanvas = document.createElement("canvas");
+      soccerScoreCanvas.width = 1024; soccerScoreCanvas.height = 320;
+      var soccerScoreTex = new THREE.CanvasTexture(soccerScoreCanvas);
+      soccerScoreTex.colorSpace = THREE.SRGBColorSpace;
+      soccerScoreTex.anisotropy = 4;
+      function drawSoccerScoreboard(red, blue) {
+        drawScoreboardOn(soccerScoreCanvas, soccerScoreTex,
+          "机器人足球赛", "先进 3 球获胜", red, blue);
+      }
+      drawSoccerScoreboard(0, 0);
+
+      (function buildSoccerField() {
+        var pitch = new THREE.Group();
+        scene.add(pitch);
+        var CX = SOCCER_CX, CZ = SOCCER_CZ;
+
+        /* connector path from the volleyball apron to the pitch gate */
+        var linkPath = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 3.2), mat(0xf7d9a0, 0.95));
+        linkPath.rotation.x = -Math.PI / 2;
+        linkPath.position.set(16.9, 0.026, CZ);
+        linkPath.receiveShadow = true;
+        pitch.add(linkPath);
+        for (var lsi = 0; lsi < 4; lsi++) {
+          var lstone = new THREE.Mesh(new THREE.CircleGeometry(0.42, 12), mat(0xffe9c4, 0.9));
+          lstone.rotation.x = -Math.PI / 2;
+          lstone.position.set(13.9 + lsi * 2.05, 0.04, CZ + (lsi % 2 ? 0.72 : -0.72));
+          lstone.receiveShadow = true;
+          pitch.add(lstone);
+        }
+
+        /* mown stripes: alternating greens, darker apron around */
+        var apron = new THREE.Mesh(new THREE.PlaneGeometry(30.5, 23), mat(0x3f9e4d, 0.95));
+        apron.rotation.x = -Math.PI / 2;
+        apron.position.set(CX, 0.028, CZ);
+        apron.receiveShadow = true;
+        pitch.add(apron);
+        var stripeW = (PITCH_HALF_L * 2 + 2.4) / 8;
+        for (var sti = 0; sti < 8; sti++) {
+          var stripe = new THREE.Mesh(
+            new THREE.PlaneGeometry(stripeW, PITCH_HALF_W * 2 + 2.4),
+            mat(sti % 2 ? 0x54b84e : 0x62c75a, 0.95));
+          stripe.rotation.x = -Math.PI / 2;
+          stripe.position.set(CX - PITCH_HALF_L - 1.2 + stripeW * (sti + 0.5), 0.038, CZ);
+          stripe.receiveShadow = true;
+          pitch.add(stripe);
+        }
+
+        function pitchLine(w, d, x, z) {
+          var line = box(w, 0.03, d, 0xffffff, 0.7);
+          line.position.set(x, 0.056, z);
+          line.castShadow = false;
+          pitch.add(line);
+        }
+        /* boundary, halfway line, centre circle and spot */
+        pitchLine(0.2, PITCH_HALF_W * 2 + 0.2, CX - PITCH_HALF_L, CZ);
+        pitchLine(0.2, PITCH_HALF_W * 2 + 0.2, CX + PITCH_HALF_L, CZ);
+        pitchLine(PITCH_HALF_L * 2 + 0.2, 0.2, CX, CZ - PITCH_HALF_W);
+        pitchLine(PITCH_HALF_L * 2 + 0.2, 0.2, CX, CZ + PITCH_HALF_W);
+        pitchLine(0.18, PITCH_HALF_W * 2, CX, CZ);
+        var centreRing = new THREE.Mesh(new THREE.RingGeometry(3.05, 3.25, 44), mat(0xffffff, 0.7));
+        centreRing.rotation.x = -Math.PI / 2;
+        centreRing.position.set(CX, 0.052, CZ);
+        centreRing.receiveShadow = true;
+        pitch.add(centreRing);
+        var centreSpot = new THREE.Mesh(new THREE.CircleGeometry(0.24, 16), mat(0xffffff, 0.7));
+        centreSpot.rotation.x = -Math.PI / 2;
+        centreSpot.position.set(CX, 0.052, CZ);
+        pitch.add(centreSpot);
+        /* penalty boxes, small boxes, penalty spots, corner arcs */
+        [-1, 1].forEach(function (s) {
+          var goalX = CX + s * PITCH_HALF_L;
+          pitchLine(0.18, 11, goalX - s * 4.2, CZ);
+          pitchLine(4.2, 0.18, goalX - s * 2.1, CZ - 5.5);
+          pitchLine(4.2, 0.18, goalX - s * 2.1, CZ + 5.5);
+          pitchLine(0.18, 6.2, goalX - s * 1.8, CZ);
+          pitchLine(1.8, 0.18, goalX - s * 0.9, CZ - 3.1);
+          pitchLine(1.8, 0.18, goalX - s * 0.9, CZ + 3.1);
+          var penSpot = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14), mat(0xffffff, 0.7));
+          penSpot.rotation.x = -Math.PI / 2;
+          penSpot.position.set(goalX - s * 3.1, 0.052, CZ);
+          pitch.add(penSpot);
+          var arc = new THREE.Mesh(
+            new THREE.RingGeometry(2.35, 2.53, 26, 1,
+              s < 0 ? -Math.PI / 2.6 : Math.PI - Math.PI / 2.6, Math.PI / 1.3),
+            mat(0xffffff, 0.7));
+          arc.rotation.x = -Math.PI / 2;
+          arc.position.set(goalX - s * 3.1, 0.05, CZ);
+          pitch.add(arc);
+        });
+        [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (c) {
+          var arc2 = new THREE.Mesh(
+            new THREE.RingGeometry(0.82, 0.98, 14, 1,
+              Math.atan2(c[1], c[0]) - Math.PI / 4, Math.PI / 2),
+            mat(0xffffff, 0.7));
+          arc2.rotation.x = -Math.PI / 2;
+          arc2.rotation.z = Math.PI / 2;
+          arc2.position.set(CX + c[0] * PITCH_HALF_L, 0.05, CZ + c[1] * PITCH_HALF_W);
+          pitch.add(arc2);
+        });
+
+        /* goals: white posts and bar, netted box behind */
+        var goalNetCanvas = document.createElement("canvas");
+        goalNetCanvas.width = 256; goalNetCanvas.height = 256;
+        var gg = goalNetCanvas.getContext("2d");
+        gg.clearRect(0, 0, 256, 256);
+        gg.strokeStyle = "rgba(255,255,255,0.95)";
+        gg.lineWidth = 3;
+        for (var gvi = 0; gvi <= 8; gvi++) {
+          gg.beginPath(); gg.moveTo(gvi * 32, 0); gg.lineTo(gvi * 32, 256); gg.stroke();
+          gg.beginPath(); gg.moveTo(0, gvi * 32); gg.lineTo(256, gvi * 32); gg.stroke();
+        }
+        var goalNetTex = new THREE.CanvasTexture(goalNetCanvas);
+        goalNetTex.colorSpace = THREE.SRGBColorSpace;
+        goalNetTex.wrapS = goalNetTex.wrapT = THREE.RepeatWrapping;
+        var goalNetMat = new THREE.MeshStandardMaterial({
+          map: goalNetTex, transparent: true, alphaTest: 0.08,
+          side: THREE.DoubleSide, roughness: 0.85
+        });
+        function makeGoal(s) {
+          var goalX = CX + s * PITCH_HALF_L;
+          var depth = 1.7;
+          [-GOAL_HALF_W, GOAL_HALF_W].forEach(function (pz) {
+            var post = cyl(0.1, 0.1, GOAL_H + 0.1, 0xffffff, 12, 0.4);
+            post.position.set(goalX, (GOAL_H + 0.1) / 2, CZ + pz);
+            pitch.add(post);
+            var backPost = cyl(0.06, 0.06, GOAL_H * 0.72, 0xdbe9f5, 8, 0.5);
+            backPost.position.set(goalX + s * depth, GOAL_H * 0.36, CZ + pz);
+            pitch.add(backPost);
+            var topBar2 = cyl(0.05, 0.05, depth + 0.35, 0xdbe9f5, 8, 0.5);
+            topBar2.rotation.z = Math.PI / 2 - s * 0.42;
+            topBar2.position.set(goalX + s * depth / 2, GOAL_H - 0.28, CZ + pz);
+            pitch.add(topBar2);
+            /* solid for the ball, invisible to robot feet */
+            addStaticBox(goalX, GOAL_H / 2, CZ + pz, 0.1, GOAL_H / 2, 0.1, 0, true);
+          });
+          var crossbar = cyl(0.1, 0.1, GOAL_HALF_W * 2 + 0.2, 0xffffff, 12, 0.4);
+          crossbar.rotation.x = Math.PI / 2;
+          crossbar.position.set(goalX, GOAL_H, CZ);
+          pitch.add(crossbar);
+          addStaticBox(goalX, GOAL_H, CZ, 0.1, 0.1, GOAL_HALF_W, 0, true);
+          /* net: back, roof slope and two sides */
+          var back = new THREE.Mesh(
+            new THREE.PlaneGeometry(GOAL_HALF_W * 2, GOAL_H * 0.78), goalNetMat);
+          back.rotation.y = Math.PI / 2;
+          back.position.set(goalX + s * depth, GOAL_H * 0.39, CZ);
+          pitch.add(back);
+          var roof = new THREE.Mesh(
+            new THREE.PlaneGeometry(depth + 0.45, GOAL_HALF_W * 2), goalNetMat);
+          roof.rotation.x = -Math.PI / 2;
+          roof.rotation.z = s * 0.42;
+          roof.position.set(goalX + s * depth / 2, GOAL_H - 0.3, CZ);
+          pitch.add(roof);
+          [-GOAL_HALF_W, GOAL_HALF_W].forEach(function (pz) {
+            var side = new THREE.Mesh(
+              new THREE.PlaneGeometry(depth, GOAL_H * 0.9), goalNetMat);
+            side.position.set(goalX + s * depth / 2, GOAL_H * 0.45, CZ + pz);
+            pitch.add(side);
+            addStaticBox(goalX + s * depth / 2, GOAL_H * 0.45, CZ + pz,
+              depth / 2, GOAL_H * 0.45, 0.06, 0, true);
+          });
+          addStaticBox(goalX + s * depth, GOAL_H * 0.4, CZ,
+            0.06, GOAL_H * 0.42, GOAL_HALF_W, 0, true);
+          /* team-colour ribbons on the posts */
+          var ribbon = box(0.16, 0.5, 0.16, s < 0 ? 0xe03131 : 0x1971c2, 0.6);
+          ribbon.position.set(goalX, GOAL_H + 0.32, CZ - GOAL_HALF_W);
+          pitch.add(ribbon);
+          var ribbon2 = ribbon.clone();
+          ribbon2.position.z = CZ + GOAL_HALF_W;
+          pitch.add(ribbon2);
+        }
+        makeGoal(-1);
+        makeGoal(1);
+
+        /* corner flags that flutter with the sports-field flags */
+        var cornerColors = [0xff6b6b, 0xffd93d, 0x2fbf9b, 0x4dabf7];
+        [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (c, ci) {
+          var fx = CX + c[0] * PITCH_HALF_L, fz = CZ + c[1] * PITCH_HALF_W;
+          var pole = cyl(0.045, 0.045, 1.9, 0xffd93d, 8, 0.5);
+          pole.position.set(fx, 0.95, fz);
+          pitch.add(pole);
+          var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.55, 6, 2),
+            new THREE.MeshStandardMaterial({
+              color: cornerColors[ci], side: THREE.DoubleSide, roughness: 0.85
+            }));
+          flag.position.set(fx + (c[0] < 0 ? 0.45 : -0.45), 1.62, fz);
+          flag.castShadow = true;
+          pitch.add(flag);
+          fieldFlags.push({ mesh: flag, phase: ci * 2.3, dir: c[0] < 0 ? 1 : -1 });
+        });
+
+        /* south bleachers for the crowd */
+        (function makeSoccerBleacher() {
+          var frontZ = CZ + 10.9, length = 16;
+          var tierColors = [0xdbe9f5, 0xc4dcee, 0xa9cde8];
+          for (var ti = 0; ti < 3; ti++) {
+            var tierH = 0.55 + ti * 0.55;
+            var tierZ = frontZ + ti * 0.88;
+            var tier = rbox(length, tierH, 0.92, tierColors[ti], 0.8);
+            tier.position.set(CX, tierH / 2, tierZ);
+            pitch.add(tier);
+            var cushion = box(length - 0.5, 0.1, 0.52, ti % 2 ? 0xffd93d : 0x2fbf9b, 0.75);
+            cushion.position.set(CX, tierH + 0.05, tierZ - 0.12);
+            cushion.castShadow = false;
+            pitch.add(cushion);
+          }
+          [-1, 1].forEach(function (sx) {
+            var rail = cyl(0.05, 0.05, 2.9, 0x8aa5ba, 8, 0.45);
+            rail.rotation.x = -0.62;
+            rail.position.set(CX + sx * (length / 2 - 0.08), 1.55, frontZ + 0.88);
+            pitch.add(rail);
+          });
+          var banner = makeSign("加油", "#2f9e44", "#ffffff", 2.7);
+          banner.position.set(CX, 0.92, frontZ - 0.52);
+          banner.rotation.y = Math.PI;
+          pitch.add(banner);
+          addStaticBox(CX, 0.85, frontZ + 0.88, length / 2, 0.85, 1.35, 0);
+          aoPool(CX, frontZ + 0.88, length * 0.56, 2.1, 0.12);
+        })();
+
+        /* team benches with little roofs on the north touchline */
+        [-6.2, 6.2].forEach(function (bx, bi) {
+          var bench = new THREE.Group();
+          var seat = rbox(4.4, 0.18, 0.85, 0xffffff, 0.7);
+          seat.position.y = 0.58;
+          bench.add(seat);
+          [-1.9, 1.9].forEach(function (lx) {
+            var leg = box(0.16, 0.58, 0.66, 0x8aa5ba, 0.6);
+            leg.position.set(lx, 0.29, 0);
+            bench.add(leg);
+            var roofPost = cyl(0.07, 0.07, 2.5, 0x5b7a94, 8, 0.5);
+            roofPost.position.set(lx, 1.25, -0.55);
+            bench.add(roofPost);
+          });
+          var roof = rbox(4.9, 0.16, 1.7, bi === 0 ? 0xff6b6b : 0x4dabf7, 0.65);
+          roof.position.set(0, 2.56, -0.18);
+          roof.rotation.x = 0.14;
+          bench.add(roof);
+          /* water bottles waiting on the bench */
+          [-1.4, -0.9, 1.15].forEach(function (wx) {
+            var bottle = cyl(0.11, 0.13, 0.44, 0x74c0fc, 10, 0.35);
+            bottle.position.set(wx, 0.9, 0.12);
+            bench.add(bottle);
+            var cap = cyl(0.07, 0.07, 0.1, 0xff6b6b, 8, 0.5);
+            cap.position.set(wx, 1.17, 0.12);
+            bench.add(cap);
+          });
+          bench.position.set(CX + bx, 0, CZ - 10.9);
+          pitch.add(bench);
+          addStaticBox(CX + bx, 0.7, CZ - 10.9, 2.4, 0.7, 0.75, 0);
+          aoPool(CX + bx, CZ - 10.9, 2.9, 1.2, 0.12);
+        });
+
+        /* training cones and a crate of spare footballs by the west gate */
+        for (var coi = 0; coi < 5; coi++) {
+          var cone = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.72, 14), mat(0xff922b, 0.65));
+          cone.position.set(CX - PITCH_HALF_L + 1.6 + coi * 1.5, 0.36, CZ - PITCH_HALF_W - 1.5);
+          cone.castShadow = true;
+          pitch.add(cone);
+          var coneBand = cyl(0.21, 0.26, 0.16, 0xffffff, 14, 0.65);
+          coneBand.position.set(cone.position.x, 0.34, cone.position.z);
+          pitch.add(coneBand);
+        }
+        var crate = rbox(1.7, 0.75, 1.15, 0xc98a5a, 0.8);
+        crate.position.set(CX - PITCH_HALF_L - 2.2, 0.38, CZ + 6.4);
+        pitch.add(crate);
+        addStaticBox(CX - PITCH_HALF_L - 2.2, 0.4, CZ + 6.4, 0.9, 0.4, 0.62, 0);
+        [[-0.42, 0.95, -0.2], [0.4, 0.95, 0.22], [0, 1.32, 0]].forEach(function (bp) {
+          var spare = ball(0.4, 0xffffff, 0.5);
+          spare.position.set(CX - PITCH_HALF_L - 2.2 + bp[0], bp[1], CZ + 6.4 + bp[2]);
+          pitch.add(spare);
+          var spot = ball(0.16, 0x22303c, 0.5);
+          spot.position.set(spare.position.x + 0.2, bp[1] + 0.3, spare.position.z + 0.18);
+          pitch.add(spot);
+        });
+
+        /* gate sign where the path arrives */
+        [-2.4, 2.4].forEach(function (pz) {
+          var signPost = cyl(0.12, 0.15, 4.1, 0x2f9e44, 12, 0.6);
+          signPost.position.set(CX - PITCH_HALF_L - 3.4, 2.05, CZ + pz);
+          pitch.add(signPost);
+          var signCap = ball(0.24, 0xffd93d, 0.4);
+          signCap.position.set(CX - PITCH_HALF_L - 3.4, 4.28, CZ + pz);
+          pitch.add(signCap);
+          addStaticCircle(CX - PITCH_HALF_L - 3.4, CZ + pz, 0.32, 1.2);
+        });
+        var gateSign = makeSign("足球场", "#2f9e44", "#ffffff", 5.0);
+        gateSign.position.set(CX - PITCH_HALF_L - 3.4, 3.75, CZ);
+        gateSign.rotation.y = Math.PI / 2;
+        pitch.add(gateSign);
+
+        /* big scoreboard on the north side, facing the crowd */
+        [-3.6, 3.6].forEach(function (px) {
+          var boardPost = cyl(0.14, 0.18, 6.9, 0x33536e, 12, 0.5);
+          boardPost.position.set(CX + px, 3.45, CZ - 13.4);
+          pitch.add(boardPost);
+          addStaticCircle(CX + px, CZ - 13.4, 0.36, 1.6);
+        });
+        var soccerScoreFace = new THREE.MeshStandardMaterial({
+          map: soccerScoreTex, roughness: 0.55,
+          emissive: 0xffffff, emissiveMap: soccerScoreTex, emissiveIntensity: 0
+        });
+        signMats.push(soccerScoreFace);
+        var soccerBoard = new THREE.Mesh(new THREE.BoxGeometry(7.9, 2.45, 0.2),
+          [mat(0x1d3557, 0.6), mat(0x1d3557, 0.6), mat(0x1d3557, 0.6),
+           mat(0x1d3557, 0.6), soccerScoreFace, soccerScoreFace]);
+        soccerBoard.position.set(CX, 6.05, CZ - 13.4);
+        soccerBoard.castShadow = true;
+        pitch.add(soccerBoard);
+        var soccerBoardRoof = rbox(8.4, 0.28, 0.9, 0x2fbf9b, 0.65);
+        soccerBoardRoof.position.set(CX, 7.42, CZ - 13.4);
+        pitch.add(soccerBoardRoof);
+
+        /* floodlights at the four corners, real spotlights at night */
+        function makeSoccerFloodlight(x, z, withSpot) {
+          var g = new THREE.Group();
+          var pole = cyl(0.13, 0.19, 7.7, 0x5b7a94, 12, 0.45);
+          pole.position.y = 3.85;
+          g.add(pole);
+          var headBar = box(1.7, 0.16, 0.16, 0x33536e, 0.5);
+          headBar.position.y = 7.72;
+          g.add(headBar);
+          [-0.58, 0, 0.58].forEach(function (hx) {
+            var lampBox = rbox(0.46, 0.36, 0.3, 0x33536e, 0.5);
+            lampBox.position.set(hx, 7.55, 0);
+            g.add(lampBox);
+            var lampFace = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.26), floodLampMat);
+            lampFace.position.set(hx, 7.55, 0.16);
+            g.add(lampFace);
+          });
+          var glow = glowSprite("rgba(255,233,168,0.9)");
+          glow.scale.set(5.2, 5.2, 1);
+          glow.position.y = 7.55;
+          glow.material.opacity = 0;
+          g.add(glow);
+          floodGlows.push(glow.material);
+          g.position.set(x, 0, z);
+          g.lookAt(CX, 0, CZ);
+          pitch.add(g);
+          addStaticCircle(x, z, 0.4, 1.8);
+          aoPool(x, z, 1.1, 1.1, 0.12);
+          if (withSpot) {
+            var spot = new THREE.SpotLight(0xffe9a8, 0, 52, 0.72, 0.55, 1.6);
+            spot.position.set(x, 7.55, z);
+            spot.target.position.set(CX, 0.6, CZ);
+            scene.add(spot);
+            scene.add(spot.target);
+            floodSpots.push(spot);
+          }
+        }
+        makeSoccerFloodlight(CX - 15.2, CZ - 11.6, true);
+        makeSoccerFloodlight(CX + 15.2, CZ - 11.6, false);
+        makeSoccerFloodlight(CX - 15.2, CZ + 11.6, false);
+        makeSoccerFloodlight(CX + 15.2, CZ + 11.6, true);
+
+        /* shade trees behind the east goal */
+        makeTree(CX + 17.5, CZ - 8.5, 1.1);
+        makeTree(CX + 17, CZ + 9.5, 0.95);
+        aoPool(CX, CZ, 15.5, 11, 0.06);
       })();
 
       /* selection ring */
@@ -4363,7 +4741,8 @@
       renderer.domElement.addEventListener("pointerup", function (e) {
         if (lessonActive || matchActive || solarActive ||
             (typeof paradeActive !== "undefined" && paradeActive) ||
-            (typeof storyActive !== "undefined" && storyActive)) return;
+            (typeof storyActive !== "undefined" && storyActive) ||
+            (typeof soccerActive !== "undefined" && soccerActive)) return;
         var dx = e.clientX - downX, dy = e.clientY - downY;
         if (performance.now() < suppressTapUntil) return;
         if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
@@ -4392,6 +4771,10 @@
         }
         if (matchActive) {
           if (e.key === "Escape") exitMatch(false);
+          return;
+        }
+        if (typeof soccerActive !== "undefined" && soccerActive) {
+          if (e.key === "Escape") exitSoccer(false);
           return;
         }
         if (typeof paradeActive !== "undefined" && paradeActive) {
@@ -4529,13 +4912,15 @@
         school: document.getElementById("placeSchool"),
         hospital: document.getElementById("placeHospital"),
         field: document.getElementById("placeField"),
-        story: document.getElementById("placeStory")
+        story: document.getElementById("placeStory"),
+        soccer: document.getElementById("placeSoccer")
       };
       placeBtns.plaza.innerHTML = ICONS.plaza + "<span>广场</span>";
       placeBtns.school.innerHTML = ICONS.school + "<span>学校</span>";
       placeBtns.hospital.innerHTML = ICONS.hospital + "<span>医院</span>";
       placeBtns.field.innerHTML = ICONS.field + "<span>运动场</span>";
       placeBtns.story.innerHTML = ICONS.book.replace('stroke="#ffffff"', 'stroke="#ff6b9d"') + "<span>故事屋</span>";
+      placeBtns.soccer.innerHTML = ICONS.soccer.replace(/stroke="#ffffff"/g, 'stroke="#2f9e44"') + "<span>足球场</span>";
       function setActivePlace(name) {
         Object.keys(placeBtns).forEach(function (key) {
           placeBtns[key].classList.toggle("on", key === name);
@@ -4562,7 +4947,12 @@
           field: {
             pos: narrow ? [16, 30, 78] : [18, 18, 70],
             target: [0, 1.6, 40],
-            msg: "到运动场啦，点排球赛征集机器人来比赛"
+            msg: "到运动场啦，点排球赛比赛，东边还有足球场"
+          },
+          soccer: {
+            pos: narrow ? [44, 30, 78] : [50, 18, 70],
+            target: [34, 1.6, 40],
+            msg: "到足球场啦，点足球赛，机器人组队开踢"
           },
           story: {
             pos: narrow ? [-3.5, 12.5, 9.5] : [-9.5, 9.5, 11.5],
@@ -5792,7 +6182,7 @@
         lessonReturning = null;
       }
       function startLesson() {
-        if (lessonActive || matchActive || paradeActive || solarActive || storyActive) return;
+        if (lessonActive || matchActive || paradeActive || solarActive || storyActive || soccerActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -6726,7 +7116,7 @@
         }
       }
       function startSolar() {
-        if (solarActive || lessonActive || matchActive || paradeActive || storyActive) return;
+        if (solarActive || lessonActive || matchActive || paradeActive || storyActive || soccerActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -7963,7 +8353,7 @@
         }
       }
       function startStory() {
-        if (storyActive || lessonActive || solarActive || matchActive || paradeActive) return;
+        if (storyActive || lessonActive || solarActive || matchActive || paradeActive || soccerActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -8208,11 +8598,11 @@
       };
       var DIFFS = {
         casual: { label: "休闲", react: 1.55, err: 1.55, adapt: 0.15, mistake: 1.5, speed: 0.92,
-          desc: "反应慢一点，判断落点容易看偏，失误多，适合小朋友看热闹。" },
+          desc: "反应慢一点，容易看偏，失误多，适合小朋友看热闹。" },
         serious: { label: "认真", react: 1, err: 0.85, adapt: 0.65, mistake: 1, speed: 1,
-          desc: "会喊球让球，会找空当，也会慢慢记住对手爱往哪边扣。" },
+          desc: "会喊球让球，会找空当，也会慢慢记住对手的习惯。" },
         pro: { label: "职业", react: 0.62, err: 0.42, adapt: 1, mistake: 0.62, speed: 1.09,
-          desc: "反应快，预判准，盯着弱点打，还会假扣真吊骗拦网。" }
+          desc: "反应快，预判准，盯着弱点打，还会用假动作骗对手。" }
       };
       var matchDifficulty = "serious";
       function diff() { return DIFFS[matchDifficulty]; }
@@ -8262,6 +8652,10 @@
         matchSpeedBtn.classList.toggle("on", matchSlow);
       }
       function updateMatchScoreUI() {
+        if (typeof soccerActive !== "undefined" && soccerActive) {
+          updateSoccerScoreUI();
+          return;
+        }
         var streakNote = "";
         if (matchBrain[0].streak >= 2) streakNote = " · 红队连得 " + matchBrain[0].streak + " 分";
         else if (matchBrain[1].streak >= 2) streakNote = " · 蓝队连得 " + matchBrain[1].streak + " 分";
@@ -8292,21 +8686,41 @@
       }
       function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
-      /* ----- pre-match lineup card ----- */
+      /* ----- pre-match lineup card (volleyball and football share it) ----- */
+      var lineupKind = "volley";
+      var lineupTitleEl = document.getElementById("lineupTitle");
+      var lineupDescEl = document.getElementById("lineupDesc");
+      var matchSpeakerEl = document.getElementById("matchSpeaker");
       function statText(skill) {
         return "攻 " + Math.round(skill.spike * 100) +
           " · 防 " + Math.round(skill.receive * 100) +
           " · 传 " + Math.round(skill.set * 100) +
           " · 拦 " + Math.round(skill.block * 100);
       }
+      function soccerStatText(skill) {
+        if (skill.role === "守门员") {
+          return "扑救 " + Math.round(skill.save * 100) +
+            " · 速度 " + Math.round(skill.speed * 14) +
+            " · 传球 " + Math.round(skill.pass * 100);
+        }
+        return "射门 " + Math.round(skill.shoot * 100) +
+          " · 传球 " + Math.round(skill.pass * 100) +
+          " · 带球 " + Math.round(skill.dribble * 100) +
+          " · 抢断 " + Math.round(skill.tackle * 100);
+      }
       function renderLineup() {
-        lineupTeamsEl.innerHTML = MATCH_LINEUPS.map(function (names, team) {
+        var soccer = lineupKind === "soccer";
+        lineupTitleEl.textContent = soccer ? "机器人足球赛" : "机器人排球赛";
+        lineupDescEl.textContent = soccer
+          ? "4 人一队，先进 3 球获胜。机器人会自己带球、传球、射门，守门员还会飞身扑救。"
+          : "3 人一队，先到 5 分。机器人会自己判断落点、喊球、选战术。";
+        lineupTeamsEl.innerHTML = (soccer ? SOCCER_LINEUPS : MATCH_LINEUPS).map(function (names, team) {
           var rows = names.map(function (name) {
-            var skill = PLAYER_SKILLS[name];
+            var skill = soccer ? SOCCER_SKILLS[name] : PLAYER_SKILLS[name];
             return '<div class="lineupPlayer"><span class="lpName">' + name + '</span>' +
               '<span class="lpRole">' + skill.role + '</span>' +
               '<span class="lpStrength">' + skill.strength + '</span>' +
-              '<span class="lpStats">' + statText(skill) + '</span></div>';
+              '<span class="lpStats">' + (soccer ? soccerStatText(skill) : statText(skill)) + '</span></div>';
           }).join("");
           return '<div class="lineupTeam ' + (team === 0 ? "red" : "blue") + '"><h3>' +
             TEAM_NAMES[team] + '</h3>' + rows + '</div>';
@@ -8316,9 +8730,10 @@
         });
         diffDescEl.textContent = diff().desc;
       }
-      function openLineup() {
-        if (matchActive || lessonActive || paradeActive || solarActive || storyActive) return;
+      function openLineup(kind) {
+        if (matchActive || lessonActive || paradeActive || solarActive || storyActive || soccerActive) return;
         initAudio();
+        lineupKind = kind || "volley";
         renderLineup();
         lineupShade.classList.add("show");
         lineupCard.classList.add("show");
@@ -8338,7 +8753,8 @@
       lineupShade.addEventListener("click", closeLineup);
       lineupStartBtn.addEventListener("click", function () {
         closeLineup();
-        startMatch();
+        if (lineupKind === "soccer") startSoccer();
+        else startMatch();
       });
       updateMatchPauseBtn();
       updateMatchSpeedBtn();
@@ -8479,7 +8895,8 @@
         var kit = new THREE.Group();
         var color = TEAM_COLORS[team];
         var parts = robot.parts;
-        if (robot.type === "walker" || robot.type === "student") {
+        if (robot.type === "walker" || robot.type === "student" ||
+            robot.type === "doctor" || robot.type === "nurse" || robot.type === "teacher") {
           var band = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.11, 10, 24), mat(color, 0.6));
           band.rotation.x = Math.PI / 2 - 0.16;
           band.position.y = 0.3;
@@ -8620,7 +9037,7 @@
       }
 
       function startMatch() {
-        if (matchActive || lessonActive || paradeActive || solarActive || storyActive) return;
+        if (matchActive || lessonActive || paradeActive || solarActive || storyActive || soccerActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -8732,6 +9149,7 @@
         updateMatchScoreUI();
         document.body.classList.add("match-on");
         matchUI.classList.add("show");
+        matchSpeakerEl.textContent = "排球赛解说";
         setActivePlace("field");
         var narrow = window.innerWidth < window.innerHeight;
         flyCamera(
@@ -8778,8 +9196,11 @@
           toast("退出比赛，机器人回到小镇生活啦");
         }
       }
-      matchBtn.addEventListener("click", openLineup);
-      matchExitBtn.addEventListener("click", function () { exitMatch(false); });
+      matchBtn.addEventListener("click", function () { openLineup("volley"); });
+      matchExitBtn.addEventListener("click", function () {
+        if (soccerActive) exitSoccer(false);
+        else exitMatch(false);
+      });
       matchPauseBtn.addEventListener("click", function () {
         matchPaused = !matchPaused;
         updateMatchPauseBtn();
@@ -8793,7 +9214,7 @@
       matchSpeedBtn.addEventListener("click", function () {
         matchSlow = !matchSlow;
         updateMatchSpeedBtn();
-        toast(matchSlow ? "慢动作回放，看清每一次扣杀" : "恢复正常速度");
+        toast(matchSlow ? "慢动作回放，看清每一个动作" : "恢复正常速度");
       });
       matchRecBtn.addEventListener("click", function () { recordBtn.click(); });
       matchSoundBtn.addEventListener("click", function () { soundBtn.click(); });
@@ -9872,7 +10293,7 @@
         var k = entry.poseT;
         var arms = parts.arms || [];
         if (kind === "cheer" || kind === "clap") {
-          if (k > 2.4 && matchPhase !== "trophy") { entry.poseT = -1; entry.poseKind = null; return; }
+          if (k > 2.4 && matchPhase !== "trophy" && soccerPhase !== "trophy") { entry.poseT = -1; entry.poseKind = null; return; }
           if (kind === "cheer") {
             arms.forEach(function (arm, ai) {
               arm.rotation.x = -2.75 + Math.sin(time * 11 + ai * 1.4) * 0.28;
@@ -10133,6 +10554,1362 @@
             FIELD_Z + (Math.max(FIELD_Z - 5.5, Math.min(FIELD_Z + 5.5, volleyMesh.position.z)) - FIELD_Z) * 0.3
           );
           var delta = desired.sub(controls.target).multiplyScalar(Math.min(1, dt * 2.1));
+          camera.position.add(delta);
+          controls.target.add(delta);
+        }
+      }
+
+
+      /* ---------- football match: 4 versus 4 on the pitch ---------- */
+      var soccerActive = false;
+      var soccerPhase = "idle"; /* entering / kickoff / play / restart / goal / trophy */
+      var soccerPhaseT = 0, soccerClock = 0, soccerClockShown = -1;
+      var soccerScore = [0, 0], soccerStreak = [0, 0];
+      var soccerPlayers = [[], []];
+      var soccerCarrier = null, soccerCarrierT = 0, soccerHeldBy = null, soccerHeldT = 0;
+      var soccerFlight = null, soccerLastTouch = 0, soccerLastKicker = null;
+      var soccerKickoffTeam = 0, soccerRestart = null, soccerSaved = null;
+      var soccerConcedeTeam = 0;
+      var soccerEntering = null, soccerDecisionT = 0, soccerSayT = 0;
+      var soccerPassStreak = 0, soccerHintsShown = {};
+      var SOCCER_LINEUPS = [
+        ["小绿", "汪汪机", "小黄", "大步"],
+        ["团团", "小蓝", "帮帮", "护士甜甜"]
+      ];
+      /* formation spots: [metres from own goal, lateral offset from centre] */
+      var SOCCER_HOMES = [
+        [[1.2, 0], [10.5, -3.2], [15, 4.4], [17.5, 0.6]],
+        [[1.2, 0], [7.5, 3.4], [11.5, 2.6], [16.5, -1.2]]
+      ];
+      var SOCCER_SKILLS = {
+        "小绿": { role: "守门员", strength: "记性好，站位准，扑救稳", speed: 5.3, shoot: 0.3, pass: 0.7, dribble: 0.4, tackle: 0.4, save: 0.84 },
+        "汪汪机": { role: "中场", strength: "四条腿跑得最快，带球像风", speed: 6.7, shoot: 0.68, pass: 0.82, dribble: 0.93, tackle: 0.8, save: 0.3 },
+        "小黄": { role: "边锋", strength: "个子小，钻空子一流", speed: 6.0, shoot: 0.82, pass: 0.74, dribble: 0.86, tackle: 0.58, save: 0.3 },
+        "大步": { role: "前锋", strength: "个子高，射门力量大", speed: 5.1, shoot: 0.96, pass: 0.6, dribble: 0.64, tackle: 0.7, save: 0.3 },
+        "团团": { role: "守门员", strength: "圆滚滚一堵墙，往门前一站", speed: 4.5, shoot: 0.35, pass: 0.66, dribble: 0.45, tackle: 0.5, save: 0.9 },
+        "小蓝": { role: "后卫", strength: "一传稳，抢断干净", speed: 5.7, shoot: 0.6, pass: 0.8, dribble: 0.7, tackle: 0.88, save: 0.3 },
+        "帮帮": { role: "中场", strength: "传球最准，脑子快", speed: 5.4, shoot: 0.68, pass: 0.96, dribble: 0.76, tackle: 0.68, save: 0.3 },
+        "护士甜甜": { role: "前锋", strength: "端着托盘也能射门", speed: 5.9, shoot: 0.86, pass: 0.72, dribble: 0.82, tackle: 0.64, save: 0.3 }
+      };
+      var soccerBtn = document.getElementById("soccerBtn");
+      soccerBtn.innerHTML = ICONS.soccer + "<span>足球赛</span>";
+      soccerBtn.addEventListener("click", function () { openLineup("soccer"); });
+
+      function soccerClockText() {
+        var s = Math.floor(soccerClock);
+        return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+      }
+      function updateSoccerScoreUI() {
+        var streakNote = "";
+        if (soccerStreak[0] >= 2) streakNote = " · 红队连进 " + soccerStreak[0] + " 球";
+        else if (soccerStreak[1] >= 2) streakNote = " · 蓝队连进 " + soccerStreak[1] + " 球";
+        matchScoreEl.innerHTML =
+          '<span class="red">红队</span><span class="scoreNum">' + soccerScore[0] + '</span>' +
+          '<span>:</span><span class="scoreNum">' + soccerScore[1] + '</span>' +
+          '<span class="blue">蓝队</span><small>' + diff().label +
+          '模式 · 先进 3 球 · ' + soccerClockText() + streakNote + '</small>';
+        drawSoccerScoreboard(soccerScore[0], soccerScore[1]);
+      }
+      function soccerSay(text, speak, force) {
+        if (!force && soccerSayT > 0) return;
+        soccerSayT = 1.7;
+        matchSay(text, speak);
+      }
+      function soccerHintOnce(key, text) {
+        if (soccerHintsShown[key]) return;
+        soccerHintsShown[key] = true;
+        matchHint(text, 3.4);
+      }
+      function playKick(power) {
+        if (!audioCtx || !soundOn) return;
+        playTone(150 + power * 40, 62, 0.18, "sine", 0.2, 0);
+      }
+      function playPostClang() {
+        if (!audioCtx || !soundOn) return;
+        playTone(920, 880, 0.34, "triangle", 0.13, 0);
+        playTone(1380, 1320, 0.22, "triangle", 0.07, 0.01);
+      }
+
+      /* the football: cannon body, parked on the centre spot between matches */
+      var SOCCER_BALL_R = 0.42;
+      var physSoccerMat = new CANNON.Material("football");
+      physWorld.addContactMaterial(new CANNON.ContactMaterial(physGroundMat, physSoccerMat,
+        { friction: 0.55, restitution: 0.56 }));
+      physWorld.addContactMaterial(new CANNON.ContactMaterial(physRobotMat, physSoccerMat,
+        { friction: 0.15, restitution: 0.4 }));
+      var soccerBallMesh = (function () {
+        var c = document.createElement("canvas");
+        c.width = 512; c.height = 256;
+        var g = c.getContext("2d");
+        g.fillStyle = "#ffffff"; g.fillRect(0, 0, 512, 256);
+        g.fillStyle = "#22303c";
+        function pentagon(x, y, r, rot) {
+          g.beginPath();
+          for (var i = 0; i < 5; i++) {
+            var a = rot + i * Math.PI * 2 / 5 - Math.PI / 2;
+            var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.closePath(); g.fill();
+        }
+        for (var row = 0; row < 3; row++) {
+          for (var col = 0; col < 5; col++) {
+            pentagon(col * 112 + (row % 2 ? 56 : 8), row * 92 + 34, 27, row * 0.7 + col);
+          }
+        }
+        g.strokeStyle = "rgba(35,64,90,0.35)"; g.lineWidth = 3;
+        for (var li = 0; li < 6; li++) {
+          g.beginPath(); g.moveTo(li * 102, 0); g.lineTo(li * 102 + 51, 256); g.stroke();
+        }
+        var tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        var mesh = new THREE.Mesh(new THREE.SphereGeometry(SOCCER_BALL_R, 26, 20),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.position.set(SOCCER_CX, SOCCER_BALL_R + 0.04, SOCCER_CZ);
+        scene.add(mesh);
+        return mesh;
+      })();
+      var soccerBallBody = new CANNON.Body({
+        mass: 0.5, material: physSoccerMat, shape: new CANNON.Sphere(SOCCER_BALL_R),
+        position: new CANNON.Vec3(SOCCER_CX, SOCCER_BALL_R + 0.04, SOCCER_CZ),
+        linearDamping: 0.06, angularDamping: 0.28, allowSleep: false
+      });
+      soccerBallBody.ccdSpeedThreshold = 6;
+      soccerBallBody.ccdIterations = 4;
+      physWorld.addBody(soccerBallBody);
+      var soccerBallInWorld = true;
+      function soccerBallEnsure() {
+        if (!soccerBallInWorld) { physWorld.addBody(soccerBallBody); soccerBallInWorld = true; }
+      }
+      function soccerBallPark() {
+        if (soccerBallInWorld) { physWorld.removeBody(soccerBallBody); soccerBallInWorld = false; }
+      }
+      function soccerBallRest() {
+        soccerBallEnsure();
+        soccerBallBody.collisionResponse = true;
+        soccerBallBody.position.set(SOCCER_CX, SOCCER_BALL_R + 0.04, SOCCER_CZ);
+        soccerBallBody.velocity.setZero();
+        soccerBallBody.angularVelocity.setZero();
+        soccerBallBody.quaternion.set(0, 0, 0, 1);
+        soccerBallBody.wakeUp();
+        soccerBallMesh.position.set(SOCCER_CX, SOCCER_BALL_R + 0.04, SOCCER_CZ);
+        soccerBallMesh.quaternion.identity();
+      }
+      function soccerBallPos() {
+        return soccerBallInWorld ? soccerBallBody.position : soccerBallMesh.position;
+      }
+      function syncSoccerBallMesh() {
+        if (!soccerBallInWorld) return;
+        soccerBallMesh.position.set(
+          soccerBallBody.position.x, soccerBallBody.position.y, soccerBallBody.position.z);
+        soccerBallMesh.quaternion.set(
+          soccerBallBody.quaternion.x, soccerBallBody.quaternion.y,
+          soccerBallBody.quaternion.z, soccerBallBody.quaternion.w);
+      }
+
+      function soccerGoalX(team) { return SOCCER_CX + TEAM_SIGNS[team] * PITCH_HALF_L; }
+      function soccerAtkDir(team) { return -TEAM_SIGNS[team]; }
+      function soccerHomePos(entry, shift) {
+        var s = TEAM_SIGNS[entry.team];
+        var home = SOCCER_HOMES[entry.team][entry.courtRole];
+        var x = SOCCER_CX + s * (PITCH_HALF_L - home[0]);
+        var z = SOCCER_CZ + home[1];
+        if (shift && entry.courtRole !== 0) {
+          var bp = soccerBallPos();
+          x += clampNum((bp.x - SOCCER_CX) * 0.3, -3.6, 3.6);
+          z += clampNum((bp.z - SOCCER_CZ) * 0.16, -1.5, 1.5);
+          if (soccerCarrier && soccerCarrier.team === entry.team) {
+            x += soccerAtkDir(entry.team) * 1.5;
+          } else if (soccerCarrier) {
+            x -= soccerAtkDir(entry.team) * 0.7;
+          }
+        }
+        return new THREE.Vector3(
+          clampNum(x, SOCCER_CX - PITCH_HALF_L + 0.8, SOCCER_CX + PITCH_HALF_L - 0.8),
+          0,
+          clampNum(z, SOCCER_CZ - PITCH_HALF_W + 0.9, SOCCER_CZ + PITCH_HALF_W - 0.9));
+      }
+      function soccerDist(a, b) {
+        return Math.hypot(a.x - b.x, a.z - b.z);
+      }
+      function soccerNearest(team, pos, fieldOnly) {
+        var best = null, bestD = 1e9;
+        soccerPlayers[team].forEach(function (entry) {
+          if (fieldOnly && entry.courtRole === 0) return;
+          var d = soccerDist(entry.robot.group.position, pos);
+          if (d < bestD) { bestD = d; best = entry; }
+        });
+        return best;
+      }
+
+      function startSoccer() {
+        if (soccerActive || matchActive || lessonActive || paradeActive || solarActive || storyActive) return;
+        finishReturnInstant();
+        finishMatchReturnInstant();
+        finishParadeReturnInstant();
+        finishStoryReturnInstant();
+        initAudio();
+        closeCardSilent();
+        followRobot = null;
+        updateFollowBtn();
+        selRing.visible = false;
+        soccerSaved = {
+          cam: camera.position.clone(),
+          tgt: controls.target.clone(),
+          autoRotate: controls.autoRotate
+        };
+        controls.autoRotate = false;
+        controls.enabled = true;
+        soccerScore = [0, 0];
+        soccerStreak = [0, 0];
+        soccerClock = 0;
+        soccerClockShown = -1;
+        soccerCarrier = null;
+        soccerHeldBy = null;
+        soccerFlight = null;
+        soccerRestart = null;
+        soccerPassStreak = 0;
+        soccerHintsShown = {};
+        soccerSayT = 0;
+        soccerKickoffTeam = Math.random() < 0.5 ? 0 : 1;
+        hideMatchHint();
+        matchParticipants = [];
+        matchCrowd = [];
+        soccerPlayers = [[], []];
+
+        SOCCER_LINEUPS.forEach(function (names, team) {
+          names.forEach(function (name, role) {
+            var robot = robotByName(name);
+            if (!robot) return;
+            var entry = saveParticipant(robot, "player",
+              new THREE.Vector3(SOCCER_CX, 0, SOCCER_CZ), 0);
+            entry.team = team;
+            entry.courtRole = role;
+            entry.skill = SOCCER_SKILLS[name];
+            entry.stamina = 1;
+            entry.speedFactor = 1;
+            entry.tiredSaid = false;
+            entry.kickT = -1;
+            entry.tackleCd = 0;
+            entry.decideT = 0;
+            entry.dribbleTarget = new THREE.Vector3(SOCCER_CX, 0, SOCCER_CZ);
+            entry.dest.copy(soccerHomePos(entry, false));
+            entry.destYaw = faceYaw(entry.dest.x, entry.dest.z, SOCCER_CX, SOCCER_CZ);
+            entry.targetPos.copy(entry.dest);
+            attachKit(robot, team);
+            setKitVisible(robot, true);
+            soccerPlayers[team].push(entry);
+          });
+        });
+        /* referee on the north touchline, doctor by the south bleachers */
+        matchCrowd.push(saveParticipant(teacherRobot, "referee",
+          new THREE.Vector3(SOCCER_CX, 0, SOCCER_CZ - 11.2), 0));
+        matchCrowd.push(saveParticipant(doctorRobot, "doctor",
+          new THREE.Vector3(SOCCER_CX - 10.5, 0, SOCCER_CZ + 10.5), Math.PI));
+        var namedSet = {};
+        matchParticipants.forEach(function (e) { namedSet[e.robot.name] = true; });
+        var crowdSeats = [
+          new THREE.Vector3(SOCCER_CX - 3.2, 1.17, SOCCER_CZ + 11.78),
+          new THREE.Vector3(SOCCER_CX + 3.2, 1.17, SOCCER_CZ + 11.78),
+          new THREE.Vector3(SOCCER_CX, 1.72, SOCCER_CZ + 12.66),
+          new THREE.Vector3(SOCCER_CX - 6.2, 1.72, SOCCER_CZ + 12.66)
+        ];
+        var crowdRobots = robots.filter(function (r) {
+          return !namedSet[r.name] && r.name !== "小飞";
+        }).slice(0, crowdSeats.length);
+        crowdRobots.forEach(function (robot, idx) {
+          var seat = crowdSeats[idx].clone();
+          if (robot.info.fly) seat.y = 6.4;
+          matchCrowd.push(saveParticipant(robot, "crowd", seat, Math.PI));
+        });
+        var droneRobot = robotByName("小飞");
+        if (droneRobot) {
+          matchCrowd.push(saveParticipant(droneRobot, "drone",
+            new THREE.Vector3(SOCCER_CX, 8.6, SOCCER_CZ - 8), 0));
+        }
+        matchParticipants.forEach(function (entry) {
+          entry.via = viaPointFor(entry.pos, entry.dest);
+          if (entry.robot.info.fly) {
+            entry.via.y = Math.max(entry.pos.y, entry.dest.y) + 2.6;
+          }
+        });
+
+        trophy.visible = false;
+        soccerBallRest();
+        soccerActive = true;
+        matchPaused = false;
+        matchSlow = false;
+        updateMatchPauseBtn();
+        updateMatchSpeedBtn();
+        updateSoccerScoreUI();
+        document.body.classList.add("match-on");
+        matchUI.classList.add("show");
+        matchSpeakerEl.textContent = "足球赛解说";
+        setActivePlace("soccer");
+        var narrow = window.innerWidth < window.innerHeight;
+        flyCamera(
+          narrow ? new THREE.Vector3(SOCCER_CX + 10, 30, SOCCER_CZ + 38)
+                 : new THREE.Vector3(SOCCER_CX + 16, 18, SOCCER_CZ + 30),
+          new THREE.Vector3(SOCCER_CX, 1.6, SOCCER_CZ), 1.9);
+        soccerPhase = "entering";
+        soccerPhaseT = 0;
+        soccerEntering = { t: 0, dur: 3.8 };
+        soccerSay(pickLine([
+          "征集到啦！红队对蓝队，4 人一队，先进 3 球获胜。",
+          "双方入场！汪汪机带球快，帮帮传球准，团团守门像一堵墙。",
+          "足球赛开始啦！机器人会自己带球、传球、射门，还会飞身扑救。"
+        ]), true, true);
+        playWhistle(2);
+        setTimeout(function () {
+          if (soccerActive) toast("点录制比赛，可以把整场比赛拍下来分享");
+        }, 2600);
+      }
+
+      function exitSoccer(completed) {
+        if (!soccerActive) return;
+        stopSpeech();
+        soccerActive = false;
+        matchPaused = false;
+        soccerPhase = "idle";
+        soccerFlight = null;
+        soccerCarrier = null;
+        soccerHeldBy = null;
+        soccerEntering = null;
+        trophy.visible = false;
+        hideMatchHint();
+        document.body.classList.remove("match-on");
+        matchUI.classList.remove("show");
+        soccerPlayers.forEach(function (team) {
+          team.forEach(function (entry) { setKitVisible(entry.robot, false); });
+        });
+        soccerBallRest();
+        var saved = soccerSaved;
+        soccerSaved = null;
+        if (saved) controls.autoRotate = saved.autoRotate;
+        returnMatchRobotsHome();
+        if (completed) {
+          toast("比赛结束，冠军诞生啦。点录制影片分享给朋友吧");
+        } else {
+          if (saved) flyCamera(saved.cam, saved.tgt, 1.5);
+          toast("退出比赛，机器人回到小镇生活啦");
+        }
+      }
+
+      /* ----- kicking the ball ----- */
+      function soccerKick(entry, target, speed, lift, flight) {
+        soccerBallEnsure();
+        var bp = soccerBallBody.position;
+        var dx = target.x - bp.x, dz = target.z - bp.z;
+        var dist = Math.hypot(dx, dz) || 0.001;
+        soccerBallBody.velocity.set(dx / dist * speed, lift || 0, dz / dist * speed);
+        soccerBallBody.angularVelocity.set(
+          dz / dist * speed / SOCCER_BALL_R * 0.7, 0,
+          -dx / dist * speed / SOCCER_BALL_R * 0.7);
+        soccerBallBody.collisionResponse = false;
+        soccerBallBody.wakeUp();
+        soccerCarrier = null;
+        soccerHeldBy = null;
+        soccerLastTouch = entry.team;
+        soccerLastKicker = entry;
+        entry.kickT = 0;
+        entry.robot.yaw = Math.atan2(dx, dz);
+        entry.robot.homeYaw = entry.robot.yaw;
+        playKick(clampNum(speed / 20, 0.2, 1));
+        soccerFlight = flight;
+        if (soccerFlight) {
+          soccerFlight.t = 0;
+          soccerFlight.fromTeam = entry.team;
+          soccerFlight.kicker = entry;
+        }
+      }
+      function soccerPassTo(entry, mate, kind) {
+        var mp = mate.robot.group.position;
+        var lead = mate.targetPos.clone().sub(mp);
+        var leadLen = Math.min(1.6, lead.length() * 0.35);
+        if (lead.length() > 0.01) lead.normalize().multiplyScalar(leadLen);
+        var target = new THREE.Vector3(mp.x + lead.x, 0, mp.z + lead.z);
+        var dist = soccerDist(entry.robot.group.position, target);
+        var speed = clampNum(7.5 + dist * 0.85, 9.5, 15.5);
+        var lift = kind === "throw" ? 2.6 : clampNum(dist * 0.14, 0.5, 2.4);
+        soccerKick(entry, target, speed, lift,
+          { kind: kind || "pass", receiver: mate });
+        soccerPassStreak++;
+        if (soccerPassStreak === 3) {
+          soccerHintOnce("passes", "连续传了 3 脚，配合越来越默契啦");
+        }
+      }
+      function soccerShoot(entry) {
+        var team = entry.team;
+        var atkGoalX = soccerGoalX(1 - team);
+        var bp = soccerBallPos();
+        var gk = soccerPlayers[1 - team][0];
+        var gkZ = gk.robot.group.position.z;
+        var side = gkZ > SOCCER_CZ ? -1 : 1;
+        if (Math.random() < 0.22) side = -side;
+        var aimZ = SOCCER_CZ + side * (1.45 + Math.random() * 1.0);
+        aimZ += (Math.random() + Math.random() - 1) *
+          (1 - entry.skill.shoot) * 2.7 * diff().err;
+        var dist = Math.abs(atkGoalX - bp.x);
+        var speed = clampNum(15 + entry.skill.shoot * 4.5 + dist * 0.22, 15, 21.5);
+        var lift = clampNum(dist * 0.15, 0.5, 3.0) * (0.45 + Math.random() * 0.75);
+        /* will the keeper read it? decided now, played out as the ball flies */
+        var onTarget = Math.abs(aimZ - SOCCER_CZ) < GOAL_HALF_W - 0.05;
+        var saveProb = gk.skill.save
+          - entry.skill.shoot * 0.22
+          - Math.abs(aimZ - SOCCER_CZ) / GOAL_HALF_W * 0.15
+          + (dist > 9 ? 0.13 : dist < 5 ? -0.16 : 0)
+          - (diff().err - 0.85) * 0.07;
+        saveProb = clampNum(saveProb, 0.16, 0.9);
+        var flight = {
+          kind: "shot", receiver: null, shooter: entry,
+          aimZ: aimZ, onTarget: onTarget,
+          savePlanned: onTarget && Math.random() < saveProb,
+          gkDived: false, prevX: bp.x
+        };
+        soccerKick(entry,
+          new THREE.Vector3(atkGoalX + soccerAtkDir(team) * 0.8, 0, aimZ),
+          speed, lift, flight);
+        soccerPassStreak = 0;
+        soccerSay(pickLine([
+          entry.robot.name + "射门！球像小炮弹一样飞向球门！",
+          "起脚打门！" + entry.robot.name + "瞄着球门角落踢！",
+          entry.robot.name + "射门啦，守门员盯紧了！"
+        ]), false, true);
+      }
+      function soccerClear(entry) {
+        var dir = soccerAtkDir(entry.team);
+        var bp = soccerBallPos();
+        var target = new THREE.Vector3(
+          clampNum(bp.x + dir * (9 + Math.random() * 4),
+            SOCCER_CX - PITCH_HALF_L + 2, SOCCER_CX + PITCH_HALF_L - 2),
+          0,
+          SOCCER_CZ + (Math.random() - 0.5) * 9);
+        soccerKick(entry, target, 13.5, 5.2, { kind: "clear", receiver: null });
+        soccerPassStreak = 0;
+      }
+
+      /* ----- phases: kickoff, restarts, goals, trophy ----- */
+      function soccerFormationTargets(kickoff) {
+        soccerPlayers.forEach(function (team) {
+          team.forEach(function (entry) {
+            entry.targetPos.copy(soccerHomePos(entry, !kickoff));
+            if (kickoff) {
+              var s = TEAM_SIGNS[entry.team];
+              var limitX = SOCCER_CX + s * 0.9;
+              entry.targetPos.x = s < 0
+                ? Math.min(entry.targetPos.x, limitX)
+                : Math.max(entry.targetPos.x, limitX);
+            }
+            entry.poseKind = null;
+            entry.poseT = -1;
+            entry.speedFactor = 1;
+          });
+        });
+      }
+      function soccerPlaceBall(x, z) {
+        soccerBallEnsure();
+        soccerBallBody.position.set(x, SOCCER_BALL_R + 0.04, z);
+        soccerBallBody.velocity.setZero();
+        soccerBallBody.angularVelocity.setZero();
+        soccerBallBody.collisionResponse = false;
+        soccerBallBody.wakeUp();
+        soccerBallMesh.position.set(x, SOCCER_BALL_R + 0.04, z);
+        soccerCarrier = null;
+        soccerHeldBy = null;
+        soccerFlight = null;
+      }
+      function setupKickoff(team, first) {
+        soccerKickoffTeam = team;
+        soccerFormationTargets(true);
+        soccerPlaceBall(SOCCER_CX, SOCCER_CZ);
+        var taker = soccerPlayers[team][3];
+        taker.targetPos.set(SOCCER_CX - soccerAtkDir(team) * 1.1, 0, SOCCER_CZ);
+        soccerPlayers[team][1].targetPos.set(
+          SOCCER_CX - soccerAtkDir(team) * 3.4, 0, SOCCER_CZ - 2.4);
+        soccerRestart = { kind: "kickoff", team: team, taker: taker };
+        soccerPhase = "kickoff";
+        soccerPhaseT = 0;
+        soccerPlayers.forEach(function (t) {
+          t.forEach(function (entry) {
+            entry.stamina = Math.min(1, entry.stamina + 0.14);
+            if (entry.stamina > 0.8) entry.tiredSaid = false;
+          });
+        });
+        if (first) {
+          soccerSay(TEAM_NAMES[team] + "先开球！" + taker.robot.name +
+            "站在中圈，比赛开始啦。", true, true);
+        } else {
+          soccerSay(TEAM_NAMES[team] + "开球，重新组织进攻。", false, true);
+        }
+        playWhistle(1);
+      }
+      function setupRestart(kind, team, spot, line) {
+        soccerFormationTargets(false);
+        soccerPlaceBall(spot.x, spot.z);
+        var taker;
+        if (kind === "goalkick") taker = soccerPlayers[team][0];
+        else taker = soccerNearest(team, spot, true);
+        taker.targetPos.set(
+          spot.x - soccerAtkDir(team) * (kind === "corner" ? 0.9 : 0.4), 0,
+          spot.z + (spot.z > SOCCER_CZ ? 0.9 : -0.9) * (kind === "throw" ? 1 : 0.4));
+        if (kind === "corner") {
+          /* attackers crowd the box, defenders guard it */
+          soccerPlayers[team].forEach(function (entry) {
+            if (entry === taker || entry.courtRole === 0) return;
+            entry.targetPos.set(
+              soccerGoalX(1 - team) - soccerAtkDir(team) * (2.6 + entry.courtRole),
+              0, SOCCER_CZ + (entry.courtRole - 2) * 2.6);
+          });
+          soccerPlayers[1 - team].forEach(function (entry) {
+            if (entry.courtRole === 0) return;
+            entry.targetPos.set(
+              soccerGoalX(1 - team) - soccerAtkDir(team) * (1.8 + entry.courtRole * 0.8),
+              0, SOCCER_CZ + (entry.courtRole - 2) * 2.2);
+          });
+        }
+        soccerRestart = { kind: kind, team: team, taker: taker, spot: spot };
+        soccerPhase = "restart";
+        soccerPhaseT = 0;
+        soccerSay(line, false, true);
+        playWhistle(1);
+      }
+      function executeRestart() {
+        var r = soccerRestart;
+        soccerRestart = null;
+        soccerPhase = "play";
+        soccerPhaseT = 0;
+        soccerDecisionT = 0;
+        if (!r) return;
+        var taker = r.taker;
+        if (r.kind === "kickoff") {
+          if (Math.random() < 0.45) {
+            soccerCarrier = taker;
+            soccerCarrierT = 0;
+            taker.decideT = 0.15;
+            soccerLastTouch = r.team;
+            soccerBallBody.collisionResponse = false;
+            soccerSay(taker.robot.name + "自己带球往前冲！", false, true);
+          } else {
+            soccerPassTo(taker, soccerPlayers[r.team][1]);
+            soccerSay(taker.robot.name + "把球传给" +
+              soccerPlayers[r.team][1].robot.name + "，进攻开始。", false, true);
+          }
+        } else if (r.kind === "throw") {
+          var mate = null, bestD = 1e9;
+          soccerPlayers[r.team].forEach(function (entry) {
+            if (entry === taker || entry.courtRole === 0) return;
+            var d = soccerDist(entry.robot.group.position, taker.robot.group.position);
+            if (d < bestD) { bestD = d; mate = entry; }
+          });
+          soccerHintOnce("throw", "球出了边线，要用手把球扔回场内，叫界外球");
+          soccerPassTo(taker, mate, "throw");
+        } else if (r.kind === "corner") {
+          var target = new THREE.Vector3(
+            soccerGoalX(1 - r.team) - soccerAtkDir(r.team) * 3.3, 0,
+            SOCCER_CZ + (Math.random() - 0.5) * 3.4);
+          var dist = soccerDist(taker.robot.group.position, target);
+          soccerKick(taker, target, clampNum(8 + dist * 0.55, 10, 14), 5.4,
+            { kind: "cross", receiver: null });
+          soccerHintOnce("corner", "防守方把球碰出底线，进攻方得到角球");
+          soccerSay(taker.robot.name + "开出角球，球飞向门前！", false, true);
+        } else if (r.kind === "goalkick") {
+          var mid = soccerPlayers[r.team][1];
+          var mp = mid.robot.group.position;
+          soccerKick(taker,
+            new THREE.Vector3(mp.x, 0, mp.z), 14.5, 5.6,
+            { kind: "clear", receiver: mid });
+          soccerSay(taker.robot.name + "大脚开出球门球。", false, true);
+        }
+      }
+      function soccerGoal(team, scorer) {
+        soccerScore[team]++;
+        soccerConcedeTeam = 1 - team;
+        soccerStreak[team]++;
+        soccerStreak[1 - team] = 0;
+        soccerFlight = null;
+        soccerCarrier = null;
+        soccerHeldBy = null;
+        soccerBallBody.collisionResponse = true;
+        soccerBallBody.velocity.scale(0.25, soccerBallBody.velocity);
+        updateSoccerScoreUI();
+        playWhistle(2);
+        crowdCheer(true);
+        var goalX = soccerGoalX(1 - team);
+        spawnConfetti(goalX, 3.2, SOCCER_CZ, 1.35);
+        soccerPlayers[team].forEach(function (entry, idx) {
+          entry.poseKind = "cheer";
+          entry.poseT = 0;
+          entry.robot.hopPower = 6.4;
+          entry.robot.hopDelay = 0.05 + idx * 0.14;
+          entry.targetPos.copy(entry.robot.group.position);
+        });
+        if (scorer) {
+          scorer.targetPos.set(
+            goalX - soccerAtkDir(team) * 2.2, 0,
+            SOCCER_CZ + (scorer.robot.group.position.z > SOCCER_CZ ? 7.6 : -7.6));
+        }
+        soccerPlayers[1 - team].forEach(function (entry) {
+          entry.poseKind = "clap";
+          entry.poseT = 0;
+          entry.targetPos.copy(entry.robot.group.position);
+        });
+        var ownGoal = scorer && scorer.team !== team;
+        var line = pickLine([
+          "球进啦！" + (scorer ? scorer.robot.name + "把球踢进了球门！" : ""),
+          "进球！" + TEAM_NAMES[team] + "得分啦！",
+          "好球！" + (scorer ? scorer.robot.name : TEAM_NAMES[team]) + "这一脚太准了！"
+        ]);
+        if (ownGoal) line = "哎呀，" + scorer.robot.name + "不小心把球碰进自家球门啦。";
+        line += " 比分 " + soccerScore[0] + " 比 " + soccerScore[1] + "。";
+        if (soccerScore[team] === 2 && soccerScore[1 - team] < 2) {
+          line += " " + TEAM_NAMES[team] + "再进一球就赢啦！";
+        } else if (soccerScore[0] === 2 && soccerScore[1] === 2) {
+          line += " 双方打平，下一球决胜负！";
+        }
+        soccerSay(line, true, true);
+        soccerPhase = "goal";
+        soccerPhaseT = 0;
+      }
+      function soccerTrophy(team) {
+        soccerPhase = "trophy";
+        soccerPhaseT = 0;
+        trophy.visible = true;
+        trophy.position.set(SOCCER_CX, 0.1, SOCCER_CZ);
+        soccerPlaceBall(SOCCER_CX + 2.6, SOCCER_CZ + 2.2);
+        soccerPlayers[team].forEach(function (entry, idx) {
+          var ang = (idx - 1.5) * 0.72;
+          entry.targetPos.set(
+            SOCCER_CX + Math.sin(ang) * 2.7, 0,
+            SOCCER_CZ + Math.cos(ang) * 2.7);
+          entry.poseKind = "cheer";
+          entry.poseT = 0;
+          entry.robot.hopPower = 6.4;
+          entry.robot.hopDelay = 0.05 + idx * 0.14;
+        });
+        soccerPlayers[1 - team].forEach(function (entry, idx) {
+          entry.targetPos.set(SOCCER_CX - 5.2, 0, SOCCER_CZ - 3.9 + idx * 2.6);
+          entry.poseKind = "clap";
+          entry.poseT = 0;
+        });
+        crowdCheer(true);
+        spawnConfetti(SOCCER_CX, 4.2, SOCCER_CZ, 1.5);
+        setTimeout(function () {
+          if (soccerActive && soccerPhase === "trophy") {
+            spawnConfetti(SOCCER_CX - 4, 4.6, SOCCER_CZ, 1.4);
+            crowdCheer(true);
+          }
+        }, 1700);
+        soccerSay(TEAM_NAMES[team] + "获胜！冠军是" + TEAM_NAMES[team] +
+          "！比分 " + soccerScore[0] + " 比 " + soccerScore[1] + "。", true, true);
+        var narrow = window.innerWidth < window.innerHeight;
+        flyCamera(
+          narrow ? new THREE.Vector3(SOCCER_CX + 12, 20, SOCCER_CZ + 30)
+                 : new THREE.Vector3(SOCCER_CX + 11, 12.5, SOCCER_CZ + 24),
+          new THREE.Vector3(SOCCER_CX, 2.0, SOCCER_CZ), 1.8);
+      }
+
+      /* ----- brains: positioning, carrier choices, tackles ----- */
+      function soccerAssignTargets() {
+        var bp = soccerBallPos();
+        var ballVec = new THREE.Vector3(bp.x, 0, bp.z);
+        [0, 1].forEach(function (team) {
+          var hasBall = soccerCarrier && soccerCarrier.team === team;
+          var loose = !soccerCarrier && !soccerHeldBy && !soccerFlight;
+          var chaser = loose ? soccerNearest(team, ballVec, true) : null;
+          var presser = null, cover = null;
+          if (soccerCarrier && soccerCarrier.team !== team) {
+            var sorted = soccerPlayers[team].filter(function (e) {
+              return e.courtRole !== 0;
+            }).sort(function (a, b) {
+              return soccerDist(a.robot.group.position, soccerCarrier.robot.group.position) -
+                soccerDist(b.robot.group.position, soccerCarrier.robot.group.position);
+            });
+            presser = sorted[0];
+            cover = sorted[1];
+          }
+          soccerPlayers[team].forEach(function (entry) {
+            var pos = entry.robot.group.position;
+            if (entry.courtRole === 0) {
+              if (soccerHeldBy === entry) {
+                entry.targetPos.set(soccerGoalX(team) - TEAM_SIGNS[team] * 1.3, 0, SOCCER_CZ);
+              } else if (soccerFlight && soccerFlight.kind === "shot" &&
+                  soccerFlight.fromTeam !== team) {
+                var tz = soccerFlight.savePlanned
+                  ? soccerFlight.aimZ
+                  : SOCCER_CZ + (soccerFlight.aimZ > SOCCER_CZ ? -1.9 : 1.9);
+                entry.targetPos.set(
+                  soccerGoalX(team) - TEAM_SIGNS[team] * 0.75, 0,
+                  clampNum(tz, SOCCER_CZ - GOAL_HALF_W, SOCCER_CZ + GOAL_HALF_W));
+              } else if (loose && Math.abs(bp.x - soccerGoalX(team)) < 5.2 &&
+                  Math.abs(bp.z - SOCCER_CZ) < 6 &&
+                  soccerDist(pos, ballVec) < 4.6) {
+                entry.targetPos.copy(ballVec); /* keeper rushes out to collect */
+              } else {
+                var comeOut = clampNum(2.6 - Math.abs(bp.x - soccerGoalX(team)) * 0.09, 1.05, 2.2);
+                entry.targetPos.set(
+                  soccerGoalX(team) - TEAM_SIGNS[team] * comeOut, 0,
+                  SOCCER_CZ + clampNum((bp.z - SOCCER_CZ) * 0.52, -2.3, 2.3));
+              }
+              return;
+            }
+            if (entry === soccerCarrier) return; /* dribble target owns him */
+            if (soccerFlight && soccerFlight.receiver === entry) {
+              entry.targetPos.set(bp.x, 0, bp.z);
+              return;
+            }
+            if (soccerFlight && soccerFlight.kind === "cross" &&
+                soccerDist(pos, ballVec) < 7.5) {
+              entry.targetPos.set(bp.x, 0, bp.z);
+              return;
+            }
+            if (loose && entry === chaser) {
+              var vx = soccerBallInWorld ? soccerBallBody.velocity.x : 0;
+              var vz = soccerBallInWorld ? soccerBallBody.velocity.z : 0;
+              entry.targetPos.set(
+                clampNum(bp.x + vx * 0.32, SOCCER_CX - PITCH_HALF_L - 1, SOCCER_CX + PITCH_HALF_L + 1),
+                0,
+                clampNum(bp.z + vz * 0.32, SOCCER_CZ - PITCH_HALF_W - 1, SOCCER_CZ + PITCH_HALF_W + 1));
+              return;
+            }
+            if (entry === presser && soccerCarrier) {
+              entry.targetPos.copy(soccerCarrier.robot.group.position);
+              return;
+            }
+            if (entry === cover && soccerCarrier) {
+              var cp = soccerCarrier.robot.group.position;
+              entry.targetPos.set(
+                (cp.x + soccerGoalX(team)) / 2, 0,
+                cp.z + (SOCCER_CZ - cp.z) * 0.35);
+              return;
+            }
+            var home = soccerHomePos(entry, true);
+            if (hasBall && entry.courtRole >= 2) {
+              /* make a run: push up and widen the lane */
+              home.x += soccerAtkDir(team) * 2.4;
+              home.z += (home.z > SOCCER_CZ ? 1 : -1) * 0.8;
+            }
+            if (!hasBall && soccerCarrier) {
+              /* stay goal-side of the nearest opponent */
+              var opp = soccerNearest(1 - team, pos, true);
+              if (opp) {
+                var op = opp.robot.group.position;
+                home.x = home.x * 0.68 + (op.x - soccerAtkDir(1 - team) * 1.6) * 0.32;
+                home.z = home.z * 0.68 + op.z * 0.32;
+              }
+            }
+            entry.targetPos.copy(home);
+          });
+        });
+      }
+      function soccerCarrierDecide(entry) {
+        var team = entry.team;
+        var pos = entry.robot.group.position;
+        var atkGoalX = soccerGoalX(1 - team);
+        var distGoal = Math.hypot(atkGoalX - pos.x, SOCCER_CZ - pos.z);
+        var nearestDef = soccerNearest(1 - team, pos, true);
+        var defDist = nearestDef ? soccerDist(nearestDef.robot.group.position, pos) : 99;
+        var wide = Math.abs(pos.z - SOCCER_CZ) > 6.4;
+        var deep = soccerAtkDir(team) * (pos.x - atkGoalX) > -6.5;
+        /* cross from the wing */
+        if (wide && deep && Math.random() < 0.72) {
+          var fwd = soccerPlayers[team][3];
+          var target = new THREE.Vector3(
+            atkGoalX - soccerAtkDir(team) * 3.2, 0,
+            SOCCER_CZ + (Math.random() - 0.5) * 3);
+          soccerKick(entry, target, 12.5, 4.6, { kind: "cross", receiver: fwd });
+          soccerSay(entry.robot.name + "边路传中！球飞向门前！", false, false);
+          return;
+        }
+        /* shoot when in range */
+        if (distGoal < 10.5) {
+          var shootP = (10.5 - distGoal) / 10.5 * 0.72 + entry.skill.shoot * 0.3;
+          if (Math.abs(pos.z - SOCCER_CZ) > 6) shootP *= 0.45;
+          if (soccerCarrierT > 5.5) shootP += 0.3;
+          if (Math.random() < shootP) { soccerShoot(entry); return; }
+        }
+        /* pass when pressed, or to keep the move flowing */
+        var passP = defDist < 2.3 ? 0.78 : defDist < 3.6 ? 0.34 : 0.16;
+        passP *= 0.6 + entry.skill.pass * 0.7;
+        if (soccerCarrierT > 6) passP = 1;
+        if (Math.random() < passP) {
+          var best = null, bestScore = -1e9;
+          soccerPlayers[team].forEach(function (mate) {
+            if (mate === entry || mate.courtRole === 0) return;
+            var mp = mate.robot.group.position;
+            var open = 99;
+            soccerPlayers[1 - team].forEach(function (opp) {
+              if (opp.courtRole === 0) return;
+              open = Math.min(open, soccerDist(opp.robot.group.position, mp));
+            });
+            var forward = soccerAtkDir(team) * (mp.x - pos.x);
+            var score = open * 1.15 + forward * 0.55 -
+              soccerDist(mp, pos) * 0.14 + Math.random() * 1.6;
+            if (score > bestScore) { bestScore = score; best = mate; }
+          });
+          if (best) {
+            soccerPassTo(entry, best);
+            if (Math.random() < 0.4) {
+              soccerSay(entry.robot.name + "传给" + best.robot.name + "。", false, false);
+            }
+            return;
+          }
+        }
+        /* dribble: head for goal, veer away from the nearest defender */
+        var laneZ = pos.z + (SOCCER_CZ - pos.z) * 0.32;
+        if (nearestDef && defDist < 4.2) {
+          laneZ += (pos.z > nearestDef.robot.group.position.z ? 2.6 : -2.6);
+        }
+        entry.dribbleTarget.set(
+          clampNum(pos.x + soccerAtkDir(team) * 5.2,
+            SOCCER_CX - PITCH_HALF_L + 1, SOCCER_CX + PITCH_HALF_L - 0.6),
+          0,
+          clampNum(laneZ, SOCCER_CZ - PITCH_HALF_W + 1.1, SOCCER_CZ + PITCH_HALF_W - 1.1));
+        entry.targetPos.copy(entry.dribbleTarget);
+        if (defDist > 4.5 && Math.random() < 0.3) {
+          soccerSay(entry.robot.name + "带球往前冲，前面一片空当！", false, false);
+        }
+      }
+      function soccerGainPossession(entry) {
+        soccerCarrier = entry;
+        soccerCarrierT = 0;
+        entry.decideT = 0.22;
+        soccerFlight = null;
+        soccerHeldBy = null;
+        soccerLastTouch = entry.team;
+        soccerBallEnsure();
+        soccerBallBody.collisionResponse = false;
+        soccerBallBody.velocity.setZero();
+        entry.dribbleTarget.set(
+          entry.robot.group.position.x + soccerAtkDir(entry.team) * 4, 0,
+          entry.robot.group.position.z);
+        entry.targetPos.copy(entry.dribbleTarget);
+      }
+      function soccerKeeperHold(gk, line) {
+        soccerHeldBy = gk;
+        soccerHeldT = 0;
+        soccerCarrier = null;
+        soccerFlight = null;
+        soccerLastTouch = gk.team;
+        soccerBallPark();
+        gk.poseKind = "cheer";
+        gk.poseT = 0;
+        if (line) soccerSay(line, false, true);
+      }
+
+      /* ----- per-frame play: tackles, pickups, shots, boundaries ----- */
+      function soccerPlayStep(dt) {
+        var bp = soccerBallBody.position;
+        var ballVec = new THREE.Vector3(bp.x, 0, bp.z);
+        var ballSpeed = Math.hypot(soccerBallBody.velocity.x, soccerBallBody.velocity.z);
+
+        if (soccerHeldBy) {
+          soccerHeldT += dt;
+          var gk = soccerHeldBy;
+          var gp = gk.robot.group.position;
+          soccerBallMesh.position.set(
+            gp.x + Math.sin(gk.robot.yaw) * 0.95,
+            Math.min(1.55, gk.robot.height * 0.42),
+            gp.z + Math.cos(gk.robot.yaw) * 0.95);
+          if (soccerHeldT > 1.25) {
+            var mate = soccerPlayers[gk.team][1];
+            if (Math.random() < 0.4) mate = soccerPlayers[gk.team][2];
+            soccerBallEnsure();
+            soccerBallBody.position.set(
+              soccerBallMesh.position.x, soccerBallMesh.position.y, soccerBallMesh.position.z);
+            var mp = mate.robot.group.position;
+            soccerKick(gk, new THREE.Vector3(mp.x, 0, mp.z), 13.5, 4.8,
+              { kind: "clear", receiver: mate });
+            soccerSay(gk.robot.name + "把球开到中场。", false, false);
+          }
+          return;
+        }
+
+        if (soccerCarrier) {
+          soccerCarrierT += dt;
+          var carrier = soccerCarrier;
+          carrier.decideT -= dt;
+          if (carrier.decideT <= 0) {
+            carrier.decideT = 0.42;
+            soccerCarrierDecide(carrier);
+            if (!soccerCarrier) return; /* kicked it away */
+          }
+          /* dribble: ball rides just in front of the carrier's feet */
+          var cp = carrier.robot.group.position;
+          var ahead = carrier.robot.type === "dog" ? 1.55
+            : carrier.robot.scale < 0.8 ? 1.05 : 1.32;
+          var wantX = cp.x + Math.sin(carrier.robot.yaw) * ahead;
+          var wantZ = cp.z + Math.cos(carrier.robot.yaw) * ahead;
+          var dx = wantX - bp.x, dz = wantZ - bp.z;
+          var dLen = Math.hypot(dx, dz);
+          var maxStep = 13.5 * dt;
+          if (dLen > 0.001) {
+            var step = Math.min(dLen, maxStep);
+            bp.x += dx / dLen * step;
+            bp.z += dz / dLen * step;
+          }
+          bp.y = SOCCER_BALL_R + 0.04;
+          soccerBallBody.velocity.set(dx * 6, 0, dz * 6);
+          soccerBallBody.angularVelocity.set(dz * 9, 0, -dx * 9);
+          /* tackles */
+          soccerPlayers[1 - carrier.team].forEach(function (def) {
+            if (soccerCarrier !== carrier) return;
+            if (def.courtRole === 0 || def.tackleCd > 0 || soccerCarrierT < 0.35) return;
+            if (soccerDist(def.robot.group.position, cp) > 1.32) return;
+            def.tackleCd = 1.5;
+            var prob = (0.3 + def.skill.tackle * 0.46 -
+              carrier.skill.dribble * 0.3) * (0.72 + diff().mistake * 0.24);
+            if (Math.random() < prob) {
+              var pokeDir = soccerAtkDir(def.team);
+              soccerCarrier = null;
+              soccerFlight = null;
+              soccerLastTouch = def.team;
+              soccerLastKicker = def;
+              soccerPassStreak = 0;
+              soccerBallBody.collisionResponse = true;
+              soccerBallBody.velocity.set(
+                pokeDir * 3.6, 1.1, (Math.random() - 0.5) * 3.4);
+              carrier.speedFactor = 0.45;
+              carrier.robot.hopPower = 3.6;
+              carrier.robot.hopDelay = 0.02;
+              soccerHintOnce("tackle", "抢断要先碰到球，不能踢人哦");
+              soccerSay(pickLine([
+                def.robot.name + "抢断成功！球权换边啦！",
+                "好抢断！" + def.robot.name + "把球捅走啦！",
+                def.robot.name + "伸脚一勾，球到手啦！"
+              ]), false, true);
+            } else {
+              def.speedFactor = 0.35;
+              carrier.speedFactor = 1.18;
+              soccerSay(pickLine([
+                carrier.robot.name + "一个变向，过掉啦！",
+                "没抢到！" + carrier.robot.name + "带球溜过去了！",
+                carrier.robot.name + "假动作骗过了" + def.robot.name + "！"
+              ]), false, false);
+            }
+          });
+          return;
+        }
+
+        /* ball in flight or loose */
+        var flight = soccerFlight;
+        if (flight) {
+          flight.t += dt;
+          /* manual ground contact while the flight is scripted */
+          if (bp.y < SOCCER_BALL_R + 0.02) {
+            bp.y = SOCCER_BALL_R + 0.02;
+            if (soccerBallBody.velocity.y < -2.2) {
+              soccerBallBody.velocity.y *= -0.42;
+              playBallBounce();
+            } else {
+              soccerBallBody.velocity.y = 0;
+            }
+            soccerBallBody.velocity.x *= (1 - 0.5 * dt);
+            soccerBallBody.velocity.z *= (1 - 0.5 * dt);
+          }
+          if (flight.kind === "shot") {
+            var atkTeam = flight.fromTeam;
+            var defTeam = 1 - atkTeam;
+            var goalX = soccerGoalX(defTeam);
+            var gk2 = soccerPlayers[defTeam][0];
+            /* keeper dives as the shot closes in */
+            if (!flight.gkDived && Math.abs(bp.x - goalX) < 5.2) {
+              flight.gkDived = true;
+              gk2.poseKind = "dive";
+              gk2.poseT = 0;
+              robotJump(gk2.robot, 4.6);
+            }
+            /* a defender throws himself in the way */
+            var blocked = false;
+            soccerPlayers[defTeam].forEach(function (def) {
+              if (blocked || def.courtRole === 0) return;
+              if (soccerDist(def.robot.group.position, ballVec) < 0.92 && bp.y < 1.7) {
+                blocked = true;
+                soccerFlight = null;
+                soccerLastTouch = defTeam;
+                soccerBallBody.collisionResponse = true;
+                soccerBallBody.velocity.set(
+                  -soccerBallBody.velocity.x * 0.32, 2.6,
+                  (bp.z > SOCCER_CZ ? 1 : -1) * (3 + Math.random() * 2.5));
+                def.robot.hopPower = 4.2;
+                def.robot.hopDelay = 0.02;
+                soccerSay(def.robot.name + "用身体把射门挡出去啦！", false, true);
+                crowdCheer(false);
+              }
+            });
+            if (blocked) return;
+            /* keeper save */
+            if (flight.savePlanned &&
+                soccerDist(gk2.robot.group.position, ballVec) < 1.72 && bp.y < 2.2) {
+              if (Math.random() < gk2.skill.save * 0.55) {
+                soccerKeeperHold(gk2, pickLine([
+                  gk2.robot.name + "飞身把球抱住啦！好扑救！",
+                  "扑住啦！" + gk2.robot.name + "稳稳抱住射门！"
+                ]));
+                crowdCheer(true);
+              } else {
+                soccerFlight = null;
+                soccerLastTouch = defTeam;
+                soccerBallBody.collisionResponse = true;
+                soccerBallBody.velocity.set(
+                  -soccerAtkDir(atkTeam) * 2.2, 2.4,
+                  (bp.z > SOCCER_CZ ? 1 : -1) * (4.5 + Math.random() * 2.5));
+                soccerSay(pickLine([
+                  gk2.robot.name + "飞身扑出！球被挡到一边！",
+                  "好扑救！" + gk2.robot.name + "把球托出去了！"
+                ]), false, true);
+                crowdCheer(true);
+              }
+              return;
+            }
+            /* crossing the goal line */
+            var crossed = soccerAtkDir(atkTeam) * (bp.x - goalX) > 0.15;
+            if (crossed) {
+              var offCentre = Math.abs(bp.z - SOCCER_CZ);
+              if (offCentre < GOAL_HALF_W - 0.04 && bp.y < GOAL_H) {
+                soccerGoal(atkTeam, flight.shooter);
+              } else if (offCentre < GOAL_HALF_W + 0.42 && bp.y < GOAL_H + 0.2) {
+                soccerFlight = null;
+                soccerLastTouch = atkTeam;
+                soccerBallBody.collisionResponse = true;
+                soccerBallBody.velocity.set(
+                  -soccerBallBody.velocity.x * 0.42, 1.6,
+                  (bp.z > SOCCER_CZ ? 1 : -1) * 3.2);
+                playPostClang();
+                soccerSay("哐！球打在门柱上弹回来啦！太可惜了！", false, true);
+                crowdCheer(false);
+              } else {
+                soccerSay(bp.y >= GOAL_H
+                  ? "射高啦，球飞过了横梁。"
+                  : flight.shooter.robot.name + "射偏了，球滑门而过。", false, true);
+                setupRestart("goalkick", defTeam,
+                  new THREE.Vector3(goalX - TEAM_SIGNS[defTeam] * 1.6, 0, SOCCER_CZ),
+                  TEAM_NAMES[defTeam] + "球门球。");
+              }
+              return;
+            }
+          } else if (flight.kind === "cross") {
+            /* first head or boot to it wins: shot, clearance or catch */
+            var claimed = null;
+            [0, 1].forEach(function (team) {
+              soccerPlayers[team].forEach(function (entry) {
+                if (claimed) return;
+                var reach = entry.courtRole === 0 ? 1.35 : 1.18;
+                if (soccerDist(entry.robot.group.position, ballVec) < reach && bp.y < 1.9) {
+                  claimed = entry;
+                }
+              });
+            });
+            if (claimed) {
+              if (claimed.courtRole === 0) {
+                soccerKeeperHold(claimed, claimed.robot.name + "出击把传中球抱住啦！");
+                crowdCheer(false);
+              } else if (claimed.team === flight.fromTeam) {
+                soccerSay(claimed.robot.name + "抢到落点，直接打门！", false, true);
+                soccerShoot(claimed);
+              } else {
+                soccerClear(claimed);
+                soccerSay(claimed.robot.name + "头球解围，把球顶远啦！", false, true);
+              }
+              return;
+            }
+            if (flight.t > 2.6) { soccerFlight = null; soccerBallBody.collisionResponse = true; }
+          } else { /* pass / throw / clear with a receiver */
+            var receiver = flight.receiver;
+            if (receiver &&
+                soccerDist(receiver.robot.group.position, ballVec) < 1.32 && bp.y < 1.8) {
+              soccerGainPossession(receiver);
+              return;
+            }
+            var intercepted = null;
+            if (flight.kind === "pass") {
+              soccerPlayers[1 - flight.fromTeam].forEach(function (opp) {
+                if (intercepted || opp.courtRole === 0) return;
+                if (soccerDist(opp.robot.group.position, ballVec) < 0.95 && bp.y < 1.6) {
+                  intercepted = opp;
+                }
+              });
+            }
+            if (intercepted) {
+              soccerPassStreak = 0;
+              soccerGainPossession(intercepted);
+              soccerSay(intercepted.robot.name + "断球啦！传球被看穿了！", false, true);
+              return;
+            }
+            if (flight.t > 2.8 || (ballSpeed < 1.6 && bp.y <= SOCCER_BALL_R + 0.06)) {
+              soccerFlight = null;
+              soccerBallBody.collisionResponse = true;
+            }
+          }
+        } else {
+          /* loose ball: first robot to it takes possession */
+          var taker = null;
+          [0, 1].forEach(function (team) {
+            soccerPlayers[team].forEach(function (entry) {
+              if (taker) return;
+              var reach = entry.courtRole === 0 ? 1.25 : 1.08;
+              if (soccerDist(entry.robot.group.position, ballVec) < reach && bp.y < 1.5) {
+                if (ballSpeed < 10.5 || Math.random() < entry.skill.dribble * 0.5) {
+                  taker = entry;
+                }
+              }
+            });
+          });
+          if (taker) {
+            if (taker.courtRole === 0) {
+              soccerKeeperHold(taker, taker.robot.name + "把球抱住啦。");
+            } else {
+              soccerGainPossession(taker);
+            }
+            return;
+          }
+        }
+
+        /* boundaries */
+        if (Math.abs(bp.z - SOCCER_CZ) > PITCH_HALF_W + 0.4) {
+          var throwTeam = 1 - soccerLastTouch;
+          setupRestart("throw", throwTeam,
+            new THREE.Vector3(
+              clampNum(bp.x, SOCCER_CX - PITCH_HALF_L + 1, SOCCER_CX + PITCH_HALF_L - 1),
+              0,
+              SOCCER_CZ + (bp.z > SOCCER_CZ ? PITCH_HALF_W - 0.3 : -PITCH_HALF_W + 0.3)),
+            "球出边线啦，" + TEAM_NAMES[throwTeam] + "界外球。");
+          return;
+        }
+        [-1, 1].forEach(function (s) {
+          if (soccerPhase !== "play") return;
+          var lineX = SOCCER_CX + s * PITCH_HALF_L;
+          if (s * (bp.x - lineX) <= 0.4) return;
+          var defTeam2 = s < 0 ? 0 : 1;
+          if (Math.abs(bp.z - SOCCER_CZ) < GOAL_HALF_W && bp.y < GOAL_H) {
+            soccerGoal(1 - defTeam2, soccerLastKicker);
+          } else if (soccerLastTouch === defTeam2) {
+            setupRestart("corner", 1 - defTeam2,
+              new THREE.Vector3(lineX - s * 0.5, 0,
+                SOCCER_CZ + (bp.z > SOCCER_CZ ? PITCH_HALF_W - 0.5 : -PITCH_HALF_W + 0.5)),
+              TEAM_NAMES[1 - defTeam2] + "角球！");
+          } else {
+            setupRestart("goalkick", defTeam2,
+              new THREE.Vector3(lineX - s * 1.6, 0, SOCCER_CZ),
+              TEAM_NAMES[defTeam2] + "球门球。");
+          }
+        });
+      }
+
+      function moveSoccerEntry(entry, dt, speed, faceBall) {
+        var robot = entry.robot;
+        var g = robot.group;
+        var dx = entry.targetPos.x - g.position.x;
+        var dz = entry.targetPos.z - g.position.z;
+        var dist = Math.hypot(dx, dz);
+        if (dist > 0.16) {
+          var step = Math.min(dist, speed * dt);
+          g.position.x += dx / dist * step;
+          g.position.z += dz / dist * step;
+          robot.moving = 1;
+          if (!faceBall || entry === soccerCarrier) {
+            robot.yaw = angleLerp(robot.yaw, Math.atan2(dx, dz), Math.min(1, dt * 7));
+          }
+        } else {
+          robot.moving = 0;
+        }
+        g.position.x = clampNum(g.position.x,
+          SOCCER_CX - PITCH_HALF_L - 2.4, SOCCER_CX + PITCH_HALF_L + 2.4);
+        g.position.z = clampNum(g.position.z,
+          SOCCER_CZ - PITCH_HALF_W - 2.2, SOCCER_CZ + PITCH_HALF_W + 2.2);
+        if (faceBall && entry !== soccerCarrier && soccerPhase === "play") {
+          var bp = soccerBallPos();
+          robot.yaw = angleLerp(robot.yaw,
+            Math.atan2(bp.x - g.position.x, bp.z - g.position.z),
+            Math.min(1, dt * 5));
+        }
+        robot.homeYaw = robot.yaw;
+      }
+      function applyKickPose(entry, dt) {
+        if (entry.kickT < 0) return;
+        entry.kickT += dt;
+        var k = entry.kickT / 0.45;
+        if (k >= 1) { entry.kickT = -1; return; }
+        var swing = -1.55 * Math.sin(k * Math.PI);
+        var parts = entry.robot.parts;
+        if (parts.legs && parts.legs.length >= 2) {
+          if (entry.robot.type === "dog") {
+            parts.legs[0].rotation.x = swing * 0.8;
+            parts.legs[1].rotation.x = swing * 0.8;
+          } else {
+            parts.legs[1].rotation.x = swing;
+          }
+        } else if (parts.arms) {
+          parts.arms.forEach(function (arm, ai) {
+            arm.rotation.z = (ai === 0 ? 1 : -1) * (0.7 + Math.sin(k * Math.PI) * 1.3);
+          });
+        }
+        if (parts.body) parts.body.rotation.x = Math.sin(k * Math.PI) * 0.14;
+      }
+
+      function updateSoccer(dt, time) {
+        syncSoccerBallMesh();
+        if (!soccerActive) return;
+        soccerPhaseT += dt;
+        if (soccerSayT > 0) soccerSayT -= dt;
+        if (matchHintT > 0) {
+          matchHintT -= dt;
+          if (matchHintT <= 0) matchHintEl.classList.remove("show");
+        }
+
+        if (soccerPhase === "entering" && soccerEntering) {
+          soccerEntering.t += dt;
+          var ek = Math.min(1, soccerEntering.t / soccerEntering.dur);
+          var ee = ease(ek);
+          var epos = new THREE.Vector3(), eahead = new THREE.Vector3();
+          matchParticipants.forEach(function (entry) {
+            bezierPoint(entry.pos, entry.via, entry.dest, ee, epos);
+            bezierPoint(entry.pos, entry.via, entry.dest, Math.min(1, ee + 0.03), eahead);
+            entry.robot.group.position.copy(epos);
+            if (eahead.distanceToSquared(epos) > 0.0004) {
+              entry.robot.yaw = Math.atan2(eahead.x - epos.x, eahead.z - epos.z);
+              entry.robot.homeYaw = entry.robot.yaw;
+            }
+            entry.robot.moving = 1;
+          });
+          if (ek >= 1) {
+            matchParticipants.forEach(function (entry) {
+              entry.robot.group.position.copy(entry.dest);
+              entry.robot.yaw = entry.destYaw;
+              entry.robot.homeYaw = entry.destYaw;
+              entry.robot.moving = 0;
+              entry.targetPos.copy(entry.dest);
+            });
+            soccerEntering = null;
+            crowdCheer(true);
+            setupKickoff(soccerKickoffTeam, true);
+          }
+          return;
+        }
+
+        if (soccerPhase === "play" || soccerPhase === "kickoff" || soccerPhase === "restart") {
+          soccerClock += dt;
+          var shown = Math.floor(soccerClock);
+          if (shown !== soccerClockShown) {
+            soccerClockShown = shown;
+            updateSoccerScoreUI();
+          }
+        }
+
+        if (soccerPhase === "play") {
+          soccerDecisionT -= dt;
+          if (soccerDecisionT <= 0) {
+            soccerDecisionT = 0.12;
+            soccerAssignTargets();
+          }
+          soccerPlayStep(dt);
+        }
+
+        /* movement: carrier a touch slower, chasers flat out, legs tire */
+        soccerPlayers.forEach(function (team) {
+          team.forEach(function (entry) {
+            if (entry.tackleCd > 0) entry.tackleCd -= dt;
+            var speed = effSpeed(entry);
+            if (entry.courtRole === 0 && soccerFlight &&
+                soccerFlight.kind === "shot" && soccerFlight.fromTeam !== entry.team) {
+              speed *= 1.4; /* keeper explodes across his line */
+            }
+            if (entry === soccerCarrier) speed *= 0.92;
+            else if (soccerPhase !== "play") speed *= 0.78;
+            moveSoccerEntry(entry, dt, speed, true);
+            applyHitPose(entry, dt, time);
+            applyKickPose(entry, dt);
+            if (soccerPhase === "play" && entry.robot.moving > 0 &&
+                (entry === soccerCarrier || entry.courtRole !== 0)) {
+              drain(entry, dt * 0.0055);
+            }
+            if (entry.speedFactor !== 1 && soccerPhase === "play") {
+              entry.speedFactor += (1 - entry.speedFactor) * Math.min(1, dt * 1.6);
+              if (Math.abs(entry.speedFactor - 1) < 0.03) entry.speedFactor = 1;
+            }
+          });
+        });
+        /* personal space between players */
+        var allPlayers = soccerPlayers[0].concat(soccerPlayers[1]);
+        for (var i = 0; i < allPlayers.length; i++) {
+          for (var j = i + 1; j < allPlayers.length; j++) {
+            var a = allPlayers[i].robot.group.position;
+            var b = allPlayers[j].robot.group.position;
+            var ddx = b.x - a.x, ddz = b.z - a.z;
+            var dd = Math.hypot(ddx, ddz);
+            if (dd > 0.001 && dd < 1.12) {
+              var push = (1.12 - dd) / 2;
+              a.x -= ddx / dd * push; a.z -= ddz / dd * push;
+              b.x += ddx / dd * push; b.z += ddz / dd * push;
+            }
+          }
+        }
+
+        /* crowd life: drone tracks the ball, referee watches, fans hop */
+        matchCrowd.forEach(function (entry) {
+          var robot = entry.robot;
+          if (entry.role === "drone") {
+            var bp2 = soccerBallPos();
+            var tx = SOCCER_CX + (bp2.x - SOCCER_CX) * 0.55;
+            robot.group.position.x += (tx - robot.group.position.x) * Math.min(1, dt * 1.8);
+            robot.group.position.z += (SOCCER_CZ - 8 - robot.group.position.z) * Math.min(1, dt * 1.8);
+            robot.group.position.y += (8.6 - robot.group.position.y) * Math.min(1, dt * 1.8);
+            robot.yaw = angleLerp(robot.yaw,
+              Math.atan2(bp2.x - robot.group.position.x, bp2.z - robot.group.position.z),
+              Math.min(1, dt * 4));
+            robot.homeYaw = robot.yaw;
+          } else if (entry.role === "referee") {
+            var bp3 = soccerBallPos();
+            robot.yaw = angleLerp(robot.yaw,
+              Math.atan2(bp3.x - robot.group.position.x, bp3.z - robot.group.position.z),
+              Math.min(1, dt * 3.5));
+            robot.homeYaw = robot.yaw;
+          }
+        });
+        matchCheerT -= dt;
+        if (matchCheerT <= 0) {
+          matchCheerT = 2.6 + Math.random() * 2.4;
+          var fan = matchCrowd[Math.floor(Math.random() * matchCrowd.length)];
+          if (fan && !fan.robot.info.fly && fan.role !== "referee") {
+            fan.robot.hopPower = 4.4;
+            fan.robot.hopDelay = 0.02;
+          }
+        }
+        if (trophy.visible && soccerPhase === "trophy") {
+          trophy.rotation.y += dt * 1.1;
+          trophy.position.y = 0.1 + Math.abs(Math.sin(time * 2.4)) * 0.35;
+        }
+
+        if (soccerPhase === "kickoff" || soccerPhase === "restart") {
+          var takerReady = true;
+          if (soccerRestart && soccerRestart.taker) {
+            var tbp = soccerBallPos();
+            takerReady = soccerDist(soccerRestart.taker.robot.group.position,
+              new THREE.Vector3(tbp.x, 0, tbp.z)) < 2.7;
+          }
+          if ((soccerPhaseT > 1.55 && takerReady) || soccerPhaseT > 3.4) {
+            executeRestart();
+          }
+        } else if (soccerPhase === "goal") {
+          if (soccerPhaseT > 3.4) {
+            var winner = soccerScore[0] >= 3 ? 0 : soccerScore[1] >= 3 ? 1 : -1;
+            if (winner >= 0) soccerTrophy(winner);
+            else setupKickoff(soccerConcedeTeam, false);
+          }
+        } else if (soccerPhase === "trophy") {
+          if (soccerPhaseT > 5.6) exitSoccer(true);
+        }
+
+        /* camera gently follows the ball, manual orbit still works */
+        if (tweens.length === 0 && soccerPhase !== "trophy" && soccerPhase !== "entering") {
+          var bp4 = soccerBallPos();
+          var desired = new THREE.Vector3(
+            SOCCER_CX + clampNum(bp4.x - SOCCER_CX, -10, 10) * 0.45,
+            1.6 + clampNum(bp4.y, 0, 4) * 0.18,
+            SOCCER_CZ + clampNum(bp4.z - SOCCER_CZ, -6, 6) * 0.32);
+          var delta = desired.sub(controls.target).multiplyScalar(Math.min(1, dt * 2.0));
           camera.position.add(delta);
           controls.target.add(delta);
         }
@@ -10875,7 +12652,7 @@
         });
       }
       function startParade() {
-        if (paradeActive || lessonActive || matchActive || solarActive || storyActive) return;
+        if (paradeActive || lessonActive || matchActive || solarActive || storyActive || soccerActive) return;
         finishReturnInstant();
         finishMatchReturnInstant();
         finishParadeReturnInstant();
@@ -11557,8 +13334,8 @@
         if (solarActive && solarPaused) dt = 0;
         if (storyActive && storyPaused) dt = 0;
         if (paradeActive && paradePaused) dt = 0;
-        if (matchActive && matchPaused) dt = 0;
-        else if (matchActive && matchSlow) dt *= 0.42; /* slow motion replay */
+        if ((matchActive || soccerActive) && matchPaused) dt = 0;
+        else if ((matchActive || soccerActive) && matchSlow) dt *= 0.42; /* slow motion replay */
         animTime += dt;
         var time = animTime;
 
@@ -11623,6 +13400,8 @@
         updateStoryYard(dt, time);
         /* volleyball match: rally AI, scoring, commentary, camera */
         updateMatch(dt, time);
+        /* football match: dribbling, passing, shooting, goalkeepers */
+        updateSoccer(dt, time);
         /* new year parade: formation, lights, countdown, fireworks */
         updateParade(dt, time);
         updateConfetti(dt);
@@ -11719,7 +13498,7 @@
         /* keep pan near the town */
         var tg = controls.target;
         var tr = Math.hypot(tg.x, tg.z);
-        if (tr > 52) { tg.x *= 52 / tr; tg.z *= 52 / tr; }
+        if (tr > 58) { tg.x *= 58 / tr; tg.z *= 58 / tr; }
         tg.y = Math.max(0.4, Math.min(solarActive ? 42 : 16, tg.y));
 
         controls.update();
@@ -11736,7 +13515,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，点绘本故事屋听故事，或去上物理课、看太阳系、打排球"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，听故事、上物理课、看太阳系，还能打排球、踢足球"); }, 700);
     }
     })();
     </script>
