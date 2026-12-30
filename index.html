@@ -401,33 +401,191 @@
       #storyExitBtn svg * { stroke: #fff; }
       #storyBottom {
         position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
-        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        width: min(94vw, 780px);
+        bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(97vw, 880px);
         display: flex; flex-direction: column; gap: 10px; align-items: stretch;
       }
-      #storySubtitle {
-        background: rgba(255,248,238,.96); color: #23405a; border-radius: 20px;
-        padding: 13px 20px 15px; text-align: center;
-        box-shadow: 0 8px 28px rgba(120,70,20,.35); backdrop-filter: blur(6px);
-        border: 3px solid #ffd8a8;
+      /* ----- the open picture book: illustration left, story text right ----- */
+      #storyBook {
+        position: relative; padding: 10px 12px 11px;
+        perspective: 1700px;
+        filter: drop-shadow(0 14px 26px rgba(90,45,10,.38));
+        touch-action: pan-y;
       }
+      #storyBook::before {
+        content: ""; position: absolute; inset: 0; border-radius: 20px 24px 24px 20px;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255,255,255,.35) 0 26px, transparent 27px),
+          radial-gradient(circle at 88% 84%, rgba(255,255,255,.28) 0 34px, transparent 35px),
+          linear-gradient(135deg, #ff6b9d, #ff922b 58%, #ffb020);
+      }
+      #storyBook.bookIn { animation: bookIn .65s cubic-bezier(.2,.9,.3,1.15); }
+      @keyframes bookIn {
+        from { opacity: 0; transform: translateY(34px) rotateX(9deg) scale(.96); }
+        to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+      }
+      .bookSpread {
+        position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
+        height: clamp(272px, 46vh, 372px);
+        transition: height .35s ease;
+      }
+      #storyBottom.quiz-on .bookSpread { height: clamp(168px, 25vh, 214px); }
+      .bookPage { position: relative; overflow: hidden; background: #fff8ee; }
+      .bookPageLeft {
+        border-radius: 13px 3px 3px 13px;
+        box-shadow: inset -18px 0 26px -14px rgba(90,50,10,.45), inset 3px 0 0 #ffe3ba;
+      }
+      .bookPageLeft::before {
+        content: ""; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 7px;
+        background: repeating-linear-gradient(180deg, #f6e3c8 0 3px, #e8cfab 3px 4px);
+      }
+      #storyArtCanvas {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 55%; cursor: pointer;
+      }
+      .bookCaption {
+        position: absolute; z-index: 3; left: 14px; bottom: 11px; max-width: calc(100% - 58px);
+        background: rgba(255,248,238,.94); color: #23405a; border-radius: 999px;
+        padding: 5px 13px; font-size: 14px; font-weight: 800; letter-spacing: .03em;
+        box-shadow: 0 3px 10px rgba(90,50,10,.25); white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      .bookCaption b { color: #e8590c; }
+      .bookCaption.pop { animation: storyWordPop .45s ease; }
+      #storySubtitle {
+        border-radius: 3px 13px 13px 3px; color: #23405a; text-align: left;
+        padding: 16px 28px 36px 32px;
+        display: flex; flex-direction: column;
+        background:
+          radial-gradient(rgba(255,170,90,.16) 1.6px, transparent 1.7px) 0 0 / 26px 26px,
+          linear-gradient(90deg, rgba(120,70,20,.16), rgba(120,70,20,0) 13%),
+          linear-gradient(180deg, #fffdf6, #fff6e6);
+        box-shadow: inset 18px 0 26px -14px rgba(90,50,10,.45), inset -3px 0 0 #ffe3ba;
+      }
+      #storySubtitle::after {
+        content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 7px;
+        background: repeating-linear-gradient(180deg, #f6e3c8 0 3px, #e8cfab 3px 4px);
+      }
+      /* red bookmark ribbon hanging over the text page */
+      #storySubtitle::before {
+        content: ""; position: absolute; z-index: 3; top: 0; right: 34px;
+        width: 22px; height: 52px; background: linear-gradient(180deg, #ff5252, #e03131);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+        filter: drop-shadow(0 3px 4px rgba(120,20,20,.35));
+      }
+      .bookHead {
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+        padding-right: 34px;
+      }
+      .bookChapter {
+        font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+        font-size: clamp(19px, 3vw, 25px); color: #e8590c; letter-spacing: .05em; line-height: 1.2;
+      }
+      .bookChapterEn { font-size: 13.5px; font-weight: 700; color: #9775fa; letter-spacing: .04em; }
       #storySubtitle .speaker {
-        display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em;
-        color: #e8590c; margin-bottom: 4px;
+        margin-left: auto; font-size: 12px; font-weight: 800; letter-spacing: .05em;
+        color: #fff; background: #2fbf9b; border-radius: 999px; padding: 3px 11px;
+        white-space: nowrap;
+      }
+      #storyTextBlock { margin: auto 0; padding: 8px 0; }
+      #storyTextBlock.slideIn { animation: storyTextIn .38s ease; }
+      @keyframes storyTextIn {
+        from { opacity: 0; transform: translateX(16px); }
+        to { opacity: 1; transform: translateX(0); }
       }
       #storySubtitleZh {
-        display: block; font-size: clamp(20px, 4.8vw, 28px); font-weight: 700; line-height: 1.45;
+        display: block; font-size: clamp(21px, 3.5vw, 29px); font-weight: 700;
+        line-height: 1.58; letter-spacing: .02em;
       }
       #storySubtitleEn {
-        display: block; font-size: clamp(15px, 3.6vw, 20px); font-weight: 600;
-        line-height: 1.4; color: #9775fa; margin-top: 3px;
+        display: block; font-size: clamp(15px, 2.4vw, 19px); font-weight: 600;
+        line-height: 1.5; color: #7c5cd6; margin-top: 9px;
       }
-      #storyWordRow { display: none; margin-top: 10px; }
+      #storyBottom.quiz-on #storySubtitleZh { font-size: clamp(17px, 2.6vw, 21px); }
+      #storyBottom.quiz-on #storySubtitleEn { font-size: clamp(13px, 2vw, 15px); margin-top: 5px; }
+      /* karaoke reading highlight, one character at a time */
+      .kch { border-radius: 6px; padding: 0 1px; transition: background .14s ease, color .14s ease; }
+      .kch.read { color: #e8590c; }
+      .kch.now { background: #ffe08a; color: #a63d00; box-shadow: 0 2px 0 #ffb020; }
+      .ken { border-radius: 6px; padding: 0 2px; transition: background .14s ease, color .14s ease; }
+      .ken.read { color: #5f3dc4; }
+      .ken.now { background: #e5dbff; color: #4527a0; box-shadow: 0 2px 0 #9775fa; }
+      .bookPageNum {
+        position: absolute; z-index: 3; bottom: 10px;
+        font-size: 13px; font-weight: 800; color: #b08968; letter-spacing: .08em;
+      }
+      .bookPageLeft .bookPageNum { left: 16px; bottom: auto; top: 10px; }
+      #storySubtitle .bookPageNum { right: 18px; }
+      /* the turning leaf */
+      #storyFlipLeaf {
+        position: absolute; z-index: 5; top: 0; bottom: 0; left: 50%; width: 50%;
+        transform-origin: left center; transform-style: preserve-3d;
+        display: none; pointer-events: none;
+      }
+      #storyFlipLeaf.flipping { display: block; animation: leafFwd .85s cubic-bezier(.45,.05,.35,1) forwards; }
+      #storyFlipLeaf.flipping-back { display: block; animation: leafBack .85s cubic-bezier(.45,.05,.35,1) forwards; }
+      @keyframes leafFwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+      @keyframes leafBack { from { transform: rotateY(-180deg); } to { transform: rotateY(0deg); } }
+      .leafFace {
+        position: absolute; inset: 0; overflow: hidden; background: #fff8ee;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      }
+      .leafFront { border-radius: 3px 13px 13px 3px; box-shadow: inset 18px 0 26px -14px rgba(90,50,10,.5); }
+      .leafBack { transform: rotateY(180deg); border-radius: 13px 3px 3px 13px; box-shadow: inset -18px 0 26px -14px rgba(90,50,10,.5); }
+      .leafFace canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 55%;
+      }
+      .leafShade {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(70,35,5,.28), rgba(70,35,5,0) 42%, rgba(255,255,255,.16) 78%, rgba(70,35,5,.14));
+      }
+      /* reading controls under the spread, on the cover */
+      #storyBookBar {
+        position: relative; z-index: 2; margin-top: 11px;
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+      }
+      .bookNavBtn {
+        appearance: none; border: 0; cursor: pointer; min-height: 46px; padding: 9px 20px;
+        border-radius: 999px; background: rgba(255,255,255,.96); color: #23405a;
+        font: 800 15.5px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        box-shadow: 0 4px 14px rgba(120,50,10,.35);
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: transform .12s ease, opacity .2s ease;
+      }
+      .bookNavBtn:active { transform: scale(.94); }
+      .bookNavBtn:disabled { opacity: .42; cursor: default; }
+      .bookNavBtn svg { width: 16px; height: 16px; flex: none; }
+      #storyBookNextBtn { background: #23405a; color: #fff; }
+      #storyBookNextBtn svg * { stroke: #fff; }
+      #storyBookNextBtn.pulse { animation: bookNextPulse 1s ease-in-out infinite; }
+      @keyframes bookNextPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(120,50,10,.35); }
+        50% { transform: scale(1.07); box-shadow: 0 0 0 7px rgba(255,255,255,.45), 0 6px 18px rgba(120,50,10,.4); }
+      }
+      .bookBarRight { display: flex; gap: 8px; }
+      .bookBarMid {
+        display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0;
+      }
+      #storyBookDots { display: flex; gap: 7px; align-items: center; }
+      .bookDot {
+        appearance: none; border: 0; cursor: pointer; width: 11px; height: 11px; padding: 0;
+        border-radius: 50%; background: rgba(255,255,255,.5);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .bookDot.done { background: #ffe08a; }
+      .bookDot.now { background: #fff; transform: scale(1.35); box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+      #storyFlipHint {
+        font-size: 13px; font-weight: 800; color: #fff; text-align: center;
+        text-shadow: 0 1px 5px rgba(120,50,10,.55); line-height: 1.3;
+      }
+      #storyWordRow { display: none; margin-top: 4px; }
       #storyWordRow.show { display: block; }
       #storyWordChip {
         appearance: none; cursor: pointer; min-height: 46px; padding: 8px 20px;
         border-radius: 999px; border: 3px dashed #ff922b; background: #fff6e0;
-        color: #23405a; display: inline-flex; align-items: center; gap: 9px;
+        color: #23405a; display: inline-flex; align-items: center; gap: 4px 9px;
+        flex-wrap: wrap; justify-content: center; max-width: 100%;
         font: 700 17px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
         box-shadow: 0 4px 14px rgba(255,146,43,.35);
         transition: transform .12s ease, background .2s ease;
@@ -820,14 +978,40 @@
         #storyProgress .wordLine .stars { font-size: 10.5px; letter-spacing: .02em; }
         #storySegments span { width: 15px; }
         .storyCtl { padding: 8px 10px; font-size: 13px; min-height: 40px; }
-        #storySubtitle { padding: 11px 15px 13px; border-radius: 17px; }
-        #storyWordChip { min-height: 44px; padding: 7px 16px; font-size: 15px; }
+        #storyBook { padding: 8px 8px 9px; }
+        .bookSpread { height: clamp(262px, 40vh, 308px); }
+        #storyBottom.quiz-on .bookSpread { height: clamp(150px, 24vh, 190px); }
+        #storySubtitle { padding: 11px 15px 30px 19px; }
+        #storySubtitle::before { right: 20px; width: 17px; height: 40px; }
+        .bookHead { padding-right: 24px; gap: 6px; }
+        .bookChapter { font-size: 17px; }
+        .bookChapterEn { display: none; }
+        #storySubtitle .speaker { font-size: 11px; padding: 2px 8px; }
+        #storySubtitleZh { font-size: 18.5px; line-height: 1.52; }
+        #storySubtitleEn { font-size: 13.5px; margin-top: 6px; }
+        .bookCaption { left: 11px; bottom: 9px; font-size: 12px; padding: 4px 10px; }
+        .bookPageNum { font-size: 11.5px; }
+        #storyBookBar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+        #storyBookPrevBtn { order: 1; }
+        .bookBarRight { order: 2; margin-left: auto; }
+        .bookBarMid { order: 3; flex: 1 1 100%; flex-direction: row; justify-content: center; gap: 12px; }
+        .bookNavBtn { min-height: 44px; padding: 8px 13px; font-size: 14px; }
+        #storyFlipHint { font-size: 11.5px; }
+        .bookDot { width: 9px; height: 9px; }
+        #storyWordChip { min-height: 44px; padding: 7px 14px; font-size: 14px; }
         #storyWordChip .enWord { font-size: 19px; }
         #storyQuiz { padding: 13px 14px 11px; }
         .storyQuizOpt { min-height: 50px; font-size: 17px; }
       }
+      @media (max-height: 520px) {
+        .bookSpread { height: clamp(178px, 52vh, 250px); }
+        #storyBottom.quiz-on .bookSpread { height: clamp(128px, 36vh, 170px); }
+        #storySubtitleZh { font-size: clamp(17px, 3vw, 22px); }
+        #storySubtitleEn { font-size: clamp(13px, 2vw, 15px); }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop { animation: none; }
+        .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop, #storyBook.bookIn, #storyTextBlock.slideIn, #storyBookNextBtn.pulse { animation: none; }
+        #storyFlipLeaf.flipping, #storyFlipLeaf.flipping-back { display: none; }
         #card, #toast, .ctl, #lessonSegments span { transition: none; }
       }
     </style>
@@ -958,12 +1142,49 @@
           <div id="storyQuizFeedback"></div>
         </div>
         <button id="storyFinishBtn" type="button">完成故事</button>
-        <div id="storySubtitle">
-          <span class="speaker">慧慧老师 · 绘本故事屋</span>
-          <span id="storySubtitleZh"></span>
-          <span id="storySubtitleEn"></span>
-          <div id="storyWordRow">
-            <button id="storyWordChip" type="button"></button>
+        <div id="storyBook" aria-label="绘本《龟兔赛跑》">
+          <div class="bookSpread">
+            <div class="bookPage bookPageLeft">
+              <canvas id="storyArtCanvas" width="512" height="680" title="点一点插图，听听这一页的英文单词"></canvas>
+              <span class="bookPageNum" id="storyPageNumL">2</span>
+              <span class="bookCaption" id="storyArtCaption">龟兔赛跑</span>
+            </div>
+            <div class="bookPage" id="storySubtitle">
+              <div class="bookHead">
+                <span class="bookChapter" id="storyChapterTitle">故事开始</span>
+                <span class="bookChapterEn" id="storyChapterEn">The Story Begins</span>
+                <span class="speaker">慧慧老师朗读</span>
+              </div>
+              <div id="storyTextBlock">
+                <span id="storySubtitleZh"></span>
+                <span id="storySubtitleEn"></span>
+              </div>
+              <div id="storyWordRow">
+                <button id="storyWordChip" type="button"></button>
+              </div>
+              <span class="bookPageNum" id="storyPageNumR">3</span>
+            </div>
+            <div id="storyFlipLeaf" aria-hidden="true">
+              <div class="leafFace leafFront">
+                <canvas id="storyLeafFront" width="512" height="680"></canvas>
+                <div class="leafShade"></div>
+              </div>
+              <div class="leafFace leafBack">
+                <canvas id="storyLeafBack" width="512" height="680"></canvas>
+                <div class="leafShade"></div>
+              </div>
+            </div>
+          </div>
+          <div id="storyBookBar">
+            <button class="bookNavBtn" id="storyBookPrevBtn" type="button"></button>
+            <div class="bookBarMid">
+              <div id="storyBookDots" aria-label="选一页读"></div>
+              <div id="storyFlipHint">慧慧老师朗读中，跟着高亮的字一起读</div>
+            </div>
+            <div class="bookBarRight">
+              <button class="bookNavBtn" id="storyReplayBtn" type="button"></button>
+              <button class="bookNavBtn" id="storyBookNextBtn" type="button"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -7391,9 +7612,60 @@
       var storyQuizQ = document.getElementById("storyQuizQ");
       var storyQuizOpts = document.getElementById("storyQuizOpts");
       var storyQuizFeedback = document.getElementById("storyQuizFeedback");
+      /* --- the open picture book overlay --- */
+      var storyBottom = document.getElementById("storyBottom");
+      var storyBook = document.getElementById("storyBook");
+      var storyArtCanvas = document.getElementById("storyArtCanvas");
+      var storyArtCaption = document.getElementById("storyArtCaption");
+      var storyChapterTitle = document.getElementById("storyChapterTitle");
+      var storyChapterEn = document.getElementById("storyChapterEn");
+      var storyPageNumL = document.getElementById("storyPageNumL");
+      var storyPageNumR = document.getElementById("storyPageNumR");
+      var storyTextBlock = document.getElementById("storyTextBlock");
+      var storyFlipLeaf = document.getElementById("storyFlipLeaf");
+      var storyLeafFront = document.getElementById("storyLeafFront");
+      var storyLeafBack = document.getElementById("storyLeafBack");
+      var storyBookPrevBtn = document.getElementById("storyBookPrevBtn");
+      var storyBookNextBtn = document.getElementById("storyBookNextBtn");
+      var storyReplayBtn = document.getElementById("storyReplayBtn");
+      var storyBookDots = document.getElementById("storyBookDots");
+      var storyFlipHint = document.getElementById("storyFlipHint");
+      var storyManual = false;      /* 自己翻页: wait at each page end */
+      var storyWaitingFlip = false; /* manual mode, page read, awaiting a turn */
+      var storyBookIdx = -1;
+      var storyFirstPage = false;
+      var storySkipGatherOnce = false;
+      var storyLeafTimer = null, storyArtTimer = null;
+      var storySubtitleDelay = 0, storySubtitleToken = 0;
+      var storyCurrentZh = "", storyCurrentEn = "";
+      var storyZhSpans = [], storyEnSpans = [];
+      var storyKaraokeZh = -1, storyKaraokeEn = -1;
+      var CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="#e8590c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5L7 12l7.5 7.5"/></svg>';
+      var CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5L17 12l-7.5 7.5"/></svg>';
       storyBtn.innerHTML = ICONS.book + "<span>绘本故事屋</span>";
-      storyNextBtn.innerHTML = ICONS.next + "<span>下一页</span>";
       storyExitBtn.innerHTML = ICONS.exit + "<span>退出</span>";
+      storyBookPrevBtn.innerHTML = CHEV_L + "<span>上一页</span>";
+      storyReplayBtn.innerHTML = ICONS.rotate + "<span>重读</span>";
+      function setStoryBookNextLabel(last) {
+        storyBookNextBtn.innerHTML = "<span>" + (last ? "读完啦" : "下一页") + "</span>" + CHEV_R;
+      }
+      setStoryBookNextLabel(false);
+      function updateStoryModeBtn() {
+        storyNextBtn.innerHTML = ICONS.book.replace(/#ffffff/g, "#ff6b9d") +
+          "<span>" + (storyManual ? "自己翻页" : "自动朗读") + "</span>";
+        storyNextBtn.classList.toggle("on", storyManual);
+        storyNextBtn.title = storyManual ? "点一下切回自动朗读" : "点一下自己翻页读";
+      }
+      function updateStoryHint() {
+        var hint;
+        if (storyWaitingFlip) hint = "这一页读完啦，点「下一页」继续读";
+        else if (storyBottom.classList.contains("quiz-on")) hint = "选一选，答案是哪个呢？";
+        else if (storyManual) hint = "自己翻页：读完一页，点下一页";
+        else hint = "慧慧老师朗读中，跟着高亮的字一起读";
+        storyFlipHint.textContent = hint;
+        storyBookNextBtn.classList.toggle("pulse", storyWaitingFlip);
+      }
+      updateStoryModeBtn();
       updateRecordBtn();
       updateSoundBtn();
       function updateStoryPauseBtn() {
@@ -7436,11 +7708,163 @@
         void storyWordChip.offsetWidth;
         storyWordChip.classList.add("pop");
       });
-      function setStorySubtitle(zh, en, word) {
-        storySubtitleZh.textContent = zh;
-        storySubtitleEn.textContent = en || "";
+      /* Lay the line out on the text page as karaoke spans so the
+         reading highlight can walk character by character. */
+      function applyStorySubtitle(zh, en, word) {
+        storyCurrentZh = zh;
+        storyCurrentEn = en || "";
+        storyZhSpans = [];
+        storyEnSpans = [];
+        storyKaraokeZh = -1;
+        storyKaraokeEn = -1;
+        storySubtitleZh.innerHTML = "";
+        zh.split("").forEach(function (ch) {
+          if (ch === " ") { storySubtitleZh.appendChild(document.createTextNode(" ")); return; }
+          var s = document.createElement("span");
+          s.className = "kch";
+          s.textContent = ch;
+          storySubtitleZh.appendChild(s);
+          storyZhSpans.push(s);
+        });
+        storySubtitleEn.innerHTML = "";
+        (en || "").split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            storySubtitleEn.appendChild(document.createTextNode(part));
+            return;
+          }
+          var s = document.createElement("span");
+          s.className = "ken";
+          s.textContent = part;
+          storySubtitleEn.appendChild(s);
+          storyEnSpans.push(s);
+        });
         showStoryWord(word || null);
+        storyTextBlock.classList.remove("slideIn");
+        void storyTextBlock.offsetWidth;
+        storyTextBlock.classList.add("slideIn");
+      }
+      function setStorySubtitle(zh, en, word) {
+        var token = ++storySubtitleToken;
+        if (storySubtitleDelay > 0) {
+          /* flipping back: the new text page is revealed mid-turn */
+          var delay = storySubtitleDelay;
+          storySubtitleDelay = 0;
+          setTimeout(function () {
+            if (token === storySubtitleToken && storyActive) {
+              applyStorySubtitle(zh, en, word);
+            }
+          }, delay);
+        } else {
+          applyStorySubtitle(zh, en, word);
+        }
         speakBilingual(zh, en);
+      }
+      function paintKaraoke(spans, count, prev) {
+        if (count === prev) return count;
+        spans.forEach(function (s, i) {
+          s.classList.toggle("read", i < count);
+          s.classList.toggle("now", i === count && count < spans.length);
+        });
+        return count;
+      }
+      function updateStoryKaraoke() {
+        if (!storyActive) return;
+        var scene = STORY_SCENES[storySceneIdx];
+        var step = scene && scene.steps[storyStepIdx];
+        var dur = (step && step.dur) || 8;
+        var zhShare = storyEnSpans.length ? 0.58 : 1;
+        var zhFrac = Math.min(1, Math.max(0, storyStepT / (dur * zhShare)));
+        storyKaraokeZh = paintKaraoke(storyZhSpans,
+          Math.floor(zhFrac * storyZhSpans.length), storyKaraokeZh);
+        if (storyEnSpans.length) {
+          var enFrac = Math.min(1, Math.max(0,
+            (storyStepT - dur * zhShare) / (dur * (1 - zhShare))));
+          storyKaraokeEn = paintKaraoke(storyEnSpans,
+            Math.floor(enFrac * storyEnSpans.length), storyKaraokeEn);
+        }
+      }
+
+      /* --- turning the pages of the overlay book --- */
+      function copyCanvasTo(src, dst) {
+        var g = dst.getContext("2d");
+        g.clearRect(0, 0, dst.width, dst.height);
+        g.drawImage(src, 0, 0, dst.width, dst.height);
+      }
+      /* Render a book page off-screen without disturbing the 3D book,
+         by briefly pointing the page painter at a scratch canvas. */
+      function renderStoryPageTemp(side, idx) {
+        var tmp = document.createElement("canvas");
+        tmp.width = 512; tmp.height = 680;
+        if (side === "left") {
+          var oldL = storyPageCanvasL;
+          storyPageCanvasL = tmp;
+          drawStoryLeftPage(idx);
+          storyPageCanvasL = oldL;
+        } else {
+          var oldR = storyPageCanvasR;
+          storyPageCanvasR = tmp;
+          drawStoryRightPage(idx);
+          storyPageCanvasR = oldR;
+        }
+        return tmp;
+      }
+      function setStoryBookSpread(idx, dir) {
+        storyBookIdx = idx;
+        var info = STORY_PAGE_INFO[idx];
+        storyChapterTitle.textContent = info.zh;
+        storyChapterEn.textContent = info.en;
+        storyArtCaption.innerHTML = info.zh + " · <b>" + info.word + "</b>";
+        storyPageNumL.textContent = String(idx * 2 + 2);
+        storyPageNumR.textContent = String(idx * 2 + 3);
+        storyBookPrevBtn.disabled = idx === 0;
+        setStoryBookNextLabel(idx === STORY_PAGE_INFO.length - 1);
+        if (storyBookDots.children.length !== STORY_PAGE_INFO.length) {
+          storyBookDots.innerHTML = "";
+          STORY_PAGE_INFO.forEach(function (p, i) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "bookDot";
+            dot.title = "第 " + (i + 1) + " 页：" + p.zh;
+            dot.setAttribute("aria-label", dot.title);
+            dot.addEventListener("click", function () { jumpStoryPage(i); });
+            storyBookDots.appendChild(dot);
+          });
+        }
+        for (var i = 0; i < storyBookDots.children.length; i++) {
+          storyBookDots.children[i].className = "bookDot" +
+            (i < idx ? " done" : (i === idx ? " now" : ""));
+        }
+        if (storyLeafTimer) { clearTimeout(storyLeafTimer); storyLeafTimer = null; }
+        if (storyArtTimer) { clearTimeout(storyArtTimer); storyArtTimer = null; }
+        storyFlipLeaf.classList.remove("flipping", "flipping-back");
+        var newLeft = renderStoryPageTemp("left", idx);
+        var reduced = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || !dir) {
+          copyCanvasTo(newLeft, storyArtCanvas);
+          return;
+        }
+        /* The leaf carries the old page away and lands as the new
+           illustration; the spread underneath swaps at mid-turn. */
+        if (dir > 0) {
+          copyCanvasTo(storyPageCanvasR, storyLeafFront);
+          copyCanvasTo(newLeft, storyLeafBack);
+          void storyFlipLeaf.offsetWidth;
+          storyFlipLeaf.classList.add("flipping");
+        } else {
+          copyCanvasTo(storyPageCanvasL, storyLeafBack);
+          copyCanvasTo(renderStoryPageTemp("right", idx), storyLeafFront);
+          storySubtitleDelay = 420;
+          void storyFlipLeaf.offsetWidth;
+          storyFlipLeaf.classList.add("flipping-back");
+        }
+        storyArtTimer = setTimeout(function () {
+          copyCanvasTo(newLeft, storyArtCanvas);
+        }, 425);
+        storyLeafTimer = setTimeout(function () {
+          storyFlipLeaf.classList.remove("flipping", "flipping-back");
+        }, 900);
       }
 
       /* --- costumes: turtle shell, rabbit ears, judge flag, medal, star --- */
@@ -7898,7 +8322,11 @@
               zh: "小朋友们集合啦！欢迎来到绘本故事屋，今天慧慧老师讲一个中英双语故事。",
               en: "Welcome to the Story House! Today we will read a story together.",
               dur: 8.5, cam: STCAM_WIDE,
-              action: function () { startStoryGather(); }
+              action: function () {
+                /* flipping back to page one: everyone is already staged */
+                if (storySkipGatherOnce) { storySkipGatherOnce = false; return; }
+                startStoryGather();
+              }
             },
             {
               zh: "故事的名字叫《龟兔赛跑》。看，大绘本翻开啦！",
@@ -8243,7 +8671,9 @@
         storyWaiting = !!step.wait;
         storyFreeExplore = !!step.free;
         storyQuiz.classList.toggle("show", !!step.quiz);
+        storyBottom.classList.toggle("quiz-on", !!step.quiz);
         storyFinishBtn.classList.toggle("show", !!step.finish);
+        updateStoryHint();
         setStorySubtitle(step.zh, step.en, step.word || null);
         if (step.cam) {
           var camPos = step.cam.pos;
@@ -8255,10 +8685,55 @@
         }
         if (step.action) step.action();
       }
-      function goToStoryScene(idx) {
+      /* Put the actors where a page begins, so flipping back (or
+         jumping by the dots) replays the page from its first picture. */
+      function placeStoryRobot(robot, x, z, yaw) {
+        robot.group.position.set(x, 0, z);
+        robot.yaw = yaw;
+        robot.homeYaw = yaw;
+        robot.moving = 0;
+        if (robot.physBody) robot.physBody.position.set(x, robot.radius, z);
+      }
+      function resetStoryStageForScene(idx) {
+        storyMoves = [];
+        storyRabbitSleep = false;
+        rabbitRobot.parts.body.rotation.x = 0;
+        placeStoryRobot(judgeRobot, STORY_MARKS.judge.to.x,
+          STORY_MARKS.judge.to.z, STORY_MARKS.judge.yaw);
+        if (idx <= 2) {
+          placeStoryRobot(turtleRobot, STORY_MARKS.turtle.to.x,
+            STORY_MARKS.turtle.to.z, Math.PI / 2);
+          placeStoryRobot(rabbitRobot, STORY_MARKS.rabbit.to.x,
+            STORY_MARKS.rabbit.to.z, Math.PI / 2);
+        } else if (idx === 3) {
+          placeStoryRobot(turtleRobot, -26.7, 19.5, Math.PI / 2);
+          placeStoryRobot(rabbitRobot, -23.4, 20.9, Math.PI / 2);
+        } else if (idx === 4 || idx === 5) {
+          placeStoryRobot(turtleRobot, idx === 4 ? -23.2 : -21.2, 19.5, Math.PI / 2);
+          placeStoryRobot(rabbitRobot, -21.6, 22.0, 0.8);
+          storyRabbitSleep = true;
+        } else {
+          placeStoryRobot(turtleRobot, -23.7, 19.3, 0.15);
+          placeStoryRobot(rabbitRobot, -23.7, 20.75, -0.15);
+        }
+        if (storyMedal) storyMedal.visible = idx >= 6;
+        if (storyRibbon) {
+          if (idx >= 6) {
+            storyRibbonDrop = 1;
+            storyRibbon.visible = false;
+          } else {
+            resetStoryRibbon();
+          }
+        }
+      }
+      function goToStoryScene(idx, dir) {
         if (idx >= STORY_SCENES.length) { exitStory(true); return; }
+        if (!dir) dir = idx > storySceneIdx ? 1 : -1;
+        var first = storyFirstPage;
+        storyFirstPage = false;
         storySceneIdx = idx;
         storyStepIdx = 0;
+        storyWaitingFlip = false;
         /* flipping to a page collects its word cards, even when skipping */
         STORY_SCENES[idx].steps.forEach(function (step) {
           if (step.word) storyCollected[step.word.en] = true;
@@ -8266,6 +8741,12 @@
         updateStoryWordCount();
         clearStoryFx();
         ensureStoryStaged();
+        if (!first) {
+          ensureStoryGathered();
+          resetStoryStageForScene(idx);
+          if (idx === 0) storySkipGatherOnce = true;
+        }
+        setStoryBookSpread(idx, dir);
         startStoryPageFlip(idx);
         updateStoryProgress();
         startStoryStep();
@@ -8293,7 +8774,44 @@
           startStoryStep();
           return;
         }
-        goToStoryScene(storySceneIdx + 1);
+        goToStoryScene(storySceneIdx + 1, 1);
+      }
+      function prevStoryPage() {
+        if (!storyActive || storySceneIdx === 0) return;
+        if (storyPaused) setStoryPaused(false);
+        stopSpeech();
+        storyTimers = [];
+        ensureStoryGathered();
+        goToStoryScene(storySceneIdx - 1, -1);
+      }
+      function jumpStoryPage(i) {
+        if (!storyActive) return;
+        if (i === storySceneIdx) { replayStoryLine(); return; }
+        if (storyPaused) setStoryPaused(false);
+        stopSpeech();
+        storyTimers = [];
+        ensureStoryGathered();
+        goToStoryScene(i, i > storySceneIdx ? 1 : -1);
+      }
+      function toggleStoryManual() {
+        storyManual = !storyManual;
+        updateStoryModeBtn();
+        updateStoryHint();
+        /* back to auto while waiting at a page end: turn the page */
+        if (!storyManual && storyWaitingFlip) {
+          storyWaitingFlip = false;
+          if (storyPaused) setStoryPaused(false);
+          updateStoryHint();
+          goNextStoryStep();
+        }
+      }
+      function replayStoryLine() {
+        if (!storyActive || storyPaused || !storyCurrentZh) return;
+        storyStepT = 0;
+        storyKaraokeZh = -1;
+        storyKaraokeEn = -1;
+        updateStoryKaraoke();
+        speakBilingual(storyCurrentZh, storyCurrentEn);
       }
       function setStoryPaused(paused) {
         storyPaused = paused;
@@ -8404,12 +8922,21 @@
         }
         storyActive = true;
         storyPaused = false;
+        storyWaitingFlip = false;
         updateStoryPauseBtn();
+        updateStoryModeBtn();
         document.body.classList.add("story-on");
         storyUI.classList.add("show");
         storyQuiz.classList.remove("show");
+        storyBottom.classList.remove("quiz-on");
         storyFinishBtn.classList.remove("show");
-        goToStoryScene(0);
+        /* the book opens from its cover, then the first page turns */
+        copyCanvasTo(storyPageCanvasL, storyArtCanvas);
+        storyBook.classList.remove("bookIn");
+        void storyBook.offsetWidth;
+        storyBook.classList.add("bookIn");
+        storyFirstPage = true;
+        goToStoryScene(0, 1);
       }
       function exitStory(completed) {
         if (!storyActive) return;
@@ -8432,7 +8959,14 @@
         document.body.classList.remove("story-on");
         storyUI.classList.remove("show");
         storyQuiz.classList.remove("show");
+        storyBottom.classList.remove("quiz-on");
         storyFinishBtn.classList.remove("show");
+        storyWaitingFlip = false;
+        storySubtitleDelay = 0;
+        storySubtitleToken++;
+        if (storyLeafTimer) { clearTimeout(storyLeafTimer); storyLeafTimer = null; }
+        if (storyArtTimer) { clearTimeout(storyArtTimer); storyArtTimer = null; }
+        storyFlipLeaf.classList.remove("flipping", "flipping-back");
         var saved = storySaved;
         storySaved = null;
         controls.enabled = true;
@@ -8451,8 +8985,37 @@
       }
       storyBtn.addEventListener("click", startStory);
       storyPauseBtn.addEventListener("click", function () { setStoryPaused(!storyPaused); });
-      storyNextBtn.addEventListener("click", skipStory);
+      storyNextBtn.addEventListener("click", toggleStoryManual);
+      storyBookNextBtn.addEventListener("click", skipStory);
+      storyBookPrevBtn.addEventListener("click", prevStoryPage);
+      storyReplayBtn.addEventListener("click", replayStoryLine);
       storyExitBtn.addEventListener("click", function () { exitStory(false); });
+      /* swipe across the book to turn pages, tap the picture for its word */
+      var bookDownX = 0, bookDownY = 0, bookSwipeAt = 0;
+      storyBook.addEventListener("pointerdown", function (e) {
+        bookDownX = e.clientX; bookDownY = e.clientY;
+      });
+      storyBook.addEventListener("pointerup", function (e) {
+        if (!storyActive) return;
+        if (e.target.closest && e.target.closest("button")) return;
+        var dx = e.clientX - bookDownX, dy = e.clientY - bookDownY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          bookSwipeAt = performance.now();
+          if (dx < 0) skipStory(); else prevStoryPage();
+        }
+      });
+      storyArtCanvas.addEventListener("click", function () {
+        if (!storyActive || storyPaused) return;
+        if (performance.now() - bookSwipeAt < 350) return;
+        var info = STORY_PAGE_INFO[storySceneIdx];
+        if (!info) return;
+        showStoryWord({ en: info.word, zh: info.wordZh });
+        speakWord(info.word);
+        playTone(880, 1320, 0.28, "triangle", 0.08, 0);
+        storyArtCaption.classList.remove("pop");
+        void storyArtCaption.offsetWidth;
+        storyArtCaption.classList.add("pop");
+      });
       storyFinishBtn.addEventListener("click", function () { exitStory(true); });
       storyRecBtn.addEventListener("click", function () { recordBtn.click(); });
       storySoundBtn.addEventListener("click", function () { soundBtn.click(); });
@@ -8501,9 +9064,9 @@
         }
         clearStoryFx();
         addStoryLabel(found.en, "#ff6b9d", wp.x, labelY, wp.z, 1.0);
-        storySubtitleZh.textContent = found.en + " —— " + found.zh;
-        storySubtitleEn.textContent = "Tap the word card and read with me!";
-        showStoryWord({ en: found.en, zh: found.zh });
+        applyStorySubtitle(found.en + " —— " + found.zh,
+          "Tap the word card and read with me!",
+          { en: found.en, zh: found.zh });
         speakLines([
           { text: found.en, lang: "en-US" },
           { text: found.zh, lang: "zh-CN" }
@@ -8527,11 +9090,24 @@
         }
         if (!storyWaiting && storyActive) {
           storyStepT += dt;
+          updateStoryKaraoke();
           var step = STORY_SCENES[storySceneIdx].steps[storyStepIdx];
           if (step && storyStepT >= step.dur &&
               (speechDone || storyStepT >= step.dur + 5)) {
-            goNextStoryStep();
-            if (!storyActive) return;
+            var lastStep = storyStepIdx >=
+              STORY_SCENES[storySceneIdx].steps.length - 1;
+            if (storyManual && lastStep && !step.finish &&
+                storySceneIdx < STORY_SCENES.length - 1) {
+              /* 自己翻页: hold at the page end until the reader turns */
+              if (!storyWaitingFlip) {
+                storyWaitingFlip = true;
+                updateStoryHint();
+                playTone(784, 1046, 0.3, "triangle", 0.06, 0);
+              }
+            } else if (!storyWaitingFlip) {
+              goNextStoryStep();
+              if (!storyActive) return;
+            }
           }
         }
         /* floating labels bob; the Zzz drift upward and fade */
