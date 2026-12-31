@@ -161,6 +161,8 @@
       .placeBtn svg { width: 17px; height: 17px; flex: none; }
       .placeBtn.on { background: #23405a; color: #fff; }
       .placeBtn.on svg * { stroke: #fff; }
+      #placeList { display: flex; gap: 4px; }
+      #placeToggle, #menuFab, #insideToggle { display: none; }
 
       /* ---------- entering buildings: chip + indoor point bar ---------- */
       #enterChip {
@@ -285,6 +287,7 @@
         border-radius: 999px; background: #23405a; color: #fff;
         font: 700 16px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
       }
+
       @media (prefers-reduced-motion: reduce) { #loading .spin { animation: none; } }
 
       /* ---------- physics lesson mode ---------- */
@@ -1306,10 +1309,155 @@
         #storySubtitleZh { font-size: clamp(17px, 3vw, 22px); }
         #storySubtitleEn { font-size: clamp(13px, 2vw, 15px); }
       }
+      /* ---------- mobile game HUD: slim persistent chrome, expand on demand ----------
+         Top-right places collapse to a current-location pill, the five menu
+         categories hide behind a round menu button (speed-dial fan), and the
+         indoor point bar becomes a small bottom-left contextual strip. */
+      @media (max-width: 640px), (max-height: 520px) and (max-width: 960px) {
+        #titleCard {
+          top: max(10px, env(safe-area-inset-top)); left: 10px;
+          padding: 7px 14px 8px; border-radius: 999px; max-width: none;
+        }
+        #titleCard h1 { font-size: 20px; }
+        #titleCard p { display: none; }
+
+        #places {
+          display: block;
+          top: max(10px, env(safe-area-inset-top)); right: 10px; padding: 0;
+          background: transparent; box-shadow: none; backdrop-filter: none;
+        }
+        #placeToggle {
+          appearance: none; border: 0; cursor: pointer;
+          display: inline-flex; align-items: center; gap: 6px;
+          min-height: 42px; padding: 8px 13px; border-radius: 999px;
+          background: rgba(255,255,255,.93); color: #23405a;
+          box-shadow: 0 6px 20px rgba(35,80,120,.25); backdrop-filter: blur(6px);
+          font: 800 14px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+          transition: transform .12s ease;
+        }
+        #placeToggle:active { transform: scale(.95); }
+        #placeToggle svg { width: 17px; height: 17px; flex: none; }
+        #placeToggle .hudChevron { width: 14px; height: 14px; transition: transform .2s ease; }
+        #places.open #placeToggle .hudChevron { transform: rotate(180deg); }
+        #placeList {
+          display: none; position: absolute; top: calc(100% + 8px); right: 0;
+          width: min(66vw, 242px); padding: 6px; border-radius: 20px;
+          background: rgba(255,255,255,.95);
+          box-shadow: 0 10px 30px rgba(35,80,120,.3); backdrop-filter: blur(8px);
+          grid-template-columns: 1fr 1fr; gap: 4px;
+        }
+        #places.open #placeList { display: grid; animation: hudPop .18s ease; }
+        .placeBtn { justify-content: flex-start; min-height: 44px; padding: 8px 11px; font-size: 14px; }
+        @keyframes hudPop {
+          from { opacity: 0; transform: translateY(-6px) scale(.97); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        #recChip { right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 52px); }
+
+        #controls {
+          left: auto; right: 12px; transform: none; width: auto; max-width: none;
+          bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #menuFab {
+          appearance: none; border: 0; cursor: pointer; position: relative; z-index: 2;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+          width: 60px; height: 60px; border-radius: 50%; color: #fff;
+          background: linear-gradient(145deg, #1971c2, #12b5a5);
+          box-shadow: 0 10px 26px rgba(25,113,194,.45);
+          font: 800 11px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+          transition: transform .12s ease;
+        }
+        #menuFab:active { transform: scale(.93); }
+        #menuFab svg { width: 23px; height: 23px; transition: transform .22s ease; }
+        #controls.fan-open #menuFab svg { transform: rotate(45deg); }
+        #menuFab .fabDot {
+          position: absolute; top: 3px; right: 5px; width: 11px; height: 11px;
+          border-radius: 50%; background: #ff5252; border: 2px solid #fff; display: none;
+        }
+        #menuFab.has-on .fabDot { display: block; }
+        #menuBar {
+          position: absolute; right: 2px; bottom: 70px; width: max-content;
+          flex-direction: column; align-items: flex-end; gap: 8px; padding: 0;
+          background: transparent; box-shadow: none; backdrop-filter: none;
+          opacity: 0; visibility: hidden; pointer-events: none;
+          transform: translateY(12px) scale(.96); transform-origin: bottom right;
+          transition: opacity .18s ease, transform .18s ease, visibility .18s;
+        }
+        #controls.fan-open #menuBar {
+          opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+        }
+        .menuCat {
+          flex-direction: row; gap: 8px; min-height: 48px;
+          padding: 5px 15px 5px 6px; border-radius: 999px; font-size: 14.5px; white-space: nowrap;
+          background: rgba(255,255,255,.94);
+          box-shadow: 0 6px 20px rgba(35,80,120,.28); backdrop-filter: blur(6px);
+        }
+        .menuCat .disc { width: 38px; height: 38px; }
+        .menuCat .disc svg { width: 21px; height: 21px; }
+        .menuCat .caret { display: none; }
+        .menuCat .dot { top: 2px; right: 8px; }
+        .menuPanel {
+          left: auto; right: 0; transform: none; bottom: 70px;
+          width: min(calc(100vw - 24px), 376px);
+          max-height: calc(100dvh - 104px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .menuPanel.nav { width: min(calc(100vw - 24px), 430px); }
+        .menuPanel.open { animation: hudPanelIn .18s ease; }
+        @keyframes hudPanelIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        #insideBar {
+          left: 12px; right: auto; transform: none; width: auto;
+          max-width: calc(100vw - 96px); padding: 5px; border-radius: 999px;
+          flex-wrap: nowrap; gap: 5px;
+          bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #insideBar.show { animation: hudBarIn .22s ease; }
+        @keyframes hudBarIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        #insideName { display: none; }
+        #insideToggle {
+          appearance: none; border: 0; cursor: pointer;
+          display: inline-flex; align-items: center; gap: 6px;
+          min-height: 42px; padding: 8px 13px; border-radius: 999px;
+          background: #eef5fb; color: #23405a; white-space: nowrap;
+          font: 800 13.5px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+          transition: transform .12s ease;
+        }
+        #insideToggle:active { transform: scale(.95); }
+        #insideToggle svg { width: 16px; height: 16px; flex: none; }
+        #insideToggle .hudChevron { width: 13px; height: 13px; transition: transform .2s ease; }
+        #insideBar.open #insideToggle .hudChevron { transform: rotate(180deg); }
+        #insidePoints { display: none; }
+        #insideBar.open #insidePoints {
+          display: grid; position: absolute; left: 0; bottom: calc(100% + 8px);
+          width: min(76vw, 300px); grid-template-columns: 1fr 1fr; gap: 6px;
+          padding: 8px; border-radius: 20px;
+          background: rgba(255,255,255,.95);
+          box-shadow: 0 10px 30px rgba(35,80,120,.3); backdrop-filter: blur(8px);
+          animation: hudPop .18s ease;
+        }
+        .insideBtn { min-height: 44px; padding: 8px 10px; font-size: 13.5px; }
+        #insideExitBtn { min-height: 42px; padding: 8px 13px; white-space: nowrap; }
+
+        #enterChip {
+          bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #toast, body.inside-on #toast {
+          bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #card {
+          bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop, #storyBook.bookIn, #storyTextBlock.slideIn, #storyBookNextBtn.pulse { animation: none; }
         #storyFlipLeaf.flipping, #storyFlipLeaf.flipping-back { display: none; }
-        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret { transition: none; animation: none; }
+        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret, #menuBar, #menuFab, #menuFab svg, #placeToggle, #placeToggle .hudChevron, #insideToggle, #insideToggle .hudChevron, #placeList, #insidePoints { transition: none; animation: none; }
       }
     </style>
   </head>
@@ -1323,13 +1471,20 @@
     </div>
 
     <nav id="places" class="plate" aria-label="去哪里逛逛">
-      <button class="placeBtn on" id="placePlaza" type="button"></button>
-      <button class="placeBtn" id="placeSchool" type="button"></button>
-      <button class="placeBtn" id="placeHospital" type="button"></button>
-      <button class="placeBtn" id="placeField" type="button"></button>
-      <button class="placeBtn" id="placeStory" type="button"></button>
-      <button class="placeBtn" id="placeSoccer" type="button"></button>
-      <button class="placeBtn" id="placeHall" type="button"></button>
+      <button id="placeToggle" type="button" aria-expanded="false" aria-controls="placeList" aria-label="小镇地图，点开选地点">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e03131" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+        <span id="placeToggleLabel">广场</span>
+        <svg class="hudChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div id="placeList">
+        <button class="placeBtn on" id="placePlaza" type="button"></button>
+        <button class="placeBtn" id="placeSchool" type="button"></button>
+        <button class="placeBtn" id="placeHospital" type="button"></button>
+        <button class="placeBtn" id="placeField" type="button"></button>
+        <button class="placeBtn" id="placeStory" type="button"></button>
+        <button class="placeBtn" id="placeSoccer" type="button"></button>
+        <button class="placeBtn" id="placeHall" type="button"></button>
+      </div>
     </nav>
 
     <div id="recChip" class="plate"></div>
@@ -1429,6 +1584,11 @@
           <span class="dot"></span>
         </button>
       </nav>
+      <button id="menuFab" type="button" aria-expanded="false" aria-controls="menuBar" aria-label="小镇菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><rect x="13" y="13" width="7" height="7" rx="2.2"/></svg>
+        <span id="menuFabLabel">菜单</span>
+        <span class="fabDot"></span>
+      </button>
     </div>
 
     <div id="enterChip">
@@ -1436,6 +1596,11 @@
     </div>
     <div id="insideBar" class="plate" aria-label="室内导航">
       <span id="insideName"></span>
+      <button id="insideToggle" type="button" aria-expanded="false" aria-controls="insidePoints" aria-label="室内点位，点开选想看的地方">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1971c2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        <span id="insideToggleLabel">看看这里</span>
+        <svg class="hudChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+      </button>
       <span id="insidePoints"></span>
       <button class="insideBtn" id="insideExitBtn" type="button">走出建筑</button>
     </div>
@@ -5269,7 +5434,7 @@
         playTone(1250, 900, 0.06, "sine", 0.045, 0);
       }
       document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .navBtn, .insideBtn, #enterChipBtn, .menuCat, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, #hallWishSend, #sceneWishSend, #sceneWishClose, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
+        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .navBtn, .insideBtn, #enterChipBtn, .menuCat, #menuFab, #placeToggle, #insideToggle, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, #hallWishSend, #sceneWishSend, #sceneWishClose, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
       });
       function nearVolume(x, z) {
         var d = Math.hypot(camera.position.x - x, camera.position.z - z);
@@ -5921,10 +6086,16 @@
       placeBtns.story.innerHTML = ICONS.book.replace('stroke="#ffffff"', 'stroke="#ff6b9d"') + "<span>故事屋</span>";
       placeBtns.soccer.innerHTML = ICONS.soccer.replace(/stroke="#ffffff"/g, 'stroke="#2f9e44"') + "<span>足球场</span>";
       placeBtns.hall.innerHTML = ICONS.hall + "<span>纪念馆</span>";
+      var placeNames = {
+        plaza: "广场", school: "学校", hospital: "医院", field: "运动场",
+        story: "故事屋", soccer: "足球场", hall: "纪念馆"
+      };
       function setActivePlace(name) {
         Object.keys(placeBtns).forEach(function (key) {
           placeBtns[key].classList.toggle("on", key === name);
         });
+        var lbl = document.getElementById("placeToggleLabel");
+        if (lbl) lbl.textContent = placeNames[name] || "小镇地图";
       }
       function goToPlace(name, keepNav) {
         var narrow = window.innerWidth < 640;
@@ -16375,6 +16546,7 @@
       var insideBarEl = document.getElementById("insideBar");
       var insideNameEl = document.getElementById("insideName");
       var insidePointsEl = document.getElementById("insidePoints");
+      var insideToggleLabelEl = document.getElementById("insideToggleLabel");
       function showEnterChip(key) {
         var e = ENTERABLES[key];
         if (!e || insideKey || insideFlight || navBusy()) return;
@@ -16390,6 +16562,11 @@
       }
       function showInsideBar(e) {
         insideNameEl.textContent = e.label + " · 里面";
+        insideBarEl.classList.remove("open");
+        if (insideToggleLabelEl) {
+          insideToggleLabelEl.textContent =
+            (e.points && e.points[0]) ? e.points[0].label : "看看这里";
+        }
         insidePointsEl.innerHTML = "";
         e.points.forEach(function (pt, i) {
           var btn = document.createElement("button");
@@ -16400,6 +16577,8 @@
             var btns = insidePointsEl.querySelectorAll(".insideBtn");
             for (var j = 0; j < btns.length; j++) btns[j].classList.remove("on");
             btn.classList.add("on");
+            if (insideToggleLabelEl) insideToggleLabelEl.textContent = pt.label;
+            insideBarEl.classList.remove("open");
             flyCamera(
               localPoint(e.group, pt.cam[0], pt.cam[1], pt.cam[2]),
               localPoint(e.group, pt.target[0], pt.target[1], pt.target[2]), 1.15);
@@ -16411,6 +16590,7 @@
       }
       function hideInsideBar() {
         insideBarEl.classList.remove("show");
+        insideBarEl.classList.remove("open");
       }
       enterChipBtn.addEventListener("click", function () {
         if (nearEnterKey) enterBuilding(nearEnterKey);
@@ -17441,38 +17621,73 @@
           panels[btn.getAttribute("data-cat")] =
             document.getElementById(btn.getAttribute("aria-controls"));
         });
+        var fab = document.getElementById("menuFab");
+        var fabLabel = document.getElementById("menuFabLabel");
+        function panelOpen() {
+          return cats.some(function (btn) { return btn.classList.contains("on"); });
+        }
+        function syncFab() {
+          var open = panelOpen();
+          var fan = controls.classList.contains("fan-open");
+          fabLabel.textContent = open ? "返回" : (fan ? "关闭" : "菜单");
+          fab.setAttribute("aria-expanded", (open || fan) ? "true" : "false");
+        }
         function closeMenu() {
           cats.forEach(function (btn) {
             btn.classList.remove("on");
             btn.setAttribute("aria-expanded", "false");
             panels[btn.getAttribute("data-cat")].classList.remove("open");
           });
+          syncFab();
         }
         cats.forEach(function (btn) {
           btn.addEventListener("click", function () {
             var panel = panels[btn.getAttribute("data-cat")];
             var wasOpen = panel.classList.contains("open");
             closeMenu();
+            controls.classList.remove("fan-open");
             if (!wasOpen) {
               panel.classList.add("open");
               btn.classList.add("on");
               btn.setAttribute("aria-expanded", "true");
             }
+            syncFab();
           });
+        });
+        /* round menu button: opens the category fan; while a panel is open
+           it goes back to the fan instead of closing everything */
+        fab.addEventListener("click", function () {
+          if (panelOpen()) {
+            closeMenu();
+            controls.classList.add("fan-open");
+          } else {
+            controls.classList.toggle("fan-open");
+          }
+          syncFab();
         });
         /* entering an activity closes the menu; tool toggles keep it open */
         controls.addEventListener("click", function (e) {
           var t = e.target;
           while (t && t !== controls) {
-            if (t.hasAttribute && t.hasAttribute("data-close")) { closeMenu(); return; }
+            if (t.hasAttribute && t.hasAttribute("data-close")) {
+              controls.classList.remove("fan-open");
+              closeMenu();
+              return;
+            }
             t = t.parentNode;
           }
         });
         document.addEventListener("pointerdown", function (e) {
-          if (!controls.contains(e.target)) closeMenu();
+          if (!controls.contains(e.target)) {
+            controls.classList.remove("fan-open");
+            closeMenu();
+          }
         });
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") closeMenu();
+          if (e.key === "Escape") {
+            controls.classList.remove("fan-open");
+            closeMenu();
+          }
         });
         /* red dot on 小镇工具 while any toggle inside is active */
         var toolBtns = ["dayNightBtn", "followBtn", "recordBtn", "rotateBtn", "soundBtn"]
@@ -17483,12 +17698,51 @@
             return b.classList.contains("on") || b.classList.contains("rec");
           });
           toolsCat.classList.toggle("has-on", any);
+          fab.classList.toggle("has-on", any);
         }
         var obs = new MutationObserver(syncDot);
         toolBtns.forEach(function (b) {
           obs.observe(b, { attributes: true, attributeFilter: ["class"] });
         });
         syncDot();
+        syncFab();
+
+        /* top-right location pill expands the place list on small screens */
+        var placesEl = document.getElementById("places");
+        var placeToggle = document.getElementById("placeToggle");
+        function setPlacesOpen(open) {
+          placesEl.classList.toggle("open", open);
+          placeToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        placeToggle.addEventListener("click", function () {
+          setPlacesOpen(!placesEl.classList.contains("open"));
+        });
+        document.getElementById("placeList").addEventListener("click", function () {
+          setPlacesOpen(false);
+        });
+
+        /* indoor strip expands its point list on small screens */
+        var insideBarEl2 = document.getElementById("insideBar");
+        var insideToggle = document.getElementById("insideToggle");
+        function setInsideOpen(open) {
+          insideBarEl2.classList.toggle("open", open);
+          insideToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        insideToggle.addEventListener("click", function () {
+          setInsideOpen(!insideBarEl2.classList.contains("open"));
+        });
+        new MutationObserver(function () {
+          insideToggle.setAttribute("aria-expanded",
+            insideBarEl2.classList.contains("open") ? "true" : "false");
+        }).observe(insideBarEl2, { attributes: true, attributeFilter: ["class"] });
+
+        document.addEventListener("pointerdown", function (e) {
+          if (!placesEl.contains(e.target)) setPlacesOpen(false);
+          if (!insideBarEl2.contains(e.target)) setInsideOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { setPlacesOpen(false); setInsideOpen(false); }
+        });
       })();
     </script>
   </body>
