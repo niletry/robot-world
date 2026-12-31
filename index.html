@@ -17,7 +17,8 @@
         background: #aee3ff; color: #23405a; user-select: none; -webkit-user-select: none;
       }
       #scene { position: fixed; inset: 0; touch-action: none; }
-      #scene canvas { display: block; }
+      #scene canvas { display: block; cursor: grab; }
+      #scene canvas:active { cursor: grabbing; }
 
       .plate {
         background: rgba(255,255,255,.88); border-radius: 20px;
@@ -1189,7 +1190,7 @@
 
     <div id="titleCard" class="plate">
       <h1><span class="c1">机</span><span class="c2">器</span><span class="c3">人</span><span class="c4">世</span><span class="c5">界</span></h1>
-      <p>点机器人 · 拖彩球抛一抛</p>
+      <p>点机器人 · 点建筑聚焦 · 拖彩球抛一抛</p>
       <p>小镇里有 <b id="robotCount">12</b> 位机器人朋友</p>
     </div>
 
@@ -5135,12 +5136,17 @@
       }
       function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
       function flyCamera(toPos, toTarget, dur) {
+        /* a new flight replaces any camera flight still in progress */
+        for (var i = tweens.length - 1; i >= 0; i--) {
+          if (tweens[i].camFly) tweens.splice(i, 1);
+        }
         var fromPos = camera.position.clone(), fromTgt = controls.target.clone();
         tween(dur || 1.1, function (k) {
           var e = ease(k);
           camera.position.lerpVectors(fromPos, toPos, e);
           controls.target.lerpVectors(fromTgt, toTarget, e);
         });
+        tweens[tweens.length - 1].camFly = true;
       }
 
       var selected = null, followRobot = null;
@@ -5171,6 +5177,7 @@
       function selectRobot(robot) {
         if (!selected) { savedCam = camera.position.clone(); savedTgt = controls.target.clone(); }
         selected = robot;
+        navSavedCam = null; navSavedTgt = null;
         setActivePlace(null);
         playRobotVoice(robot);
         followRobot = null; updateFollowBtn();
@@ -5205,29 +5212,201 @@
         }
       });
 
-      /* tap / click picking (ignore drags) */
+      /* ---------- click / tap navigation: focus a place or a spot ---------- */
       var raycaster = new THREE.Raycaster();
-      var downX = 0, downY = 0, downT = 0;
-      renderer.domElement.addEventListener("pointerdown", function (e) {
-        downX = e.clientX; downY = e.clientY; downT = performance.now();
+      /* snap places fly to their menu viewpoint; open areas focus the spot */
+      var NAV_PLACES = [
+        { key: "school", label: "机器人学校", x: -25.6, z: 0, r: 10.5, snap: true },
+        { key: "hospital", label: "机器人医院", x: 25.6, z: -0.6, r: 10.5, snap: true },
+        { key: "story", label: "绘本故事屋", x: -25.5, z: 17.5, r: 8.5, snap: true },
+        { key: "hall", label: "时光纪念馆", x: -33, z: -18.4, r: 11, snap: true },
+        { key: "plaza", label: "机器人广场", x: 0, z: 0, r: 10, snap: false },
+        { key: "field", label: "运动场", x: 0, z: 40, r: 13.5, snap: false },
+        { key: "soccer", label: "足球场", x: 34, z: 40, r: 13.5, snap: false }
+      ];
+      var navSavedCam = null, navSavedTgt = null, navHintShown = false;
+
+      /* ripple marker where the camera is heading */
+      var navMarker = new THREE.Group();
+      var navRings = [0xff922b, 0xffd93d].map(function (color) {
+        var ring = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.08, 40),
+          new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0,
+            side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
+        ring.rotation.x = -Math.PI / 2;
+        ring.renderOrder = 60;
+        ring.userData.navMarker = true;
+        navMarker.add(ring);
+        return ring;
       });
-      renderer.domElement.addEventListener("pointerup", function (e) {
-        if (lessonActive || matchActive || solarActive ||
-            (typeof paradeActive !== "undefined" && paradeActive) ||
-            (typeof storyActive !== "undefined" && storyActive) ||
-            (typeof soccerActive !== "undefined" && soccerActive)) return;
-        var dx = e.clientX - downX, dy = e.clientY - downY;
-        if (performance.now() < suppressTapUntil) return;
-        if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
+      var navDot = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24),
+        new THREE.MeshBasicMaterial({ color: 0xff922b, transparent: true, opacity: 0,
+          depthWrite: false, depthTest: false }));
+      navDot.rotation.x = -Math.PI / 2;
+      navDot.renderOrder = 61;
+      navDot.userData.navMarker = true;
+      navMarker.add(navDot);
+      navMarker.position.y = 0.09;
+      navMarker.visible = false;
+      scene.add(navMarker);
+      var navMarkerT = -1;
+      function showNavMarker(x, z) {
+        var r = Math.hypot(x, z);
+        if (r > 54) { x *= 54 / r; z *= 54 / r; }
+        navMarker.position.x = x;
+        navMarker.position.z = z;
+        navMarker.visible = true;
+        navMarkerT = performance.now();
+      }
+      function updateNavMarker(nowMs) {
+        if (navMarkerT < 0) return;
+        var k = (nowMs - navMarkerT) / 1100;
+        if (k >= 1) { navMarker.visible = false; navMarkerT = -1; return; }
+        navRings.forEach(function (ring, i) {
+          var rk = Math.max(0, Math.min(1, k * 1.35 - i * 0.28));
+          var s = 0.7 + rk * 2.6;
+          ring.scale.set(s, s, 1);
+          ring.material.opacity = (1 - rk) * 0.95;
+        });
+        navDot.material.opacity = Math.min(1, (1 - k) * 2) * 0.95;
+        var ds = 1 + Math.sin(k * Math.PI) * 0.5;
+        navDot.scale.set(ds, ds, 1);
+      }
+
+      function navBusy() {
+        return lessonActive || matchActive || solarActive ||
+          (typeof paradeActive !== "undefined" && paradeActive) ||
+          (typeof storyActive !== "undefined" && storyActive) ||
+          (typeof soccerActive !== "undefined" && soccerActive) ||
+          (typeof hallActive !== "undefined" && hallActive);
+      }
+      function navVisible(obj) {
+        var node = obj;
+        while (node) { if (!node.visible) return false; node = node.parent; }
+        return true;
+      }
+      /* what is under the pointer: a robot, a toy, a hall exhibit, or a spot */
+      function navPick(e) {
         var ndc = new THREE.Vector2(
           (e.clientX / window.innerWidth) * 2 - 1,
           -(e.clientY / window.innerHeight) * 2 + 1
         );
         raycaster.setFromCamera(ndc, camera);
-        var hits = raycaster.intersectObjects(robots.map(function (r) { return r.group; }), true);
-        if (hits.length && hits[0].object.userData.robotRef) {
-          selectRobot(hits[0].object.userData.robotRef);
+        var spot = null;
+        var hits = raycaster.intersectObjects(scene.children, true);
+        for (var i = 0; i < hits.length; i++) {
+          var hit = hits[i], obj = hit.object, p = hit.point;
+          if (!obj.isMesh || obj.userData.navMarker || obj === selRing) continue;
+          if (hit.distance > 150 || p.y > 20 || p.y < -0.5) continue;
+          if (!navVisible(obj)) continue;
+          if (obj.userData.robotRef) {
+            spot = { kind: "robot", robot: obj.userData.robotRef, point: p, dist: hit.distance };
+          } else if (obj.userData.propRef) {
+            spot = { kind: "prop", point: p, dist: hit.distance };
+          } else {
+            spot = { kind: "spot", point: p, dist: hit.distance };
+          }
+          break;
         }
+        /* the bell, capsule, exhibits and statues keep their own tap actions */
+        if (typeof hallClickables !== "undefined" && hallClickables.length) {
+          var hallHits = raycaster.intersectObjects(hallClickables, false);
+          for (var j = 0; j < hallHits.length; j++) {
+            if (!navVisible(hallHits[j].object)) continue;
+            if (!spot || hallHits[j].distance <= spot.dist + 0.6) return { kind: "hall" };
+            break;
+          }
+        }
+        return spot;
+      }
+      function navPlaceAt(point) {
+        var best = null, bestD = Infinity;
+        NAV_PLACES.forEach(function (pl) {
+          var d = Math.hypot(point.x - pl.x, point.z - pl.z);
+          if (d <= pl.r && d < bestD) { best = pl; bestD = d; }
+        });
+        return best;
+      }
+      function navRemember() {
+        if (!navSavedCam && !selected) {
+          navSavedCam = camera.position.clone();
+          navSavedTgt = controls.target.clone();
+        }
+      }
+      function focusSpot(point, zoomIn) {
+        var target = point.clone();
+        var tr = Math.hypot(target.x, target.z);
+        if (tr > 54) { target.x *= 54 / tr; target.z *= 54 / tr; }
+        target.y = Math.max(0.9, Math.min(9, target.y + 0.6));
+        navRemember();
+        closeCardSilent();
+        followRobot = null;
+        updateFollowBtn();
+        var curDist = camera.position.distanceTo(controls.target);
+        var dist = zoomIn ? Math.max(8, Math.min(16, curDist * 0.45))
+                          : Math.max(13, Math.min(27, curDist * 0.92));
+        if (window.innerWidth < 640) dist *= 1.22;
+        var dir = camera.position.clone().sub(target);
+        dir.y = 0;
+        if (dir.lengthSq() < 0.04) dir.set(0.6, 0, 1);
+        dir.normalize();
+        var pos = target.clone().add(dir.multiplyScalar(dist * 0.87));
+        pos.y = target.y + dist * 0.5;
+        flyCamera(pos, target, zoomIn ? 0.85 : 1.25);
+        showNavMarker(target.x, target.z);
+      }
+      function navGo(point, zoomIn) {
+        var place = navPlaceAt(point);
+        if (place && place.snap && !zoomIn) {
+          navRemember();
+          showNavMarker(point.x, point.z);
+          goToPlace(place.key, true);
+        } else {
+          focusSpot(point, zoomIn);
+          if (place) {
+            setActivePlace(place.key);
+            toast("聚焦到" + place.label + (zoomIn ? "啦" : "，双击可以再靠近一点"));
+          } else {
+            setActivePlace(null);
+            if (!navHintShown) {
+              navHintShown = true;
+              toast("镜头聚焦到这里啦，双击再靠近一点，Esc 回到刚才的位置");
+            }
+          }
+        }
+        playTone(587, 880, 0.18, "sine", 0.045, 0);
+      }
+
+      /* tap / click picking (ignore drags) */
+      var downX = 0, downY = 0, downT = 0;
+      renderer.domElement.addEventListener("pointerdown", function (e) {
+        downX = e.clientX; downY = e.clientY; downT = performance.now();
+        renderer.domElement.style.cursor = "";
+      });
+      renderer.domElement.addEventListener("pointerup", function (e) {
+        if (navBusy()) return;
+        if (e.isPrimary === false || (e.button != null && e.button > 0)) return;
+        var dx = e.clientX - downX, dy = e.clientY - downY;
+        if (performance.now() < suppressTapUntil) return;
+        if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
+        var pick = navPick(e);
+        if (!pick) return;
+        if (pick.kind === "robot") selectRobot(pick.robot);
+        else if (pick.kind === "spot") navGo(pick.point, false);
+      });
+      /* double click zooms right into the spot */
+      renderer.domElement.addEventListener("dblclick", function (e) {
+        if (navBusy()) return;
+        var pick = navPick(e);
+        if (pick && pick.kind === "spot") navGo(pick.point, true);
+      });
+      /* mouse hover: a hand cursor over anything clickable */
+      var hoverAt = 0;
+      renderer.domElement.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || e.buttons) return;
+        var now = performance.now();
+        if (now - hoverAt < 90) return;
+        hoverAt = now;
+        renderer.domElement.style.cursor = (!navBusy() && navPick(e)) ? "pointer" : "";
       });
       window.addEventListener("keydown", function (e) {
         if (lessonActive) {
@@ -5256,7 +5435,15 @@
         }
         if (e.key === "Escape" && typeof lineupCard !== "undefined" && lineupCard &&
             lineupCard.classList.contains("show")) { closeLineup(); return; }
-        if (e.key === "Escape") closeCard();
+        if (e.key === "Escape") {
+          if (selected) closeCard();
+          else if (navSavedCam && !followRobot) {
+            flyCamera(navSavedCam, navSavedTgt, 1.2);
+            navSavedCam = null; navSavedTgt = null;
+            setActivePlace(null);
+            toast("回到刚才的位置啦");
+          }
+        }
         var n = parseInt(e.key, 10);
         if (n === 0) n = 10;
         if (n >= 1 && n <= robots.length) selectRobot(robots[n - 1]);
@@ -5407,7 +5594,7 @@
           placeBtns[key].classList.toggle("on", key === name);
         });
       }
-      function goToPlace(name) {
+      function goToPlace(name, keepNav) {
         var narrow = window.innerWidth < 640;
         var views = {
           plaza: {
@@ -5451,6 +5638,7 @@
         followRobot = null;
         updateFollowBtn();
         savedCam = null; savedTgt = null;
+        if (!keepNav) { navSavedCam = null; navSavedTgt = null; }
         setActivePlace(name);
         flyCamera(new THREE.Vector3(view.pos[0], view.pos[1], view.pos[2]),
           new THREE.Vector3(view.target[0], view.target[1], view.target[2]), 1.7);
@@ -15143,6 +15331,8 @@
         animTime += dt;
         var time = animTime;
 
+        updateNavMarker(nowMs);
+
         /* tweens */
         for (var i = tweens.length - 1; i >= 0; i--) {
           var tw = tweens[i];
@@ -15321,7 +15511,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，听故事、上物理课、看太阳系，还能去时光纪念馆跨年"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，点一点建筑镜头就会飞过去，还能听故事、上物理课、去时光纪念馆跨年"); }, 700);
     }
     })();
     </script>
