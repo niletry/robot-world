@@ -1534,15 +1534,23 @@
           <button class="navBtn enter" type="button" data-close data-enter="house4" style="grid-column: 1 / -1"><span class="navDot" style="background:#9775fa"></span><span>机器人小屋<small>进紫顶小屋看看，双击其他小屋也能进</small></span></button>
           <div class="navGroupLabel">小镇地点</div>
           <button class="navBtn" type="button" data-close data-nav="fountain"><span class="navDot" style="background:#4dabf7"></span><span>广场喷泉</span></button>
+          <button class="navBtn" type="button" data-close data-nav="toys"><span class="navDot" style="background:#ff922b"></span><span>积木彩球</span></button>
           <button class="navBtn" type="button" data-close data-nav="tower"><span class="navDot" style="background:#ff6b6b"></span><span>钟楼</span></button>
           <button class="navBtn" type="button" data-close data-nav="charging"><span class="navDot" style="background:#ffd93d"></span><span>充电站</span></button>
           <button class="navBtn" type="button" data-close data-nav="arch"><span class="navDot" style="background:#ff8a5c"></span><span>小镇入口</span></button>
           <button class="navBtn" type="button" data-close data-nav="playground"><span class="navDot" style="background:#3bc9db"></span><span>学校操场</span></button>
+          <button class="navBtn" type="button" data-close data-nav="slide"><span class="navDot" style="background:#9775fa"></span><span>滑梯</span></button>
+          <button class="navBtn" type="button" data-close data-nav="swing"><span class="navDot" style="background:#22b8cf"></span><span>秋千</span></button>
+          <button class="navBtn" type="button" data-close data-nav="sandbox"><span class="navDot" style="background:#fab005"></span><span>沙池</span></button>
           <button class="navBtn" type="button" data-close data-nav="ambulance"><span class="navDot" style="background:#ff8787"></span><span>救护车站</span></button>
+          <button class="navBtn" type="button" data-close data-nav="heartbed"><span class="navDot" style="background:#ff5252"></span><span>爱心检查站</span></button>
           <button class="navBtn" type="button" data-close data-nav="wishtree"><span class="navDot" style="background:#2f9e6e"></span><span>许愿树</span></button>
           <button class="navBtn" type="button" data-close data-nav="storyyard"><span class="navDot" style="background:#9775fa"></span><span>故事院</span></button>
           <button class="navBtn" type="button" data-close data-nav="field"><span class="navDot" style="background:#2fbf9b"></span><span>运动场</span></button>
+          <button class="navBtn" type="button" data-close data-nav="bleachers"><span class="navDot" style="background:#4dabf7"></span><span>排球看台</span></button>
           <button class="navBtn" type="button" data-close data-nav="soccer"><span class="navDot" style="background:#94d82d"></span><span>足球场</span></button>
+          <button class="navBtn" type="button" data-close data-nav="goal"><span class="navDot" style="background:#2f9e44"></span><span>足球球门</span></button>
+          <button class="navBtn" type="button" data-close data-nav="overview" style="grid-column: 1 / -1"><span class="navDot" style="background:#1971c2"></span><span>小镇全景<small>飞高一点，把整个小镇看全</small></span></button>
         </div>
       </section>
       <section class="menuPanel plate tools" id="panelTools" aria-label="小镇工具">
@@ -2015,7 +2023,7 @@
       var portrait = window.innerWidth < window.innerHeight;
       var camera = new THREE.PerspectiveCamera(portrait ? 56 : 50, window.innerWidth / window.innerHeight, 0.1, 600);
       if (portrait) camera.position.set(24, 34, 40);
-      else camera.position.set(25, 18, 31);
+      else camera.position.set(26, 22, 33);
 
       var controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.target.set(0, 2.2, 0);
@@ -2023,7 +2031,8 @@
       controls.dampingFactor = 0.06;
       controls.minDistance = 2.4;
       controls.maxDistance = 85;
-      controls.maxPolarAngle = 1.48;
+      /* keep the camera from sinking to a squatting, ground-level angle */
+      controls.maxPolarAngle = 1.42;
       controls.autoRotateSpeed = 0.9;
 
       /* ---------- lights ---------- */
@@ -5547,8 +5556,8 @@
         dir.y = 0;
         if (dir.lengthSq() < 0.01) dir.set(1, 0, 1);
         dir.normalize();
-        var pos = center.clone().add(dir.multiplyScalar(dist * 0.85));
-        pos.y = center.y + dist * 0.42;
+        var pos = center.clone().add(dir.multiplyScalar(dist * 0.82));
+        pos.y = center.y + dist * 0.54;
         return pos;
       }
       function selectRobot(robot) {
@@ -5601,25 +5610,43 @@
         { key: "hospital", label: "机器人医院", x: 28, z: -0.6, r: 9, enter: true },
         { key: "story", label: "绘本故事屋", x: -30.5, z: 16, r: 7.5, enter: true },
         { key: "hall", label: "时光纪念馆", x: -33, z: -18.4, r: 11, enter: true },
+        /* viewpoints sit high and look down at each place, so arriving
+           feels like standing tall over the town, not squatting */
         { key: "fountain", label: "广场喷泉", x: 0, z: 0, r: 3.6,
-          view: { pos: [9.5, 7, 11.5], target: [0, 2.1, 0], msg: "到广场喷泉啦，水花亮晶晶的" } },
+          view: { pos: [11, 11.5, 13.5], target: [0, 2.1, 0], msg: "到广场喷泉啦，水花亮晶晶的" } },
+        { key: "toys", label: "积木彩球", x: 5.2, z: 4.6, r: 4.2,
+          view: { pos: [13.5, 11, 13], target: [4.6, 1.2, 4.4], msg: "到积木彩球啦，拖一拖彩球和字母积木试试" } },
         { key: "plaza", label: "机器人广场", x: 0, z: 0, r: 10 },
         { key: "tower", label: "钟楼", x: 0, z: -31, r: 4.6,
-          view: { pos: [9, 7.5, -18.5], target: [0, 6.2, -31], msg: "到钟楼啦，看看现在几点" } },
+          view: { pos: [10.5, 12, -17], target: [0, 6.2, -31], msg: "到钟楼啦，看看现在几点" } },
+        { key: "overview", label: "小镇全景", x: 0, z: -31, r: 3,
+          view: { pos: [33, 31, -33], target: [0, 2, 7], msg: "这是小镇全景，学校、医院、球场都看得见，点导航点就能飞过去" } },
         { key: "charging", label: "充电站", x: 14.5, z: -4.5, r: 4.4,
-          view: { pos: [6.5, 6, 3.5], target: [14.5, 2, -4.5], msg: "到充电站啦，机器人没电就来这里" } },
+          view: { pos: [5.5, 10.5, 5], target: [14.5, 2, -4.5], msg: "到充电站啦，机器人没电就来这里" } },
         { key: "arch", label: "小镇入口", x: 0, z: 21.5, r: 4.4,
-          view: { pos: [8.5, 6, 31.5], target: [0, 3.4, 21.5], msg: "到小镇入口啦，欢迎来到机器人小镇" } },
+          view: { pos: [10, 10.5, 33], target: [0, 3.4, 21.5], msg: "到小镇入口啦，欢迎来到机器人小镇" } },
         { key: "playground", label: "学校操场", x: -24.6, z: -0.5, r: 7.6,
-          view: { pos: [-14.5, 8.5, 9.5], target: [-25, 1.6, -0.5], msg: "到学校操场啦，滑梯、秋千和沙池都在这里" } },
+          view: { pos: [-13, 13, 11], target: [-25, 1.6, -0.5], msg: "到学校操场啦，滑梯、秋千和沙池都在这里" } },
+        { key: "slide", label: "滑梯", x: -26.4, z: 5.9, r: 3.4,
+          view: { pos: [-16.5, 10.5, 1.5], target: [-26.4, 1.6, 5.9], msg: "到滑梯啦，紫色小屋顶真好看" } },
+        { key: "swing", label: "秋千", x: -23.4, z: -6.3, r: 3.4,
+          view: { pos: [-15, 10.5, -13], target: [-23.4, 1.5, -6.3], msg: "到秋千啦，秋千荡呀荡，越荡越高" } },
+        { key: "sandbox", label: "沙池", x: -28.6, z: -6.1, r: 3.2,
+          view: { pos: [-19.5, 10.5, -12], target: [-28.6, 1.2, -6.1], msg: "到沙池啦，在这里堆城堡、挖小河" } },
         { key: "ambulance", label: "救护车站", x: 28.9, z: 8.9, r: 4.8,
-          view: { pos: [19.5, 6.5, 16.5], target: [28.9, 1.8, 8.9], msg: "到救护车站啦，红蓝灯一闪一闪" } },
+          view: { pos: [18, 11, 18], target: [28.9, 1.8, 8.9], msg: "到救护车站啦，红蓝灯一闪一闪" } },
+        { key: "heartbed", label: "爱心检查站", x: 25.6, z: -5, r: 4,
+          view: { pos: [16.5, 10.5, 3.5], target: [25.6, 2.2, -5], msg: "到爱心检查站啦，心跳监测仪一跳一跳的" } },
         { key: "wishtree", label: "许愿树", x: -31.6, z: -8.2, r: 3.8,
-          view: { pos: [-21.5, 7, -1.5], target: [-31.6, 3.6, -8.2], msg: "到许愿树啦，灯笼里藏着大家的心愿" } },
+          view: { pos: [-20.5, 11.5, -0.5], target: [-31.6, 3.6, -8.2], msg: "到许愿树啦，灯笼里藏着大家的心愿" } },
         { key: "storyyard", label: "故事院", x: -25, z: 18.5, r: 6.4,
-          view: { pos: [-15.5, 8, 27], target: [-26, 2, 18], msg: "到故事院啦，大绘本和终点拱门都在这里" } },
+          view: { pos: [-14, 12.5, 28.5], target: [-26, 2, 18], msg: "到故事院啦，大绘本和终点拱门都在这里" } },
         { key: "field", label: "运动场", x: 0, z: 40, r: 13.5 },
-        { key: "soccer", label: "足球场", x: 34, z: 40, r: 13.5 }
+        { key: "bleachers", label: "排球看台", x: 0, z: 48.6, r: 5,
+          view: { pos: [11, 12, 59], target: [0, 1.8, 43], msg: "到排球看台啦，坐在这里看比赛最清楚" } },
+        { key: "soccer", label: "足球场", x: 34, z: 40, r: 13.5 },
+        { key: "goal", label: "足球球门", x: 21, z: 40, r: 4,
+          view: { pos: [12.5, 10.5, 49], target: [24, 1.6, 40], msg: "到足球球门啦，射门要瞄准这里" } }
       ];
       housesData.forEach(function (house, i) {
         NAV_PLACES.push({
@@ -5723,13 +5750,20 @@
           }
           break;
         }
-        /* floating navigation pins: tapping one travels there (or inside) */
-        if (typeof navPinHits !== "undefined" && navPinHits && navPinHits.length && !insideKey) {
+        /* floating navigation pins: tapping one travels there (or inside);
+           indoor pins only show inside their own building. A pin the ray
+           actually passes through wins over the wall or ground behind it,
+           so aiming at the label always switches viewpoint. */
+        if (typeof navPinHits !== "undefined" && navPinHits && navPinHits.length) {
           var pinHits = raycaster.intersectObjects(navPinHits, false);
           for (var pi = 0; pi < pinHits.length; pi++) {
             if (!navVisible(pinHits[pi].object)) continue;
-            if (!spot || pinHits[pi].distance <= spot.dist + 0.9) {
-              return { kind: "pin", key: pinHits[pi].object.userData.navPinKey, dist: pinHits[pi].distance };
+            if (!spot || pinHits[pi].distance <= spot.dist + 2.4) {
+              return {
+                kind: "pin", key: pinHits[pi].object.userData.navPinKey,
+                point: pinHits[pi].object.userData.navPinPoint,
+                dist: pinHits[pi].distance
+              };
             }
             break;
           }
@@ -5763,21 +5797,22 @@
         var target = point.clone();
         var tr = Math.hypot(target.x, target.z);
         if (tr > 54) { target.x *= 54 / tr; target.z *= 54 / tr; }
-        target.y = Math.max(0.9, Math.min(9, target.y + 0.6));
+        target.y = Math.max(1.1, Math.min(9, target.y + 0.6));
         navRemember();
         closeCardSilent();
         followRobot = null;
         updateFollowBtn();
         var curDist = camera.position.distanceTo(controls.target);
-        var dist = zoomIn ? Math.max(4.6, Math.min(16, curDist * 0.45))
-                          : Math.max(11, Math.min(27, curDist * 0.92));
+        var dist = zoomIn ? Math.max(5.6, Math.min(16, curDist * 0.45))
+                          : Math.max(12.5, Math.min(29, curDist * 0.92));
         if (window.innerWidth < 640) dist *= 1.22;
         var dir = camera.position.clone().sub(target);
         dir.y = 0;
         if (dir.lengthSq() < 0.04) dir.set(0.6, 0, 1);
         dir.normalize();
-        var pos = target.clone().add(dir.multiplyScalar(dist * 0.87));
-        pos.y = target.y + dist * 0.5;
+        var pos = target.clone().add(dir.multiplyScalar(dist * 0.8));
+        /* stand tall and look down at the spot, not squat at ground level */
+        pos.y = target.y + dist * 0.66;
         flyCamera(pos, target, zoomIn ? 0.85 : 1.25);
         showNavMarker(target.x, target.z);
       }
@@ -5867,7 +5902,8 @@
         if (!pick) return;
         if (pick.kind === "pin") {
           lastTapAt = 0; lastTapKey = null;
-          goToNavPlace(pick.key);
+          if (pick.point != null) goInsidePoint(pick.key, pick.point);
+          else goToNavPlace(pick.key);
           return;
         }
         if (pick.kind === "robot") { selectRobot(pick.robot); return; }
@@ -6101,37 +6137,37 @@
         var narrow = window.innerWidth < 640;
         var views = {
           plaza: {
-            pos: narrow ? [24, 33, 40] : [25, 18, 31],
+            pos: narrow ? [24, 33, 40] : [26, 22, 33],
             target: [0, 2.2, 0],
             msg: "回到机器人广场啦，彩球和积木都在这里"
           },
           school: {
-            pos: narrow ? [-6.5, 16.5, -24.5] : [-12.5, 9.5, -16.5],
+            pos: narrow ? [-6.5, 18, -24.5] : [-11, 14.5, -17.5],
             target: narrow ? [-26.8, 2.8, 0.4] : [-25.6, 2.4, 0],
             msg: "到机器人学校啦，点「进入」可以进教室看看"
           },
           hospital: {
-            pos: narrow ? [6.5, 16.5, -24.5] : [12.5, 9.5, -16.5],
+            pos: narrow ? [6.5, 18, -24.5] : [11, 14.5, -17.5],
             target: narrow ? [26.8, 2.8, -0.5] : [25.6, 2.4, -0.6],
             msg: "到机器人医院啦，点「进入」可以进大厅看看"
           },
           field: {
-            pos: narrow ? [16, 30, 78] : [18, 18, 70],
+            pos: narrow ? [16, 30, 78] : [19, 22, 72],
             target: [0, 1.6, 40],
             msg: "到运动场啦，点排球赛比赛，东边还有足球场"
           },
           soccer: {
-            pos: narrow ? [44, 30, 78] : [50, 18, 70],
+            pos: narrow ? [44, 30, 78] : [51, 22, 72],
             target: [34, 1.6, 40],
             msg: "到足球场啦，点足球赛，机器人组队开踢"
           },
           story: {
-            pos: narrow ? [-3.5, 12.5, 9.5] : [-9.5, 9.5, 11.5],
+            pos: narrow ? [-3.5, 15, 9.5] : [-8, 14, 12],
             target: [-25.5, 2, 17.5],
             msg: "到绘本故事屋啦，点「进入」进阅览室，或点绘本故事屋听故事"
           },
           hall: {
-            pos: narrow ? [-2, 21, 3] : [-11.5, 11.5, -6],
+            pos: narrow ? [-2, 21, 3] : [-10, 16, -4.5],
             target: [-33, 3.6, -18.4],
             msg: "到时光纪念馆啦，点「进入」进大厅看时光墙和心愿墙"
           }
@@ -14327,7 +14363,7 @@
         var saved = paradeSaved;
         paradeSaved = null;
         controls.enabled = true;
-        controls.maxPolarAngle = 1.48;
+        controls.maxPolarAngle = 1.42;
         if (saved) {
           controls.autoRotate = saved.autoRotate;
           isNight = saved.isNight;
@@ -15684,7 +15720,7 @@
       /* --- activities --- */
       function hallFrontCam(dist, height, targetY) {
         var narrow = window.innerWidth < 640;
-        var pos = hallLocal(0, height + (narrow ? 5 : 0), dist * (narrow ? 1.5 : 1));
+        var pos = hallLocal(0, height + 3.5 + (narrow ? 5 : 0), dist * (narrow ? 1.5 : 1));
         var tgt = hallLocal(0, targetY, 0);
         flyCamera(pos, tgt, 1.7);
       }
@@ -15806,7 +15842,7 @@
           hallAfter(1.6 + i * 4.6, function () {
             if (token !== tourToken || !hallActive) return;
             var panelPos = hallLocal(-5 + i * 2, 3.85, -3.62);
-            var camPos = hallLocal(-5 + i * 2, 4.1, 3.4);
+            var camPos = hallLocal(-5 + i * 2, 5.1, 3.6);
             flyCamera(camPos, panelPos, 1.5);
             hallSay(ex.title + "：" + ex.fact);
             playTone(784, 988, 0.35, "triangle", 0.05, 0);
@@ -15850,9 +15886,10 @@
       }
       function flyToWishWall() {
         if (typeof insideKey !== "undefined" && insideKey === "hall") {
-          flyCamera(hallLocal(-0.6, 3.7, 3.5), hallLocal(4.2, 2.9, 1.8), 1.3);
+          insidePointIndex = 3; /* the 心愿墙 indoor viewpoint */
+          flyCamera(hallLocal(-1.4, 4.9, 3.7), hallLocal(4.6, 2.8, 1.6), 1.3);
         } else {
-          flyCamera(hallLocal(0.4, 4.5, 9.4), hallLocal(3.8, 2.9, 2.0), 1.4);
+          flyCamera(hallLocal(0.4, 6.5, 10.5), hallLocal(3.8, 2.9, 2.0), 1.4);
         }
       }
       function addWish(text, nameOverride) {
@@ -16022,7 +16059,7 @@
       });
       hallCapsuleBtn.addEventListener("click", function () {
         stopTour(true);
-        var camPos = hallLocal(0, 4.4, 9.5);
+        var camPos = hallLocal(0, 6.4, 10.5);
         flyCamera(camPos, hallLocal(0, 3.2, 0.9), 1.4);
         sealCapsule();
       });
@@ -16263,6 +16300,7 @@
          swings (or slides) open, and the camera flies in through it.
          Floating pins mark the doors and the town's other named places. */
       var insideKey = null, insideFlight = false, flightEnterKey = null;
+      var insidePointIndex = -1; /* which indoor viewpoint we are standing at */
       var nearEnterKey = null;
       var ENTERABLES = {};
       var navPins = [], navPinHits = [];
@@ -16282,7 +16320,7 @@
       function restoreControlLimits() {
         controls.minDistance = 2.4;
         controls.maxDistance = 85;
-        controls.maxPolarAngle = 1.48;
+        controls.maxPolarAngle = 1.42;
       }
 
       /* --- small furniture builders, all in building-local space --- */
@@ -16560,9 +16598,29 @@
         nearEnterKey = null;
         enterChipEl.classList.remove("show");
       }
+      /* switch to one of a building's indoor viewpoints; the point bar
+         and the floating indoor pins both come through here */
+      function goInsidePoint(key, index) {
+        var e = ENTERABLES[key];
+        if (!e || insideKey !== key || insideFlight) return;
+        var pt = e.points[index];
+        if (!pt) return;
+        insidePointIndex = index;
+        var btns = insidePointsEl.querySelectorAll(".insideBtn");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle("on", j === index);
+        }
+        if (insideToggleLabelEl) insideToggleLabelEl.textContent = pt.label;
+        insideBarEl.classList.remove("open");
+        flyCamera(
+          localPoint(e.group, pt.cam[0], pt.cam[1], pt.cam[2]),
+          localPoint(e.group, pt.target[0], pt.target[1], pt.target[2]), 1.15);
+        playTone(587, 880, 0.16, "sine", 0.04, 0);
+      }
       function showInsideBar(e) {
         insideNameEl.textContent = e.label + " · 里面";
         insideBarEl.classList.remove("open");
+        insidePointIndex = 0;
         if (insideToggleLabelEl) {
           insideToggleLabelEl.textContent =
             (e.points && e.points[0]) ? e.points[0].label : "看看这里";
@@ -16574,15 +16632,7 @@
           btn.className = "insideBtn" + (i === 0 ? " on" : "");
           btn.textContent = pt.label;
           btn.addEventListener("click", function () {
-            var btns = insidePointsEl.querySelectorAll(".insideBtn");
-            for (var j = 0; j < btns.length; j++) btns[j].classList.remove("on");
-            btn.classList.add("on");
-            if (insideToggleLabelEl) insideToggleLabelEl.textContent = pt.label;
-            insideBarEl.classList.remove("open");
-            flyCamera(
-              localPoint(e.group, pt.cam[0], pt.cam[1], pt.cam[2]),
-              localPoint(e.group, pt.target[0], pt.target[1], pt.target[2]), 1.15);
-            playTone(587, 880, 0.16, "sine", 0.04, 0);
+            goInsidePoint(e.key, i);
           });
           insidePointsEl.appendChild(btn);
         });
@@ -16636,7 +16686,7 @@
             flightEnterKey = null;
             controls.minDistance = 1.4;
             controls.maxDistance = e.maxDist;
-            controls.maxPolarAngle = 1.62;
+            controls.maxPolarAngle = 1.52;
             setInsideFov(true);
             document.body.classList.add("inside-on");
             showInsideBar(e);
@@ -16650,6 +16700,7 @@
         var key = insideKey;
         var e = ENTERABLES[key];
         insideKey = null;
+        insidePointIndex = -1;
         insideFlight = true;
         flightEnterKey = key;
         hideInsideBar();
@@ -16690,6 +16741,7 @@
           if (tweens[i].camFly) tweens.splice(i, 1);
         }
         insideKey = null;
+        insidePointIndex = -1;
         flightEnterKey = null;
         insideFlight = false;
         setInsideFov(false);
@@ -16725,8 +16777,12 @@
         var cur = dir.length();
         if (cur < 0.05) dir.set(0, 0.3, 1);
         dir.normalize();
-        var dist = Math.max(2.1, Math.min(e.maxDist * 0.85, cur * (zoomIn ? 0.55 : 0.85)));
-        var pos = clampToBounds(e, target.clone().add(dir.multiplyScalar(dist)), 0.45);
+        var dist = Math.max(2.6, Math.min(e.maxDist * 0.85, cur * (zoomIn ? 0.55 : 0.85)));
+        var rawPos = target.clone().add(dir.multiplyScalar(dist));
+        /* keep a standing eye height indoors too, never squat at the floor */
+        rawPos.y = Math.max(rawPos.y, target.y + dist * 0.38);
+        var pos = clampToBounds(e, rawPos, 0.45);
+        insidePointIndex = -1;
         var btns = insidePointsEl.querySelectorAll(".insideBtn");
         for (var j = 0; j < btns.length; j++) btns[j].classList.remove("on");
         flyCamera(pos, target, 0.9);
@@ -16852,18 +16908,20 @@
         }),
         bounds: { minX: -5.14, maxX: 5.14, minY: 0.48, maxY: 6.25, minZ: -3.14, maxZ: 3.14 },
         maxDist: 7.6,
-        doorFrontLocal: [0, 2.4, 7.4], doorTargetLocal: [0, 2.2, 3.5],
-        insideCamLocal: [3.5, 4.7, 2.45], insideTargetLocal: [-1.3, 1.8, -1.7],
+        doorFrontLocal: [0, 3.8, 8.2], doorTargetLocal: [0, 2.6, 3.5],
+        insideCamLocal: [3.7, 5.3, 2.6], insideTargetLocal: [-1.4, 1.6, -1.8],
         insideDoorLocal: [0, 2.7, 2.6],
-        exitView: { pos: [-12.5, 9.5, -16.5], target: [-25.6, 2.4, 0] },
-        exitViewNarrow: { pos: [-6.5, 16.5, -24.5], target: [-26.8, 2.8, 0.4] },
+        exitView: { pos: [-11, 14.5, -17.5], target: [-25.6, 2.4, 0] },
+        exitViewNarrow: { pos: [-6.5, 18, -24.5], target: [-26.8, 2.8, 0.4] },
         lightLocal: [0, 5.1, 0.2],
-        welcome: "进到教室啦，黑板、课桌和图书角都在里面，拖动可以四处看",
+        welcome: "进到教室啦，黑板、课桌和图书角都在里面，点屋里的导航点就能换位置",
         points: [
-          { label: "教室全景", cam: [3.5, 4.7, 2.45], target: [-1.3, 1.8, -1.7] },
-          { label: "黑板讲台", cam: [1.9, 3.2, 1.1], target: [-0.4, 3.2, -3.1] },
-          { label: "图书角", cam: [0.4, 3.1, 2.3], target: [-4.9, 2.0, -0.6] },
-          { label: "课桌区", cam: [-3.8, 4.4, -2.2], target: [0.8, 1.3, 1.4] }
+          { label: "教室全景", cam: [3.7, 5.3, 2.6], target: [-1.4, 1.6, -1.8] },
+          { label: "黑板讲台", cam: [2.1, 4.3, 1.5], target: [-0.4, 3.0, -3.1] },
+          { label: "课桌区", cam: [-3.9, 5.2, -2.4], target: [0.8, 1.3, 1.4] },
+          { label: "图书角", cam: [0.6, 4.2, 2.5], target: [-4.9, 1.8, -0.6] },
+          { label: "书包柜", cam: [-0.6, 4.2, 2.4], target: [4.85, 1.9, -0.4] },
+          { label: "海报时钟", cam: [0, 4.4, 2.2], target: [4.2, 3.8, -3.05] }
         ],
         pinLocal: [0, 4.55, 4.9], pinColor: 0xff922b, pinLabel: "学校 · 进入"
       });
@@ -17017,18 +17075,20 @@
         }, []),
         bounds: { minX: -5.64, maxX: 5.64, minY: 0.48, maxY: 7.45, minZ: -3.44, maxZ: 3.44 },
         maxDist: 8.4,
-        doorFrontLocal: [0, 2.5, 8.2], doorTargetLocal: [0, 2.3, 3.8],
-        insideCamLocal: [3.6, 4.6, 2.75], insideTargetLocal: [-1.4, 2.0, -2.4],
-        insideDoorLocal: [0, 2.8, 2.95],
-        exitView: { pos: [12.5, 9.5, -16.5], target: [25.6, 2.4, -0.6] },
-        exitViewNarrow: { pos: [6.5, 16.5, -24.5], target: [26.8, 2.8, -0.5] },
+        doorFrontLocal: [0, 4.0, 9], doorTargetLocal: [0, 2.7, 3.8],
+        insideCamLocal: [3.8, 5.6, 2.9], insideTargetLocal: [-1.5, 1.8, -2.4],
+        insideDoorLocal: [0, 3.0, 2.95],
+        exitView: { pos: [11, 14.5, -17.5], target: [25.6, 2.4, -0.6] },
+        exitViewNarrow: { pos: [6.5, 18, -24.5], target: [26.8, 2.8, -0.5] },
         lightLocal: [0, 6.2, 0.2],
-        welcome: "进到医院大厅啦，接诊台、检查床和药柜都在里面",
+        welcome: "进到医院大厅啦，接诊台、检查床和药柜都在里面，点屋里的导航点就能换位置",
         points: [
-          { label: "大厅全景", cam: [3.6, 4.6, 2.75], target: [-1.4, 2.0, -2.4] },
-          { label: "接诊台", cam: [2.2, 3.1, 0.9], target: [-0.3, 2.0, -2.5] },
-          { label: "检查床", cam: [0.9, 3.2, 2.2], target: [4.2, 1.5, -0.8] },
-          { label: "药柜", cam: [-1.6, 3.2, 1.6], target: [-5.4, 2.4, -1.1] }
+          { label: "大厅全景", cam: [3.8, 5.6, 2.9], target: [-1.5, 1.8, -2.4] },
+          { label: "接诊台", cam: [2.4, 4.4, 1.3], target: [-0.3, 2.0, -2.5] },
+          { label: "检查床", cam: [0.7, 4.5, 2.5], target: [4.2, 1.5, -0.8] },
+          { label: "药柜", cam: [-1.4, 4.5, 1.9], target: [-5.4, 2.2, -1.1] },
+          { label: "等候区", cam: [1.8, 4.6, -1.2], target: [-3.9, 1.3, 2.45] },
+          { label: "健康海报", cam: [0.6, 4.6, 1.8], target: [4.4, 3.6, -3.4] }
         ],
         pinLocal: [0, 4.85, 5.6], pinColor: 0xff5252, pinLabel: "医院 · 进入"
       });
@@ -17136,18 +17196,20 @@
         doors: [{ obj: storyDoorPivot.rotation, prop: "y", closed: 0, open: 1.9 }],
         bounds: { minX: -3.94, maxX: 3.94, minY: 0.48, maxY: 4.85, minZ: -2.74, maxZ: 2.74 },
         maxDist: 6.6,
-        doorFrontLocal: [0, 2.3, 6.8], doorTargetLocal: [0, 2.1, 3.1],
-        insideCamLocal: [2.5, 3.7, 2.15], insideTargetLocal: [-0.9, 1.7, -1.9],
-        insideDoorLocal: [0, 2.5, 2.3],
-        exitView: { pos: [-9.5, 9.5, 11.5], target: [-25.5, 2, 17.5] },
-        exitViewNarrow: { pos: [-3.5, 12.5, 9.5], target: [-25.5, 2, 17.5] },
+        doorFrontLocal: [0, 3.6, 7.4], doorTargetLocal: [0, 2.5, 3.1],
+        insideCamLocal: [2.6, 4.2, 2.25], insideTargetLocal: [-1.0, 1.5, -1.9],
+        insideDoorLocal: [0, 2.7, 2.3],
+        exitView: { pos: [-8, 14, 12], target: [-25.5, 2, 17.5] },
+        exitViewNarrow: { pos: [-3.5, 15, 9.5], target: [-25.5, 2, 17.5] },
         lightLocal: [0, 3.9, 0.35],
-        welcome: "进到阅览室啦，书架、故事毯和绘本墙都在里面",
+        welcome: "进到阅览室啦，书架、故事毯和绘本墙都在里面，点屋里的导航点就能换位置",
         points: [
-          { label: "阅览室全景", cam: [2.5, 3.7, 2.15], target: [-0.9, 1.7, -1.9] },
-          { label: "书架", cam: [1.6, 2.9, 1.9], target: [-3.7, 2.0, -0.4] },
-          { label: "故事毯", cam: [-2.6, 3.8, -1.7], target: [0.6, 0.9, 0.9] },
-          { label: "绘本墙", cam: [1.7, 2.9, 1.2], target: [-0.5, 2.7, -2.7] }
+          { label: "阅览室全景", cam: [2.6, 4.2, 2.25], target: [-1.0, 1.5, -1.9] },
+          { label: "绘本墙", cam: [1.8, 3.7, 1.5], target: [-0.5, 2.5, -2.7] },
+          { label: "书架", cam: [1.7, 3.7, 2.0], target: [-3.7, 1.8, -0.4] },
+          { label: "故事毯", cam: [-2.7, 4.25, -1.85], target: [0.6, 0.9, 0.9] },
+          { label: "沙发角", cam: [-1.2, 3.8, 1.6], target: [2.5, 1.4, -2.0] },
+          { label: "阅读桌", cam: [0, 3.9, 1.1], target: [0, 1.55, -1.8] }
         ],
         pinLocal: [0, 4.3, 4.5], pinColor: 0xff6b9d, pinLabel: "故事屋 · 进入"
       });
@@ -17161,19 +17223,20 @@
         doors: [],
         bounds: { minX: -6.17, maxX: 6.17, minY: 1.1, maxY: 6.67, minZ: -3.77, maxZ: 4.15 },
         maxDist: 9.5,
-        doorFrontLocal: [0, 2.9, 11.5], doorTargetLocal: [0, 3.2, 4.0],
-        insideCamLocal: [3.1, 4.6, 3.25], insideTargetLocal: [-0.9, 2.9, -2.7],
-        insideDoorLocal: [0, 3.3, 3.35],
-        exitView: { pos: [-11.5, 11.5, -6], target: [-33, 3.6, -18.4] },
+        doorFrontLocal: [0, 4.6, 12.5], doorTargetLocal: [0, 3.6, 4.0],
+        insideCamLocal: [4.7, 5.9, 3.65], insideTargetLocal: [-1.6, 2.6, -2.8],
+        insideDoorLocal: [0, 3.8, 3.35],
+        exitView: { pos: [-10, 16, -4.5], target: [-33, 3.6, -18.4] },
         exitViewNarrow: { pos: [-2, 21, 3], target: [-33, 3.6, -18.4] },
         lightLocal: [0, 5.6, 0.5],
-        welcome: "进到纪念馆大厅啦，时光墙、新年钟、心愿墙都在里面，点心愿墙边的许愿台就能许心愿",
+        welcome: "进到纪念馆大厅啦，时光墙、新年钟、心愿墙都在里面，点屋里的导航点换位置，点许愿台就能许心愿",
         points: [
-          { label: "大厅全景", cam: [3.1, 4.6, 3.25], target: [-0.9, 2.9, -2.7] },
-          { label: "时光墙", cam: [2.3, 3.9, 2.1], target: [-1.0, 3.8, -3.7] },
-          { label: "新年钟", cam: [0.4, 3.6, 3.45], target: [-4.7, 3.1, 1.7] },
-          { label: "心愿墙", cam: [-0.6, 3.7, 3.5], target: [4.75, 3.1, 1.55] },
-          { label: "时光胶囊", cam: [3.0, 3.9, 3.4], target: [0, 2.9, 0.9] }
+          { label: "大厅全景", cam: [4.7, 5.9, 3.65], target: [-1.6, 2.6, -2.8] },
+          { label: "时光墙", cam: [2.4, 4.9, 2.5], target: [-1.0, 3.6, -3.7] },
+          { label: "新年钟", cam: [0.2, 4.7, 3.7], target: [-4.7, 2.9, 1.7] },
+          { label: "心愿墙", cam: [-1.4, 4.9, 3.7], target: [4.6, 2.8, 1.6] },
+          { label: "许愿台", cam: [-1.6, 4.7, 0.4], target: [3.0, 2.5, 2.5] },
+          { label: "时光胶囊", cam: [3.1, 4.9, 3.7], target: [0, 2.7, 0.9] }
         ],
         pinLocal: [0, 5.5, 7.6], pinColor: 0xe03131, pinLabel: "纪念馆 · 进入"
       });
@@ -17238,29 +17301,31 @@
             minY: 0.04, maxY: h - 0.04, minZ: -halfD + 0.36, maxZ: halfD - 0.36
           },
           maxDist: w * 1.2,
-          doorFrontLocal: [0, h * 0.42, halfD + 3.6],
-          doorTargetLocal: [0, h * 0.36, halfD],
-          insideCamLocal: [w * 0.3, h * 0.68, halfD - 0.72],
-          insideTargetLocal: [-w * 0.14, h * 0.34, -halfD * 0.55],
+          doorFrontLocal: [0, h * 0.62, halfD + 4.2],
+          doorTargetLocal: [0, h * 0.42, halfD],
+          insideCamLocal: [w * 0.32, h * 0.8, halfD - 0.85],
+          insideTargetLocal: [-w * 0.15, h * 0.3, -halfD * 0.55],
           insideDoorLocal: [0, h * 0.5, halfD - 0.72],
           frontLocal: {
-            pos: [0, h * 1.05, halfD + w * 2.2],
+            pos: [0, h * 1.5, halfD + w * 2.2],
             target: [0, h * 0.45, 0]
           },
           exitLocal: {
-            pos: [0, h * 1.25, halfD + w * 2.6],
+            pos: [0, h * 1.7, halfD + w * 2.6],
             target: [0, h * 0.45, 0]
           },
           lightLocal: [0, h - 1.1, 0],
-          welcome: "进到" + house.label + "啦，餐桌、小床和书架都在里面",
+          welcome: "进到" + house.label + "啦，餐桌、小床和书架都在里面，点屋里的导航点就能换位置",
           points: [
-            { label: "小屋全景", cam: [w * 0.3, h * 0.68, halfD - 0.72], target: [-w * 0.14, h * 0.34, -halfD * 0.55] },
-            { label: "餐桌", cam: [w * 0.08, h * 0.56, halfD * 0.5], target: [-w * 0.23, h * 0.3, -halfD * 0.3] },
-            { label: "小床", cam: [-w * 0.14, h * 0.56, halfD * 0.45], target: [w * 0.18, h * 0.28, -halfD + w * 0.17] },
-            { label: "书架", cam: [w * 0.06, h * 0.52, halfD * 0.4], target: [-w * 0.27, h * 0.4, -halfD + 0.42] }
+            { label: "小屋全景", cam: [w * 0.32, h * 0.8, halfD - 0.85], target: [-w * 0.15, h * 0.3, -halfD * 0.55] },
+            { label: "餐桌", cam: [w * 0.1, h * 0.72, halfD * 0.55], target: [-w * 0.23, h * 0.27, -halfD * 0.3] },
+            { label: "小床", cam: [-w * 0.16, h * 0.72, halfD * 0.5], target: [w * 0.18, h * 0.28, -halfD + w * 0.17] },
+            { label: "书架", cam: [w * 0.08, h * 0.68, halfD * 0.45], target: [-w * 0.27, h * 0.36, -halfD + 0.42] },
+            { label: "积木角", cam: [-w * 0.3, h * 0.7, -halfD * 0.2], target: [0.1, 0.5, 0.85] },
+            { label: "窗边角落", cam: [0, h * 0.72, -halfD * 0.35], target: [w * 0.32, h * 0.34, halfD - 0.65] }
           ],
-          pinLocal: [0, h * 0.8, halfD + 0.9], pinColor: house.roofColor,
-          pinLabel: null, pinScale: 0.62
+          pinLocal: [0, h * 0.95, halfD + 1.1], pinColor: house.roofColor,
+          pinLabel: house.label + " · 进入", pinScale: 0.8
         });
       });
 
@@ -17273,15 +17338,16 @@
       station.userData.navKey = "charging";
       arch.userData.navKey = "arch";
       fountain.userData.navKey = "fountain";
-      slide.userData.navKey = "playground";
-      swingSet.userData.navKey = "playground";
-      sandbox.userData.navKey = "playground";
+      slide.userData.navKey = "slide";
+      swingSet.userData.navKey = "swing";
+      sandbox.userData.navKey = "sandbox";
       blackboard.userData.navKey = "playground";
       ambulance.userData.navKey = "ambulance";
       wishTree.userData.navKey = "wishtree";
       storyBookGroup.userData.navKey = "storyyard";
-      bed.userData.navKey = "hospital";
-      monitor.userData.navKey = "hospital";
+      bed.userData.navKey = "heartbed";
+      monitor.userData.navKey = "heartbed";
+      if (heartGroup) heartGroup.userData.navKey = "heartbed";
       housesData.forEach(function (house, i) {
         house.group.userData.navKey = "house" + i;
       });
@@ -17307,7 +17373,7 @@
         sprite.scale.set(3.0 * scale, 0.79 * scale, 1);
         return sprite;
       }
-      function makeNavPin(key, worldPos, color, label, scale) {
+      function makeNavPin(key, worldPos, color, label, scale, opts) {
         var s = scale || 1;
         var pin = new THREE.Group();
         pin.position.copy(worldPos);
@@ -17335,14 +17401,19 @@
           sprite.position.y = 0.88 * s;
           pin.add(sprite);
         }
-        var hit = new THREE.Mesh(new THREE.SphereGeometry(1.05 * s + 0.25, 10, 8),
+        /* generous invisible target so the label itself is easy to tap */
+        var hit = new THREE.Mesh(
+          new THREE.SphereGeometry((label ? 1.2 : 1.05) * s + 0.28, 10, 8),
           new THREE.MeshBasicMaterial({ visible: false }));
         hit.position.y = -0.1 * s;
         hit.userData.navPinKey = key;
+        if (opts && opts.pointIndex != null) hit.userData.navPinPoint = opts.pointIndex;
         pin.add(hit);
         scene.add(pin);
         navPins.push({
           key: key, group: pin, hit: hit,
+          insideKey: opts ? opts.insideKey : null,
+          pointIndex: opts ? opts.pointIndex : null,
           baseY: worldPos.y, phase: Math.random() * Math.PI * 2
         });
         navPinHits.push(hit);
@@ -17356,26 +17427,59 @@
           e.pinColor, e.pinLabel, e.pinScale || 1);
       });
       [
-        ["fountain", 0, 4.7, 0, 0x4dabf7, "广场喷泉"],
-        ["tower", 3.1, 6.2, -28.2, 0xff6b6b, "钟楼"],
-        ["charging", 14.5, 5.9, -4.5, 0xffb020, "充电站"],
-        ["arch", 0, 7.3, 21.5, 0xff8a5c, "小镇入口"],
-        ["playground", -24.6, 4.9, -0.5, 0x3bc9db, "学校操场"],
-        ["ambulance", 28.9, 5.4, 8.9, 0xff8787, "救护车站"],
-        ["wishtree", -31.6, 8.1, -8.2, 0x2f9e6e, "许愿树"],
-        ["storyyard", -25, 5.2, 18.5, 0x9775fa, "故事院"],
-        ["field", 0, 5.6, 28.6, 0x2fbf9b, "运动场"],
-        ["soccer", 34, 5.6, 28.6, 0x74b816, "足球场"]
+        ["fountain", 0, 4.7, 0, 0x4dabf7, "广场喷泉", 0.88],
+        ["toys", 5.2, 4.4, 4.6, 0xff922b, "积木彩球", 0.8],
+        ["tower", 3.1, 6.2, -28.2, 0xff6b6b, "钟楼", 0.88],
+        ["overview", 0, 15.6, -31, 0x1971c2, "小镇全景", 0.95],
+        ["charging", 14.5, 5.9, -4.5, 0xffb020, "充电站", 0.88],
+        ["arch", 0, 7.3, 21.5, 0xff8a5c, "小镇入口", 0.88],
+        ["playground", -24.6, 6.4, -0.5, 0x3bc9db, "学校操场", 0.88],
+        ["slide", -26.4, 4.9, 5.9, 0x9775fa, "滑梯", 0.78],
+        ["swing", -23.4, 4.4, -6.3, 0x22b8cf, "秋千", 0.78],
+        ["sandbox", -28.6, 3.9, -6.1, 0xfab005, "沙池", 0.78],
+        ["ambulance", 28.9, 5.4, 8.9, 0xff8787, "救护车站", 0.88],
+        ["heartbed", 25.6, 6.4, -5, 0xff5252, "爱心检查站", 0.82],
+        ["wishtree", -31.6, 8.1, -8.2, 0x2f9e6e, "许愿树", 0.88],
+        ["storyyard", -25, 5.2, 18.5, 0x9775fa, "故事院", 0.88],
+        ["field", 0, 5.6, 28.6, 0x2fbf9b, "运动场", 0.88],
+        ["bleachers", 0, 4.6, 48.8, 0x4dabf7, "排球看台", 0.82],
+        ["soccer", 34, 5.6, 28.6, 0x74b816, "足球场", 0.88],
+        ["goal", 21, 4.4, 40, 0x2f9e44, "足球球门", 0.82]
       ].forEach(function (p) {
-        makeNavPin(p[0], new THREE.Vector3(p[1], p[2], p[3]), p[4], p[5], 0.88);
+        makeNavPin(p[0], new THREE.Vector3(p[1], p[2], p[3]), p[4], p[5], p[6]);
+      });
+
+      /* indoor pins: one floating over every indoor viewpoint, so inside
+         a building you switch places by clicking the scene itself, not
+         only the point bar. The pin for where you already stand hides. */
+      Object.keys(ENTERABLES).forEach(function (key) {
+        var e = ENTERABLES[key];
+        var isHouse = key.indexOf("house") === 0;
+        e.points.forEach(function (pt, i) {
+          var px = Math.max(e.bounds.minX + 0.55,
+            Math.min(e.bounds.maxX - 0.55, pt.target[0]));
+          var py = Math.min(pt.target[1] + 1.55, e.bounds.maxY - 0.55);
+          var pz = Math.max(e.bounds.minZ + 0.55,
+            Math.min(e.bounds.maxZ - 0.55, pt.target[2]));
+          makeNavPin(key, localPoint(e.group, px, py, pz),
+            e.pinColor, pt.label, isHouse ? 0.45 : 0.5,
+            { insideKey: key, pointIndex: i });
+        });
       });
 
       function updateNavPins(time) {
         var busy = navBusy();
         navPins.forEach(function (pin) {
           pin.group.position.y = pin.baseY + Math.sin(time * 2.1 + pin.phase) * 0.15;
-          pin.group.visible = !busy && !insideKey && !insideFlight &&
-            camera.position.distanceTo(pin.group.position) > 3.6;
+          if (pin.insideKey) {
+            pin.group.visible = !busy && !insideFlight &&
+              insideKey === pin.insideKey &&
+              pin.pointIndex !== insidePointIndex &&
+              camera.position.distanceTo(pin.group.position) > 2.2;
+          } else {
+            pin.group.visible = !busy && !insideKey && !insideFlight &&
+              camera.position.distanceTo(pin.group.position) > 3.6;
+          }
         });
         /* furnished rooms only render when the camera is near or inside */
         Object.keys(ENTERABLES).forEach(function (key) {
@@ -17607,7 +17711,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，点导航点去逛逛，双击建筑就能进屋里，还能听故事、上物理课"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，点导航点去逛逛，双击建筑进屋里，屋里点导航点也能换位置"); }, 700);
     }
     })();
     </script>
