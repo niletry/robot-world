@@ -2037,7 +2037,7 @@
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
       controls.minDistance = 2.4;
-      controls.maxDistance = 85;
+      controls.maxDistance = 110; /* room to frame the expanded park */
       /* keep the camera from sinking to a squatting, ground-level angle */
       controls.maxPolarAngle = 1.42;
       controls.autoRotateSpeed = 0.9;
@@ -2049,8 +2049,8 @@
       sunLight.position.set(38, 52, 24);
       sunLight.castShadow = true;
       sunLight.shadow.mapSize.set(1536, 1536);
-      sunLight.shadow.camera.left = -74; sunLight.shadow.camera.right = 74;
-      sunLight.shadow.camera.top = 74; sunLight.shadow.camera.bottom = -74;
+      sunLight.shadow.camera.left = -88; sunLight.shadow.camera.right = 88;
+      sunLight.shadow.camera.top = 88; sunLight.shadow.camera.bottom = -88;
       sunLight.shadow.camera.far = 190;
       sunLight.shadow.bias = -0.0004;
       sunLight.shadow.normalBias = 0.03;
@@ -2357,6 +2357,7 @@
       for (var d = 0; d < 46; d++) {
         var da = Math.random() * Math.PI * 2, dr = 18 + Math.random() * 26;
         var dotX = Math.cos(da) * dr, dotZ = Math.sin(da) * dr;
+        if (Math.hypot(dotX + 44, dotZ + 26) < 30) continue; /* keep the new year park clear */
         if (Math.abs(dotX) < 15.5 && dotZ > 26 && dotZ < 53) continue; /* keep the sports field clear */
         if (Math.abs(dotX - 34) < 15.5 && Math.abs(dotZ - 40) < 12) continue; /* and the football pitch */
         var dot = new THREE.Mesh(new THREE.CircleGeometry(0.35 + Math.random() * 0.5, 10),
@@ -2371,6 +2372,7 @@
       for (var f = 0; f < 70; f++) {
         var fa = Math.random() * Math.PI * 2, fr = 10.5 + Math.random() * 30;
         var flX = Math.cos(fa) * fr, flZ = Math.sin(fa) * fr;
+        if (Math.hypot(flX + 44, flZ + 26) < 30) continue; /* nor in the new year park */
         if (Math.abs(flX) < 15.5 && flZ > 26 && flZ < 53) continue; /* no flowers on the court */
         if (Math.abs(flX - 34) < 15.5 && Math.abs(flZ - 40) < 12) continue; /* nor on the pitch */
         if (Math.abs(flX) < 2.4 && flZ > 8 && flZ < 33) continue; /* nor on the field path */
@@ -2403,7 +2405,7 @@
       aoPool(0, 0, 3.6, 3.6, 0.1);
 
       /* ---------- hills, trees, clouds ---------- */
-      var hillData = [[-52, -38, 20, 8], [48, -46, 24, 10], [-62, 14, 18, 7], [60, 26, 20, 8], [4, -68, 28, 11], [-30, 58, 22, 8], [57, 69, 17, 7]];
+      var hillData = [[-90, -68, 22, 8.5], [48, -46, 24, 10], [-62, 14, 18, 7], [60, 26, 20, 8], [4, -68, 28, 11], [-30, 58, 22, 8], [57, 69, 17, 7]];
       hillData.forEach(function (h, idx) {
         var hill = ball(h[2], idx % 2 ? 0x63bd63 : 0x74cc70, 0.95, true);
         hill.scale.y = h[3] / h[2];
@@ -2436,7 +2438,7 @@
         return t;
       }
       var treeSpots = [[-13, -11], [12.5, -12], [-17, 6], [18, 8], [-9, 17], [10, 18], [-18, -14], [25, -18],
-        [-29.8, 9.8], [28, 16], [-12.5, -30.5], [16, -25], [-6, 27], [22, 26], [-24, 25], [-45, -2], [36, -14]];
+        [-29.8, 9.8], [28, 16], [-12.5, -30.5], [16, -25], [-6, 27], [22, 26], [-24, 25], [-49, 4], [36, -14]];
       treeSpots.forEach(function (s) { makeTree(s[0], s[1], 0.9 + Math.random() * 0.7); });
 
       var clouds = [];
@@ -5616,20 +5618,20 @@
         { key: "school", label: "机器人学校", x: -28, z: 0, r: 9, enter: true },
         { key: "hospital", label: "机器人医院", x: 28, z: -0.6, r: 9, enter: true },
         { key: "story", label: "绘本故事屋", x: -30.5, z: 16, r: 7.5, enter: true },
-        { key: "hall", label: "新年乐园", x: -34.9, z: -19.5, r: 15.5,
-          view: { pos: [-2.6, 20, -1.4], target: [-34.9, 2.6, -19.5], msg: "到新年乐园啦，露天的乐园好宽敞，点导航点去各个角落逛逛" } },
-        { key: "parktime", label: "时光长廊", x: -43, z: -24, r: 6.5,
-          view: { pos: [-28.8, 12, -16.1], target: [-40.5, 3.4, -23.2], msg: "这是时光长廊，六块大展板讲着机器人小镇这一年" } },
-        { key: "parkbell", label: "新年钟亭", x: -36.3, z: -8.8, r: 4.8,
-          view: { pos: [-24.7, 11.5, -11], target: [-36.3, 3.6, -8.8], msg: "到新年钟亭啦，点一点大钟就能敲响它" } },
-        { key: "parkwish", label: "心愿墙", x: -26.8, z: -26.6, r: 5.2,
-          view: { pos: [-21.9, 11.5, -15.1], target: [-26.8, 3.4, -26.6], msg: "到心愿墙啦，点许愿台上的大红按钮就能许心愿" } },
-        { key: "parkcapsule", label: "时光胶囊", x: -34, z: -19, r: 4.2,
-          view: { pos: [-22.7, 11, -12.7], target: [-34, 3, -19], msg: "乐园中央是时光胶囊，把今年的快乐封存起来" } },
-        { key: "parkwheel", label: "摩天轮", x: -42.4, z: -7.1, r: 5.2,
-          view: { pos: [-27.2, 12, -10.6], target: [-42.4, 5.4, -7.1], msg: "摩天轮慢慢转，点一点它会转得更欢快" } },
-        { key: "parkcarousel", label: "旋转木马", x: -33.1, z: -26.3, r: 4.6,
-          view: { pos: [-26.3, 11, -15.3], target: [-33.1, 2.8, -26.3], msg: "旋转木马转呀转，小机器人坐在上面好开心" } },
+        { key: "hall", label: "新年乐园", x: -44, z: -26, r: 24,
+          view: { pos: [-6.1, 21, -3.6], target: [-44, 3, -26], msg: "到新年乐园啦，扩建后的乐园好宽敞，点导航点去各个角落逛逛" } },
+        { key: "parktime", label: "时光长廊", x: -56.5, z: -33.4, r: 8.5,
+          view: { pos: [-41.4, 13, -24.5], target: [-56.1, 3.6, -33.1], msg: "这是时光长廊，六块大展板讲着机器人小镇这一年" } },
+        { key: "parkbell", label: "新年钟亭", x: -45.1, z: -10.4, r: 6.5,
+          view: { pos: [-30, 12.5, -14.3], target: [-45.1, 4, -10.4], msg: "到新年钟亭啦，点一点大钟就能敲响它" } },
+        { key: "parkwish", label: "心愿墙", x: -30.9, z: -37.4, r: 7,
+          view: { pos: [-25.6, 12.5, -19.8], target: [-30.9, 3.6, -36.3], msg: "到心愿墙啦，点许愿台上的大红按钮就能许心愿" } },
+        { key: "parkcapsule", label: "时光胶囊", x: -44, z: -26, r: 5.5,
+          view: { pos: [-25.1, 12, -26.5], target: [-44, 3.2, -26], msg: "乐园中央的大广场上是时光胶囊，把今年的快乐封存起来" } },
+        { key: "parkwheel", label: "摩天轮", x: -56.6, z: -12.5, r: 7.5,
+          view: { pos: [-36.1, 13, -17.8], target: [-56.6, 6, -12.5], msg: "摩天轮慢慢转，点一点它会转得更欢快" } },
+        { key: "parkcarousel", label: "旋转木马", x: -43.3, z: -36, r: 6.5,
+          view: { pos: [-35.9, 12, -20.1], target: [-43.3, 3.2, -36], msg: "旋转木马转呀转，小机器人坐在上面好开心" } },
         /* viewpoints sit high and look down at each place, so arriving
            feels like standing tall over the town, not squatting */
         { key: "fountain", label: "广场喷泉", x: 0, z: 0, r: 3.6,
@@ -5640,7 +5642,7 @@
         { key: "tower", label: "钟楼", x: 0, z: -31, r: 4.6,
           view: { pos: [10.5, 12, -17], target: [0, 6.2, -31], msg: "到钟楼啦，看看现在几点" } },
         { key: "overview", label: "小镇全景", x: 0, z: -31, r: 3,
-          view: { pos: [33, 31, -33], target: [0, 2, 7], msg: "这是小镇全景，学校、医院、球场都看得见，点导航点就能飞过去" } },
+          view: { pos: [40, 40, -40], target: [-7, 2, 5], msg: "这是小镇全景，学校、医院、球场和新年乐园都看得见，点导航点就能飞过去" } },
         { key: "charging", label: "充电站", x: 14.5, z: -4.5, r: 4.4,
           view: { pos: [5.5, 10.5, 5], target: [14.5, 2, -4.5], msg: "到充电站啦，机器人没电就来这里" } },
         { key: "arch", label: "小镇入口", x: 0, z: 21.5, r: 4.4,
@@ -5657,8 +5659,8 @@
           view: { pos: [18, 11, 18], target: [28.9, 1.8, 8.9], msg: "到救护车站啦，红蓝灯一闪一闪" } },
         { key: "heartbed", label: "爱心检查站", x: 25.6, z: -5, r: 4,
           view: { pos: [16.5, 10.5, 3.5], target: [25.6, 2.2, -5], msg: "到爱心检查站啦，心跳监测仪一跳一跳的" } },
-        { key: "wishtree", label: "许愿树", x: -31.6, z: -8.2, r: 3.8,
-          view: { pos: [-20.5, 11.5, -0.5], target: [-31.6, 3.6, -8.2], msg: "到许愿树啦，灯笼里藏着大家的心愿" } },
+        { key: "wishtree", label: "许愿树", x: -36.9, z: -12.5, r: 5.5,
+          view: { pos: [-21, 12.5, -15.9], target: [-36.9, 4.2, -12.5], msg: "到许愿树啦，灯笼里藏着大家的心愿" } },
         { key: "storyyard", label: "故事院", x: -25, z: 18.5, r: 6.4,
           view: { pos: [-14, 12.5, 28.5], target: [-26, 2, 18], msg: "到故事院啦，大绘本和终点拱门都在这里" } },
         { key: "field", label: "运动场", x: 0, z: 40, r: 13.5 },
@@ -5707,7 +5709,7 @@
       var navMarkerT = -1;
       function showNavMarker(x, z) {
         var r = Math.hypot(x, z);
-        if (r > 54) { x *= 54 / r; z *= 54 / r; }
+        if (r > 74) { x *= 74 / r; z *= 74 / r; }
         navMarker.position.x = x;
         navMarker.position.z = z;
         navMarker.visible = true;
@@ -5816,7 +5818,7 @@
       function focusSpot(point, zoomIn) {
         var target = point.clone();
         var tr = Math.hypot(target.x, target.z);
-        if (tr > 54) { target.x *= 54 / tr; target.z *= 54 / tr; }
+        if (tr > 74) { target.x *= 74 / tr; target.z *= 74 / tr; }
         target.y = Math.max(1.1, Math.min(9, target.y + 0.6));
         navRemember();
         closeCardSilent();
@@ -6187,9 +6189,9 @@
             msg: "到绘本故事屋啦，点「进入」进阅览室，或点绘本故事屋听故事"
           },
           hall: {
-            pos: narrow ? [9.6, 32, 5.4] : [-2.6, 20, -1.4],
-            target: [-34.9, 2.6, -19.5],
-            msg: "到新年乐园啦，露天的乐园好宽敞，点导航点去各个角落逛逛"
+            pos: narrow ? [24.9, 38, 13.7] : [-6.1, 21, -3.6],
+            target: [-44, 3, -26],
+            msg: "到新年乐园啦，扩建后的乐园好宽敞，点导航点去各个角落逛逛"
           }
         };
         var view = views[name];
@@ -14926,7 +14928,7 @@
       }
 
       /* ---------- new year park: open-air grounds, no walls in the way ---------- */
-      var HALL_POS = new THREE.Vector3(-34, 0, -19);
+      var HALL_POS = new THREE.Vector3(-44, 0, -26); /* expanded grounds, clear of the school */
       var HALL_YAW = Math.atan2(-HALL_POS.x, -HALL_POS.z); /* front faces the plaza */
       var hallActive = false, hallSaved = null;
       var hallTimers = [], hallClickables = [], hallBulbMats = [], hallLanternPivots = [];
@@ -14970,14 +14972,15 @@
       }
       function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
-      /* --- the grounds: a broad open-air park where the hall used to be.
-             No walls, no roof and no colonnade: every activity gets its
-             own wide corner, and the camera can orbit freely. --- */
+      /* --- the grounds: a big open-air park, roughly twice the area of
+             the first version. No walls, no roof and no colonnade: every
+             activity gets its own far corner with lawns and wide paths
+             between them, and the camera can orbit freely. --- */
       var hall = new THREE.Group();
       hall.position.copy(HALL_POS);
       hall.rotation.y = HALL_YAW;
       scene.add(hall);
-      aoPool(HALL_POS.x, HALL_POS.z, 14, 12, 0.1);
+      aoPool(HALL_POS.x, HALL_POS.z, 20, 17, 0.08);
 
       var accentRed = 0xe03131, goldCol = 0xffb020, tealCol = 0x12b5a5;
       function parkDisc(r, color, y, x, z, sx, sz) {
@@ -14990,16 +14993,23 @@
         return d;
       }
       /* paved oval, lawn inside it, round plaza in the middle */
-      parkDisc(15.4, 0xf6dfae, 0.035, 0, -1, 1.07, 0.9);
-      parkDisc(13.7, 0x93dc82, 0.045, 0, -1, 1.07, 0.9);
-      var parkRing = new THREE.Mesh(new THREE.RingGeometry(14.35, 15.05, 56), mat(0xffb35c, 0.95));
+      parkDisc(21.8, 0xf6dfae, 0.035, 0, -1, 1.08, 0.92);
+      parkDisc(20.3, 0x93dc82, 0.045, 0, -1, 1.08, 0.92);
+      var parkRing = new THREE.Mesh(new THREE.RingGeometry(20.55, 21.35, 72), mat(0xffb35c, 0.95));
       parkRing.rotation.x = -Math.PI / 2;
       parkRing.position.set(0, 0.05, -1);
-      parkRing.scale.set(1.07, 0.9, 1);
+      parkRing.scale.set(1.08, 0.92, 1);
       parkRing.receiveShadow = true;
       hall.add(parkRing);
-      parkDisc(5.1, 0xffe0ae, 0.06, 0, 0);
-      var plazaRing2 = new THREE.Mesh(new THREE.RingGeometry(5.1, 5.55, 48), mat(0xff922b, 0.95));
+      /* outer promenade ring, so the corners connect without crossing lawns */
+      var promenade = new THREE.Mesh(new THREE.RingGeometry(17.4, 18.6, 72), mat(0xf7d9a0, 0.95));
+      promenade.rotation.x = -Math.PI / 2;
+      promenade.position.set(0, 0.052, -1);
+      promenade.scale.set(1.08, 0.92, 1);
+      promenade.receiveShadow = true;
+      hall.add(promenade);
+      parkDisc(7.2, 0xffe0ae, 0.06, 0, 0);
+      var plazaRing2 = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.85, 56), mat(0xff922b, 0.95));
       plazaRing2.rotation.x = -Math.PI / 2;
       plazaRing2.position.y = 0.065;
       plazaRing2.receiveShadow = true;
@@ -15013,29 +15023,31 @@
         path.rotation.y = Math.atan2(x, z);
         hall.add(path);
       }
-      parkPath(-10, 3, 2.6);          /* to the bell pavilion */
-      parkPath(10.2, 2.6, 2.6);       /* to the wish wall */
-      parkPath(-14.5, -1.5, 2.2);     /* to the ferris wheel */
-      parkPath(6.8, -2.8, 2.2);       /* to the carousel */
-      parkPath(0, -9.6, 3.0);         /* to the time corridor */
+      parkPath(-14, 7, 3.4);          /* to the bell pavilion */
+      parkPath(16.5, 5.5, 3.4);       /* to the wish wall */
+      parkPath(-18, -4, 3.0);         /* to the ferris wheel */
+      parkPath(9, -4.5, 3.0);         /* to the carousel */
+      parkPath(0, -14.5, 3.8);        /* to the time corridor */
+      parkPath(-8, 13, 2.6);          /* to the wish tree */
       /* red carpet from the entrance arch to the centre stage */
-      var carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 9.2), mat(0xd6336c, 0.95));
-      carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.07, 6.6);
+      var carpet = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 10.6), mat(0xd6336c, 0.95));
+      carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.07, 11.6);
       carpet.receiveShadow = true; hall.add(carpet);
-      [-1.78, 1.78].forEach(function (cx) {
-        var trim = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 9.2), mat(0xffd93d, 0.8));
-        trim.rotation.x = -Math.PI / 2; trim.position.set(cx, 0.075, 6.6);
+      [-2.2, 2.2].forEach(function (cx) {
+        var trim = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 10.6), mat(0xffd93d, 0.8));
+        trim.rotation.x = -Math.PI / 2; trim.position.set(cx, 0.075, 11.6);
         hall.add(trim);
       });
       /* flower beds between the paths */
-      [[-5.6, 7.6, 0xff8fab], [5.6, 7.6, 0xffd93d], [-4.6, -6.2, 0xb197fc], [4.6, -6.2, 0xff922b],
-       [-12.6, 7.8, 0xff6b6b], [12.8, 7.6, 0x74c0fc]].forEach(function (bed) {
-        parkDisc(1.7, 0x7a9a52, 0.055, bed[0], bed[1], 1.25, 0.8);
+      [[-6.5, 10.8, 0xff8fab], [6, 11, 0xffd93d], [-5, -10, 0xb197fc], [5, -10.5, 0xff922b],
+       [-16.5, 12.5, 0xff6b6b], [18, 13, 0x74c0fc], [-10.5, 2, 0xffd93d],
+       [18.5, -4, 0xff8fab]].forEach(function (bed) {
+        parkDisc(1.9, 0x7a9a52, 0.055, bed[0], bed[1], 1.25, 0.8);
         for (var fi2 = 0; fi2 < 9; fi2++) {
           var fa2 = fi2 / 9 * Math.PI * 2;
           var bloom = ball(0.17, bed[2], 0.6);
           bloom.castShadow = false;
-          bloom.position.set(bed[0] + Math.cos(fa2) * 1.35, 0.24, bed[1] + Math.sin(fa2) * 0.85);
+          bloom.position.set(bed[0] + Math.cos(fa2) * 1.55, 0.24, bed[1] + Math.sin(fa2) * 0.98);
           hall.add(bloom);
         }
         var centreBloom = ball(0.22, 0xffffff, 0.6);
@@ -15044,11 +15056,11 @@
         hall.add(centreBloom);
       });
       /* low hedge around the edge, with a wide gap at the entrance */
-      for (var hi = 0; hi < 64; hi++) {
-        var ha = hi / 64 * Math.PI * 2;
-        var hx = Math.cos(ha) * 16.1, hz = -1 + Math.sin(ha) * 13.6;
-        if (Math.sin(ha) > 0.8 && Math.abs(Math.cos(ha)) < 0.5) continue; /* entrance gap */
-        var hedge = ball(0.58, hi % 2 ? 0x2f9e5f : 0x37b878, 0.95, true);
+      for (var hi = 0; hi < 92; hi++) {
+        var ha = hi / 92 * Math.PI * 2;
+        var hx = Math.cos(ha) * 23.9, hz = -1 + Math.sin(ha) * 20.4;
+        if (Math.sin(ha) > 0.88 && Math.abs(Math.cos(ha)) < 0.26) continue; /* entrance gap */
+        var hedge = ball(0.62, hi % 2 ? 0x2f9e5f : 0x37b878, 0.95, true);
         hedge.scale.y = 0.78;
         hedge.castShadow = false;
         hedge.position.set(hx, 0.42, hz);
@@ -15066,31 +15078,54 @@
         bench.rotation.y = Math.atan2(-x, -z);
         hall.add(bench);
       }
-      parkBench(-6.4, -4.6); parkBench(6.4, -4.6); parkBench(-7.6, 5.2); parkBench(11.8, -3.4);
+      parkBench(-10.5, -1); parkBench(11.5, 1.5); parkBench(-4.2, 9.8);
+      parkBench(4.6, 9.8); parkBench(-11, -10.5); parkBench(11, -11);
+      /* picnic blankets on the open lawns, so the space between the
+         corners is somewhere to linger, not just to cross */
+      function picnicBlanket(x, z, yaw, color) {
+        var g = new THREE.Group();
+        g.position.set(x, 0, z); g.rotation.y = yaw;
+        var cloth = box(3.4, 0.07, 3.4, color, 0.95);
+        cloth.position.y = 0.1; cloth.castShadow = false; g.add(cloth);
+        var clothIn = box(2.5, 0.08, 2.5, 0xfff6e0, 0.95);
+        clothIn.position.y = 0.11; clothIn.castShadow = false; g.add(clothIn);
+        var basket = rbox(0.85, 0.55, 0.6, 0xc98a5a, 0.85);
+        basket.position.set(-0.8, 0.4, -0.7); g.add(basket);
+        var basketLid = rbox(0.92, 0.14, 0.66, 0xa9743f, 0.85);
+        basketLid.position.set(-0.8, 0.72, -0.7); g.add(basketLid);
+        [[0.7, 0.5, 0xff6b6b], [0.15, -0.85, 0xffd93d], [0.95, -0.35, 0x4dabf7]].forEach(function (b) {
+          var treat = ball(0.21, b[2], 0.55);
+          treat.position.set(b[0], 0.32, b[1]); g.add(treat);
+        });
+        hall.add(g);
+        return g;
+      }
+      picnicBlanket(-8, -8.5, 0.4, 0xff8fab);
+      picnicBlanket(13.5, -2.5, -0.35, 0x74c0fc);
       /* entrance arch with the park sign, year sign and a golden star */
-      [-3.5, 3.5].forEach(function (px) {
-        var archPole = cyl(0.26, 0.34, 7.0, accentRed, 14, 0.6);
-        archPole.position.set(px, 3.5, 10.8); hall.add(archPole);
-        var archCap = ball(0.46, goldCol, 0.4);
-        archCap.position.set(px, 7.2, 10.8); hall.add(archCap);
-        var archFoot = rbox(1.1, 0.5, 1.1, 0xe8dcc8, 0.85);
-        archFoot.position.set(px, 0.25, 10.8); hall.add(archFoot);
+      [-4.4, 4.4].forEach(function (px) {
+        var archPole = cyl(0.3, 0.4, 8.2, accentRed, 14, 0.6);
+        archPole.position.set(px, 4.1, 16.5); hall.add(archPole);
+        var archCap = ball(0.52, goldCol, 0.4);
+        archCap.position.set(px, 8.45, 16.5); hall.add(archCap);
+        var archFoot = rbox(1.3, 0.5, 1.3, 0xe8dcc8, 0.85);
+        archFoot.position.set(px, 0.25, 16.5); hall.add(archFoot);
       });
-      var archBeam = rbox(8.6, 0.42, 0.6, 0x8a5a3b, 0.75);
-      archBeam.position.set(0, 6.85, 10.8); hall.add(archBeam);
-      var hallSign = makeSign("新年乐园", "#a61e1e", "#ffe8a3", 7.4);
-      hallSign.position.set(0, 5.75, 10.85); hall.add(hallSign);
+      var archBeam = rbox(10.6, 0.46, 0.65, 0x8a5a3b, 0.75);
+      archBeam.position.set(0, 8.05, 16.5); hall.add(archBeam);
+      var hallSign = makeSign("新年乐园", "#a61e1e", "#ffe8a3", 8.6);
+      hallSign.position.set(0, 6.7, 16.55); hall.add(hallSign);
       var yearInfo0 = hallYearInfo();
-      var yearSign = makeSign(yearInfo0.year + " → " + yearInfo0.nextYear, "#23405a", "#ffd93d", 4.6);
-      yearSign.position.set(0, 7.75, 10.85); hall.add(yearSign);
+      var yearSign = makeSign(yearInfo0.year + " → " + yearInfo0.nextYear, "#23405a", "#ffd93d", 5.4);
+      yearSign.position.set(0, 9.05, 16.55); hall.add(yearSign);
       var finialPole = cyl(0.06, 0.06, 0.9, goldCol, 8, 0.4);
-      finialPole.position.set(0, 8.55, 10.8); hall.add(finialPole);
+      finialPole.position.set(0, 10.0, 16.5); hall.add(finialPole);
       var hallStarMat = new THREE.MeshStandardMaterial({
         color: 0xffd93d, roughness: 0.3, emissive: 0xffb020, emissiveIntensity: 0.7
       });
       glowMats.push(hallStarMat);
       var hallStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.62), hallStarMat);
-      hallStar.scale.y = 1.45; hallStar.position.set(0, 9.35, 10.8); hall.add(hallStar);
+      hallStar.scale.y = 1.45; hallStar.position.set(0, 10.85, 16.5); hall.add(hallStar);
       var starGlow = glowSprite("rgba(255,205,70,0.75)");
       starGlow.scale.set(4.2, 4.2, 1); starGlow.position.copy(hallStar.position); hall.add(starGlow);
 
@@ -15166,13 +15201,14 @@
       var EXHIBIT_POS = [];
       EXHIBITS.forEach(function (ex, i) {
         var ang = (-62.5 + i * 25) * Math.PI / 180;
-        var px = Math.sin(ang) * 12.9;
-        var pz = -0.5 - Math.cos(ang) * 9.9;
+        var px = Math.sin(ang) * 15;
+        var pz = -2 - Math.cos(ang) * 13.5;
         var yaw = Math.atan2(-px, 2.5 - pz); /* face the centre of the park */
         EXHIBIT_POS.push({ x: px, z: pz, yaw: yaw });
         var stand = new THREE.Group();
         stand.position.set(px, 0, pz);
         stand.rotation.y = yaw;
+        stand.scale.setScalar(1.08);
         hall.add(stand);
         [-1.08, 1.08].forEach(function (sx) {
           var post = cyl(0.11, 0.14, 4.9, 0x8a5a3b, 10, 0.8);
@@ -15199,25 +15235,25 @@
         hallLantern(stand, 1.32, 4.85, 0.35, PARADE_COLORS[i % PARADE_COLORS.length], 0.85);
       });
       /* corridor banner over the middle of the arc */
-      [-3.6, 3.6].forEach(function (sx) {
-        var bannerPole = cyl(0.13, 0.17, 6.6, accentRed, 10, 0.6);
-        bannerPole.position.set(sx, 3.3, -9.4); hall.add(bannerPole);
-        var bannerCap = ball(0.24, goldCol, 0.4);
-        bannerCap.position.set(sx, 6.75, -9.4); hall.add(bannerCap);
+      [-4.6, 4.6].forEach(function (sx) {
+        var bannerPole = cyl(0.14, 0.18, 7.4, accentRed, 10, 0.6);
+        bannerPole.position.set(sx, 3.7, -13.9); hall.add(bannerPole);
+        var bannerCap = ball(0.26, goldCol, 0.4);
+        bannerCap.position.set(sx, 7.55, -13.9); hall.add(bannerCap);
       });
-      var timeWallSign = makeSign("小镇这一年 · 时光长廊", "#23405a", "#ffffff", 6.2);
-      timeWallSign.position.set(0, 6.05, -9.4); hall.add(timeWallSign);
+      var timeWallSign = makeSign("小镇这一年 · 时光长廊", "#23405a", "#ffffff", 7.2);
+      timeWallSign.position.set(0, 6.7, -13.9); hall.add(timeWallSign);
 
       /* --- time capsule on the round stage at the centre of the park --- */
-      var capsuleStage = cyl(2.5, 2.8, 0.42, 0xe8dcc8, 36, 0.85);
+      var capsuleStage = cyl(3.1, 3.45, 0.42, 0xe8dcc8, 40, 0.85);
       capsuleStage.position.y = 0.21; hall.add(capsuleStage);
-      var capsuleBase = cyl(1.25, 1.55, 1.3, 0xe03131, 22, 0.6);
+      var capsuleBase = cyl(1.45, 1.8, 1.3, 0xe03131, 22, 0.6);
       capsuleBase.position.set(0, 1.05, 0); hall.add(capsuleBase);
-      var capsuleTrim = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.1, 10, 32), mat(goldCol, 0.4));
+      var capsuleTrim = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.11, 10, 32), mat(goldCol, 0.4));
       capsuleTrim.rotation.x = Math.PI / 2; capsuleTrim.position.set(0, 1.72, 0); hall.add(capsuleTrim);
       var capsuleGroup = new THREE.Group();
       capsuleGroup.position.set(0, 1.74, 0);
-      capsuleGroup.scale.setScalar(1.22);
+      capsuleGroup.scale.setScalar(1.38);
       hall.add(capsuleGroup);
       var capsuleCoreMat = new THREE.MeshStandardMaterial({
         color: 0xffd93d, roughness: 0.3, emissive: 0xffb020, emissiveIntensity: 1.1
@@ -15241,17 +15277,18 @@
       capsuleLid.position.y = 1.95; capsuleGroup.add(capsuleLid);
       var capsuleGlow = glowSprite("rgba(255,200,80,0.6)");
       capsuleGlow.scale.set(2.25, 2.25, 1); capsuleGlow.position.y = 0.85; capsuleGroup.add(capsuleGlow);
-      var capsuleHit = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 2.6, 10),
+      var capsuleHit = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 3.2, 10),
         new THREE.MeshBasicMaterial({ visible: false }));
-      capsuleHit.position.set(0, 2.7, 0);
+      capsuleHit.position.set(0, 3.1, 0);
       capsuleHit.userData.hallAction = "capsule";
       hall.add(capsuleHit); hallClickables.push(capsuleHit);
       var capsuleSign = makeSign("时光胶囊", "#a61e1e", "#ffe8a3", 2.5);
-      capsuleSign.position.set(0, 1.0, 2.85); hall.add(capsuleSign);
+      capsuleSign.position.set(0, 1.0, 3.55); hall.add(capsuleSign);
 
       /* --- new year bell in its open pavilion, west side of the park --- */
       var bellPavilion = new THREE.Group();
-      bellPavilion.position.set(-10, 0, 3);
+      bellPavilion.position.set(-14, 0, 7);
+      bellPavilion.scale.setScalar(1.12);
       hall.add(bellPavilion);
       var bellPad = cyl(3.6, 3.9, 0.3, 0xe8dcc8, 32, 0.85);
       bellPad.position.y = 0.15; bellPavilion.add(bellPad);
@@ -15295,19 +15332,19 @@
       var bellRim = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.11, 10, 28), bellBodyMat);
       bellRim.rotation.x = Math.PI / 2; bellRim.position.y = -1.66; bellPivot.add(bellRim);
       var bellClapper = ball(0.2, 0x8a5a3b, 0.6); bellClapper.position.y = -1.78; bellPivot.add(bellClapper);
-      var bellHit = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 6.4, 10),
+      var bellHit = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 7.2, 10),
         new THREE.MeshBasicMaterial({ visible: false }));
-      bellHit.position.set(-10, 3.2, 3);
+      bellHit.position.set(-14, 3.6, 7);
       bellHit.userData.hallAction = "bell";
       hall.add(bellHit); hallClickables.push(bellHit);
       var bellSign = makeSign("新年钟亭", "#a61e1e", "#ffe8a3", 2.9);
-      bellSign.position.set(-10, 1.05, 6.9); hall.add(bellSign);
+      bellSign.position.set(-14, 1.05, 11.3); hall.add(bellSign);
 
       /* --- wish wall, east side of the park --- */
       var WISHES = ["身体健康", "学习进步", "天天开心", "家人平安", "梦想成真", "交到好朋友",
                     "长高一点", "多读书", "跑得更快", "画画更好", "睡个好觉", "笑口常开"];
       var wishWall = new THREE.Group();
-      wishWall.position.set(10.2, 0, 2.6); wishWall.rotation.y = -0.55; hall.add(wishWall);
+      wishWall.position.set(16.5, 0, 5.5); wishWall.rotation.y = -0.55; wishWall.scale.setScalar(1.1); hall.add(wishWall);
       var wishPad = cyl(3.4, 3.7, 0.28, 0xe8dcc8, 32, 0.85);
       wishPad.position.y = 0.14; wishWall.add(wishPad);
       var wishBoard = rbox(4.8, 4.4, 0.2, 0xa61e1e, 0.7);
@@ -15330,9 +15367,9 @@
              hunting through a menu --- */
       var wishBtnPressT = -1;
       var wishStand = new THREE.Group();
-      wishStand.position.set(7.6, 0, 5.6);
+      wishStand.position.set(12.5, 0, 9.5);
       wishStand.rotation.y = -0.55;
-      wishStand.scale.setScalar(1.2);
+      wishStand.scale.setScalar(1.25);
       hall.add(wishStand);
       var wishStandFoot = rbox(1.56, 0.18, 1.04, goldCol, 0.55);
       wishStandFoot.position.y = 0.09; wishStand.add(wishStandFoot);
@@ -15445,7 +15482,8 @@
       var ferrisWheel = null, ferrisGondolas = [], wheelBoostT = -1;
       (function buildFerrisWheel() {
         var base = new THREE.Group();
-        base.position.set(-14.5, 0, -1.5);
+        base.position.set(-18, 0, -4);
+        base.scale.setScalar(1.15);
         hall.add(base);
         var pad = cyl(3.5, 3.8, 0.3, 0xe8dcc8, 32, 0.85);
         pad.position.y = 0.15; base.add(pad);
@@ -15504,14 +15542,14 @@
         var hub = ball(0.42, goldCol, 0.4);
         ferrisWheel.add(hub);
         var wheelSign = makeSign("摩天轮", "#5f3dc4", "#ffffff", 2.7);
-        wheelSign.position.set(-14.5, 1.05, 3.1); hall.add(wheelSign);
+        wheelSign.position.set(-18, 1.05, 1.7); hall.add(wheelSign);
         [-1.15, 1.15].forEach(function (sx) {
           var sp2 = cyl(0.07, 0.09, 1.05, 0x8a5a3b, 8);
-          sp2.position.set(-14.5 + sx, 0.52, 3.1); hall.add(sp2);
+          sp2.position.set(-18 + sx, 0.52, 1.7); hall.add(sp2);
         });
-        var wheelHit = new THREE.Mesh(new THREE.BoxGeometry(8.2, 9.6, 1.6),
+        var wheelHit = new THREE.Mesh(new THREE.BoxGeometry(9.4, 11, 1.8),
           new THREE.MeshBasicMaterial({ visible: false }));
-        wheelHit.position.set(-14.5, 4.9, -1.5);
+        wheelHit.position.set(-18, 5.6, -4);
         wheelHit.userData.hallAction = "wheel";
         hall.add(wheelHit); hallClickables.push(wheelHit);
       })();
@@ -15520,7 +15558,8 @@
       var carouselSpin = null, carouselBoostT = -1;
       (function buildCarousel() {
         var base = new THREE.Group();
-        base.position.set(6.8, 0, -2.8);
+        base.position.set(9, 0, -4.5);
+        base.scale.setScalar(1.15);
         hall.add(base);
         var platform = cyl(3.0, 3.25, 0.38, 0xffc9d6, 36, 0.7);
         platform.position.y = 0.19; base.add(platform);
@@ -15578,14 +15617,14 @@
           riderG.traverse(function (o) { o.castShadow = false; });
         }
         var carouselSign = makeSign("旋转木马", "#d6336c", "#ffffff", 2.9);
-        carouselSign.position.set(6.8, 1.05, 1.15); hall.add(carouselSign);
+        carouselSign.position.set(9, 1.05, 0.3); hall.add(carouselSign);
         [-1.25, 1.25].forEach(function (sx) {
           var sp3 = cyl(0.07, 0.09, 1.05, 0x8a5a3b, 8);
-          sp3.position.set(6.8 + sx, 0.52, 1.15); hall.add(sp3);
+          sp3.position.set(9 + sx, 0.52, 0.3); hall.add(sp3);
         });
-        var carouselHit = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.15, 5.4, 12),
+        var carouselHit = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 6.2, 12),
           new THREE.MeshBasicMaterial({ visible: false }));
-        carouselHit.position.set(6.8, 2.7, -2.8);
+        carouselHit.position.set(9, 3.1, -4.5);
         carouselHit.userData.hallAction = "carousel";
         hall.add(carouselHit); hallClickables.push(carouselHit);
       })();
@@ -15813,7 +15852,7 @@
       }
       drawPlaque(hallYearInfo());
       var plaque = new THREE.Group();
-      plaque.position.set(6.4, 0, 9.8); plaque.rotation.y = 0.3; plaque.scale.setScalar(1.12); hall.add(plaque);
+      plaque.position.set(8.5, 0, 14.5); plaque.rotation.y = 0.3; plaque.scale.setScalar(1.25); hall.add(plaque);
       [-1.15, 1.15].forEach(function (px) {
         var pp = cyl(0.11, 0.14, 2.5, accentRed, 10, 0.6);
         pp.position.set(px, 1.25, 0); plaque.add(pp);
@@ -15829,7 +15868,7 @@
 
       /* --- wish tree with lanterns, front-left of the park --- */
       var wishTree = new THREE.Group();
-      wishTree.position.set(-8.3, 0, 7.4); wishTree.scale.setScalar(1.12); hall.add(wishTree);
+      wishTree.position.set(-8, 0, 13); wishTree.scale.setScalar(1.3); hall.add(wishTree);
       var trunk = cyl(0.34, 0.55, 3.4, 0x8a5a3b, 10, 0.9); trunk.position.y = 1.7; wishTree.add(trunk);
       [[-1.3, 4.3, 0.3, 0.7], [1.25, 4.5, -0.2, -0.65], [0.2, 4.9, 0.9, 0.25]].forEach(function (br) {
         var branch = cyl(0.13, 0.24, 2.4, 0x8a5a3b, 8, 0.9);
@@ -15872,9 +15911,9 @@
         ribbon.rotation.z = Math.cos(tla) * 0.3; ribbon.castShadow = false;
         wishTree.add(ribbon);
       }
-      var treeHit = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 7.4, 10),
+      var treeHit = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 9.4, 10),
         new THREE.MeshBasicMaterial({ visible: false }));
-      treeHit.position.set(-8.3, 3.7, 7.4);
+      treeHit.position.set(-8, 4.7, 13);
       treeHit.userData.hallAction = "tree";
       hall.add(treeHit); hallClickables.push(treeHit);
 
@@ -15882,6 +15921,7 @@
       function robotStatue(x, z, flip) {
         var g = new THREE.Group();
         g.position.set(x, 0, z); g.rotation.y = flip ? -0.3 : 0.3;
+        g.scale.setScalar(1.15);
         var plinth = rbox(1.5, 1.05, 1.5, 0xe8dcc8, 0.85); plinth.position.y = 0.52; g.add(plinth);
         var plinthTop = rbox(1.7, 0.22, 1.7, goldCol, 0.55); plinthTop.position.y = 1.12; g.add(plinthTop);
         var gold = new THREE.MeshStandardMaterial({
@@ -15914,16 +15954,16 @@
         hall.add(g);
         return g;
       }
-      robotStatue(-3.9, 9.2, false);
-      robotStatue(3.9, 9.2, true);
+      robotStatue(-5.4, 13.8, false);
+      robotStatue(5.4, 13.8, true);
 
       /* --- festoon bulbs strung across the park, corner to corner --- */
-      var festoonPoles = [[-13.8, 6.8], [13.8, 6.8], [-14.8, -6.2], [14.8, -6.2]];
+      var festoonPoles = [[-19, 9.5], [19, 9.5], [-19.5, -10.5], [19.5, -10.5]];
       festoonPoles.forEach(function (fp) {
-        var pole = cyl(0.1, 0.14, 6.4, accentRed, 10, 0.6);
-        pole.position.set(fp[0], 3.2, fp[1]); hall.add(pole);
-        var cap = ball(0.24, goldCol, 0.4); cap.position.set(fp[0], 6.55, fp[1]); hall.add(cap);
-        hallLantern(hall, fp[0], 6.3, fp[1], accentRed, 1.3);
+        var pole = cyl(0.11, 0.15, 7.2, accentRed, 10, 0.6);
+        pole.position.set(fp[0], 3.6, fp[1]); hall.add(pole);
+        var cap = ball(0.26, goldCol, 0.4); cap.position.set(fp[0], 7.35, fp[1]); hall.add(cap);
+        hallLantern(hall, fp[0], 7.1, fp[1], accentRed, 1.3);
       });
       function festoon(x0, y0, z0, x1, y1, z1, seed) {
         var pts = [];
@@ -15932,7 +15972,8 @@
           var k = i / steps;
           pts.push(new THREE.Vector3(
             x0 + (x1 - x0) * k,
-            y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 1.05,
+            y0 + (y1 - y0) * k - Math.sin(k * Math.PI) *
+              Math.min(1.7, Math.hypot(x1 - x0, z1 - z0) * 0.045),
             z0 + (z1 - z0) * k));
         }
         var line = new THREE.Line(
@@ -15951,25 +15992,54 @@
           hall.add(bulb);
         }
       }
-      festoon(-3.5, 6.9, 10.8, -13.8, 6.4, 6.8, 0);
-      festoon(3.5, 6.9, 10.8, 13.8, 6.4, 6.8, 3);
-      festoon(-13.8, 6.4, 6.8, -14.8, 6.4, -6.2, 5);
-      festoon(13.8, 6.4, 6.8, 14.8, 6.4, -6.2, 2);
-      festoon(-14.8, 6.4, -6.2, -3.6, 6.6, -9.4, 4);
-      festoon(14.8, 6.4, -6.2, 3.6, 6.6, -9.4, 6);
-      festoon(-3.6, 6.6, -9.4, 3.6, 6.6, -9.4, 1);
-      festoon(-10, 7.6, 3, -3.5, 6.9, 10.8, 2);
-      festoon(10.2, 6.2, 2.6, 3.5, 6.9, 10.8, 5);
-      festoon(-10, 7.6, 3, 10.2, 6.2, 2.6, 3);
+      festoon(-4.4, 8.1, 16.5, -19, 7.2, 9.5, 0);
+      festoon(4.4, 8.1, 16.5, 19, 7.2, 9.5, 3);
+      festoon(-19, 7.2, 9.5, -19.5, 7.2, -10.5, 5);
+      festoon(19, 7.2, 9.5, 19.5, 7.2, -10.5, 2);
+      festoon(-19.5, 7.2, -10.5, -4.6, 7.4, -13.9, 4);
+      festoon(19.5, 7.2, -10.5, 4.6, 7.4, -13.9, 6);
+      festoon(-4.6, 7.4, -13.9, 4.6, 7.4, -13.9, 1);
+      festoon(-14, 8.8, 7, -4.4, 8.1, 16.5, 2);
+      festoon(16.5, 6.9, 5.5, 4.4, 8.1, 16.5, 5);
+      festoon(-14, 8.8, 7, 16.5, 6.9, 5.5, 3);
       /* lanterns hanging from the entrance arch */
-      hallLantern(hall, -2.6, 6.8, 10.8, accentRed, 1.35);
-      hallLantern(hall, 2.6, 6.8, 10.8, accentRed, 1.35);
-      hallLantern(hall, 0, 6.8, 10.8, goldCol, 1.15);
+      hallLantern(hall, -3.2, 7.95, 16.5, accentRed, 1.35);
+      hallLantern(hall, 3.2, 7.95, 16.5, accentRed, 1.35);
+      hallLantern(hall, 0, 7.95, 16.5, goldCol, 1.15);
+
+      /* shade trees in the quiet corners, lanterns in their branches */
+      var parkTreeSpots = [[-19, 11], [19.5, 11.5], [-19.5, -12], [19, -10], [0, -18.5]];
+      parkTreeSpots.forEach(function (tp, ti) {
+        var tree = new THREE.Group();
+        tree.position.set(tp[0], 0, tp[1]);
+        var tTrunk = cyl(0.3, 0.48, 3.2, 0x8a5a3b, 10, 0.9);
+        tTrunk.position.y = 1.6; tree.add(tTrunk);
+        [[0, 4.9, 0, 2.0], [-1.5, 4.2, 0.3, 1.35], [1.5, 4.4, -0.3, 1.4], [0.2, 4.1, 1.3, 1.2]]
+          .forEach(function (cb, ci) {
+            var canopy = ball(cb[3], (ti + ci) % 2 ? 0x2f9e6e : 0x37b878, 0.9, true);
+            canopy.position.set(cb[0], cb[1], cb[2]); tree.add(canopy);
+          });
+        hall.add(tree);
+        for (var li2 = 0; li2 < 5; li2++) {
+          var la2 = li2 / 5 * Math.PI * 2 + ti;
+          hallLantern(tree, Math.cos(la2) * 1.9, 4.3 + (li2 % 2) * 0.4,
+            Math.sin(la2) * 1.9, PARADE_COLORS[(ti + li2) % PARADE_COLORS.length], 0.85);
+        }
+      });
+      /* lantern posts lining the entrance path back toward the plaza */
+      var pathLampSpots = [[-3.2, 21.5], [3.2, 21.5], [-3.2, 27.5], [3.2, 27.5]];
+      pathLampSpots.forEach(function (lp) {
+        var lampPole = cyl(0.09, 0.13, 4.4, accentRed, 10, 0.6);
+        lampPole.position.set(lp[0], 2.2, lp[1]); hall.add(lampPole);
+        var lampCap = ball(0.2, goldCol, 0.4);
+        lampCap.position.set(lp[0], 4.5, lp[1]); hall.add(lampCap);
+        hallLantern(hall, lp[0], 4.35, lp[1], accentRed, 1.15);
+      });
 
       /* stepping stones from the entrance back toward the plaza ring */
-      for (var spi = 0; spi < 7; spi++) {
-        var sp = hallLocal((spi % 2 ? 0.75 : -0.75), 0, 15.6 + spi * 1.9);
-        var stone = new THREE.Mesh(new THREE.CircleGeometry(0.55, 14), mat(0xffe9c4, 0.9));
+      for (var spi = 0; spi < 9; spi++) {
+        var sp = hallLocal((spi % 2 ? 0.85 : -0.85), 0, 19.5 + spi * 2.1);
+        var stone = new THREE.Mesh(new THREE.CircleGeometry(0.68, 14), mat(0xffe9c4, 0.9));
         stone.rotation.x = -Math.PI / 2;
         stone.position.set(sp.x, 0.04, sp.z);
         stone.receiveShadow = true;
@@ -15981,25 +16051,29 @@
         var w = hallLocal(lx, 0, lz);
         addStaticCircle(w.x, w.z, r, 0.8);
       }
-      parkCollider(0, 0, 2.7);            /* capsule stage */
-      parkCollider(-10, 3, 2.9);          /* bell pavilion */
-      parkCollider(10.2, 2.6, 2.6);       /* wish wall */
-      parkCollider(7.6, 5.6, 1.05);       /* wish stand */
-      parkCollider(-14.5, -1.5, 3.1);     /* ferris wheel */
-      parkCollider(6.8, -2.8, 3.15);      /* carousel */
-      parkCollider(-8.3, 7.4, 0.95);      /* wish tree */
-      parkCollider(-3.9, 9.2, 1.0);       /* statues */
-      parkCollider(3.9, 9.2, 1.0);
-      parkCollider(6.4, 9.8, 1.5);        /* countdown plaque */
-      parkCollider(-3.5, 10.8, 0.5);      /* entrance arch poles */
-      parkCollider(3.5, 10.8, 0.5);
-      EXHIBIT_POS.forEach(function (ep) { parkCollider(ep.x, ep.z, 1.15); });
+      parkCollider(0, 0, 3.3);            /* capsule stage */
+      parkCollider(-14, 7, 3.4);          /* bell pavilion */
+      parkCollider(16.5, 5.5, 2.9);       /* wish wall */
+      parkCollider(12.5, 9.5, 1.15);      /* wish stand */
+      parkCollider(-18, -4, 3.6);         /* ferris wheel */
+      parkCollider(9, -4.5, 3.7);         /* carousel */
+      parkCollider(-8, 13, 1.1);          /* wish tree */
+      parkCollider(-5.4, 13.8, 1.15);     /* statues */
+      parkCollider(5.4, 13.8, 1.15);
+      parkCollider(8.5, 14.5, 1.7);       /* countdown plaque */
+      parkCollider(-4.4, 16.5, 0.55);     /* entrance arch poles */
+      parkCollider(4.4, 16.5, 0.55);
+      parkCollider(-8, -8.5, 1.3);        /* picnic blankets */
+      parkCollider(13.5, -2.5, 1.3);
+      EXHIBIT_POS.forEach(function (ep) { parkCollider(ep.x, ep.z, 1.25); });
       festoonPoles.forEach(function (fp) { parkCollider(fp[0], fp[1], 0.4); });
+      parkTreeSpots.forEach(function (tp) { parkCollider(tp[0], tp[1], 0.75); });
+      pathLampSpots.forEach(function (lp) { parkCollider(lp[0], lp[1], 0.4); });
 
       /* --- activities --- */
       function hallFrontCam(dist, height, targetY) {
         var narrow = window.innerWidth < 640;
-        var pos = hallLocal(0, height + 3.5 + (narrow ? 9 : 0), dist * (narrow ? 1.62 : 1));
+        var pos = hallLocal(0, height + 3.5 + (narrow ? 13 : 0), dist * (narrow ? 1.85 : 1));
         var tgt = hallLocal(0, targetY, 0);
         flyCamera(pos, tgt, 1.7);
       }
@@ -16017,7 +16091,7 @@
           playTone(f, f * 0.995, 2.4 - i * 0.35, "sine", 0.16 / (i + 1), 0);
         });
         playTone(98, 96, 2.8, "sine", 0.12, 0);
-        var bellWorld = hallLocal(-10, 4.8, 3);
+        var bellWorld = hallLocal(-14, 5.4, 7);
         spawnConfetti(bellWorld.x, bellWorld.y, bellWorld.z, 0.9);
         robotsCheerJump();
         var info = hallYearInfo();
@@ -16029,7 +16103,7 @@
       }
       function launchSkyLantern() {
         initAudio();
-        var start = hallLocal((Math.random() - 0.5) * 11, 1.6, 8.5 + Math.random() * 2.5);
+        var start = hallLocal((Math.random() - 0.5) * 14, 1.6, 12 + Math.random() * 3);
         var g = new THREE.Group();
         g.position.copy(start);
         var paperMat = new THREE.MeshStandardMaterial({
@@ -16091,11 +16165,11 @@
         initAudio();
         var msg = "烟花秀开始啦！抬头看，新年乐园上空开满了花。";
         if (hallActive) hallSay(msg); else toast(msg);
-        hallFrontCam(36, 14, 5.5);
+        hallFrontCam(48, 16, 6);
         for (var i = 0; i < 9; i++) {
           (function (idx) {
             hallAfter(0.45 * idx, function () {
-              var p = hallLocal((Math.random() - 0.5) * 34, 18 + Math.random() * 9, -8 + Math.random() * 13);
+              var p = hallLocal((Math.random() - 0.5) * 42, 20 + Math.random() * 10, -12 + Math.random() * 20);
               spawnFirework(p.x, p.y, p.z,
                 PARADE_COLORS[idx % PARADE_COLORS.length], idx % 3 === 2);
             });
@@ -16122,7 +16196,7 @@
             if (token !== tourToken || !hallActive) return;
             var ep = EXHIBIT_POS[i];
             var panelPos = hallLocal(ep.x, 3.1, ep.z);
-            var camPos = hallLocal(ep.x + Math.sin(ep.yaw) * 7.2, 5.2, ep.z + Math.cos(ep.yaw) * 7.2);
+            var camPos = hallLocal(ep.x + Math.sin(ep.yaw) * 8.4, 5.8, ep.z + Math.cos(ep.yaw) * 8.4);
             flyCamera(camPos, panelPos, 1.5);
             hallSay(ex.title + "：" + ex.fact);
             playTone(784, 988, 0.35, "triangle", 0.05, 0);
@@ -16131,7 +16205,7 @@
         hallAfter(1.6 + EXHIBITS.length * 4.6, function () {
           if (token !== tourToken || !hallActive) return;
           stopTour(true);
-          hallFrontCam(32, 13.5, 2.8);
+          hallFrontCam(44, 17, 3.2);
           hallSay("这一年小镇有了学校、医院、球场和故事屋。新的一年，还会更热闹！");
           playCheer();
         });
@@ -16140,13 +16214,13 @@
         initAudio();
         stopTour(true);
         hallSay("大家看镜头——一、二、三，茄子！");
-        hallFrontCam(29, 10, 3.8);
+        hallFrontCam(40, 13, 4.2);
         robotsCheerJump();
         hallAfter(1.9, function () {
           var flash = document.getElementById("hallFlash");
           flash.classList.add("go");
           playTone(1568, 2093, 0.18, "sine", 0.08, 0);
-          var cw = hallLocal(0, 7.5, 9.5);
+          var cw = hallLocal(0, 8.5, 14);
           spawnConfetti(cw.x, cw.y, cw.z, 1.2);
           try {
             renderer.render(scene, camera);
@@ -16165,7 +16239,7 @@
         });
       }
       function flyToWishWall() {
-        flyCamera(hallLocal(1.6, 7.2, 13.2), hallLocal(9.4, 3.2, 3.2), 1.4);
+        flyCamera(hallLocal(3, 8.5, 18), hallLocal(15.5, 3.4, 6), 1.4);
       }
       function addWish(text, nameOverride) {
         text = String(text || "").trim().slice(0, 30);
@@ -16180,7 +16254,7 @@
         [1047, 1319, 1568].forEach(function (f, i) {
           playTone(f, f * 1.03, 0.4, "triangle", 0.07, i * 0.1);
         });
-        var ww = hallLocal(10.2, 5.6, 3.4);
+        var ww = hallLocal(16.5, 6.2, 6.4);
         spawnConfetti(ww.x, ww.y, ww.z, 0.7);
         var wishMsg = "心愿卡挂好啦：「" + text + "」。" +
           (sharedWishes
@@ -16190,7 +16264,7 @@
         postWish(text, name);
         updateWishCount();
         hallAfter(1.4, function () {
-          if (hallActive || camera.position.distanceTo(HALL_POS) < 44) {
+          if (hallActive || camera.position.distanceTo(HALL_POS) < 60) {
             flyToWishWall();
           }
         });
@@ -16295,7 +16369,7 @@
         wishBtnPressT = 0;
         playTone(880, 1319, 0.22, "triangle", 0.07, 0);
         playTone(1319, 1568, 0.32, "sine", 0.05, 0.09);
-        var bw = hallLocal(7.6, 2.9, 5.6);
+        var bw = hallLocal(12.5, 3.2, 9.5);
         spawnConfetti(bw.x, bw.y, bw.z, 0.55);
         loadSharedWishes();
         if (hallActive) {
@@ -16317,11 +16391,11 @@
 
       document.getElementById("hallBellBtn").addEventListener("click", function () {
         stopTour(true);
-        flyCamera(hallLocal(-2.5, 8, 13), hallLocal(-10, 3.8, 3), 1.5);
+        flyCamera(hallLocal(-3, 9, 17), hallLocal(-14, 4.2, 7), 1.5);
         ringBell(false);
       });
       document.getElementById("hallLanternBtn").addEventListener("click", function () {
-        stopTour(true); hallFrontCam(33, 14, 4.5); launchSkyLantern();
+        stopTour(true); hallFrontCam(45, 16, 5); launchSkyLantern();
       });
       document.getElementById("hallWishBtn").addEventListener("click", function () {
         hallWishRow.classList.toggle("show");
@@ -16333,7 +16407,7 @@
       });
       hallCapsuleBtn.addEventListener("click", function () {
         stopTour(true);
-        var camPos = hallLocal(0, 7.2, 13);
+        var camPos = hallLocal(0, 8, 15.5);
         flyCamera(camPos, hallLocal(0, 2.9, 0), 1.4);
         sealCapsule();
       });
@@ -16341,7 +16415,7 @@
         stopTour(true); hallFireworksShow();
       });
       hallTourBtn.addEventListener("click", function () {
-        if (hallTourBtn.classList.contains("on")) { stopTour(false); hallFrontCam(32, 13.5, 2.8); }
+        if (hallTourBtn.classList.contains("on")) { stopTour(false); hallFrontCam(44, 17, 3.2); }
         else startTour();
       });
       document.getElementById("hallPhotoBtn").addEventListener("click", hallPhoto);
@@ -16388,9 +16462,9 @@
         loadSharedWishes();
         hallClockSecond = -1;
         updateHallClock();
-        hallFrontCam(32, 13.5, 2.8);
+        hallFrontCam(44, 17, 3.2);
         var info = hallYearInfo();
-        hallSay("欢迎来到新年乐园！露天的乐园好宽敞，时光长廊、摩天轮、旋转木马都在这里。距离 " + info.nextYear +
+        hallSay("欢迎来到扩建后的新年乐园！乐园变大了，时光长廊、摩天轮、旋转木马各占一个角落，中间还有大草坪。距离 " + info.nextYear +
           " 年还有 " + info.days + " 天，我们一起敲钟、放灯、挂心愿，迎接新年吧！");
         hallAfter(2.6, function () {
           if (hallActive) toast("也可以直接点一点场景里的新年钟、摩天轮、旋转木马、展板，还有心愿墙边的许愿台");
@@ -16460,19 +16534,19 @@
         else if (action === "tree") launchSkyLantern();
         else if (action === "statue") {
           initAudio(); playCheer(); robotsCheerJump();
-          var sw = hallLocal(0, 5.5, 9.2);
+          var sw = hallLocal(0, 6.5, 13.8);
           spawnConfetti(sw.x, sw.y, sw.z, 1);
           var msg = "金机器人雕像举着手，好像在说：新年快乐！";
           if (hallActive) hallSay(msg); else toast(msg);
         } else if (action === "wheel") {
           initAudio(); wheelBoostT = 0; playCheer();
-          var fw = hallLocal(-14.5, 7.5, -1.5);
+          var fw = hallLocal(-18, 8.5, -4);
           spawnConfetti(fw.x, fw.y, fw.z, 0.9);
           var wmsg = "摩天轮转起来啦，坐在上面能看到整个机器人小镇！";
           if (hallActive) hallSay(wmsg); else toast(wmsg);
         } else if (action === "carousel") {
           initAudio(); carouselBoostT = 0; playCheer();
-          var cw2 = hallLocal(6.8, 4.6, -2.8);
+          var cw2 = hallLocal(9, 5.2, -4.5);
           spawnConfetti(cw2.x, cw2.y, cw2.z, 0.9);
           var cmsg = "旋转木马转呀转，小机器人坐在上面，好像在说新年快乐！";
           if (hallActive) hallSay(cmsg); else toast(cmsg);
@@ -16510,7 +16584,7 @@
           l.pivot.rotation.x = Math.cos(time * 1.2 + l.phase) * 0.06;
         });
         hallStar.rotation.y = time * 0.7;
-        hallStar.position.y = 9.35 + Math.sin(time * 1.8) * 0.1;
+        hallStar.position.y = 10.85 + Math.sin(time * 1.8) * 0.1;
         starGlow.position.y = hallStar.position.y;
         if (bellSwingT >= 0) {
           bellSwingT += dt;
@@ -16627,7 +16701,7 @@
       }
       function restoreControlLimits() {
         controls.minDistance = 2.4;
-        controls.maxDistance = 85;
+        controls.maxDistance = 110; /* room to frame the expanded park */
         controls.maxPolarAngle = 1.42;
       }
 
@@ -17724,14 +17798,14 @@
         ["sandbox", -28.6, 3.9, -6.1, 0xfab005, "沙池", 0.78],
         ["ambulance", 28.9, 5.4, 8.9, 0xff8787, "救护车站", 0.88],
         ["heartbed", 25.6, 6.4, -5, 0xff5252, "爱心检查站", 0.82],
-        ["hall", -24.8, 10.6, -13.9, 0xe03131, "新年乐园", 1.0],
-        ["parktime", -43, 8.2, -24, 0x23405a, "时光长廊", 0.82],
-        ["parkbell", -36.3, 9.6, -8.8, 0xf08c00, "新年钟亭", 0.82],
-        ["parkwish", -26.8, 8.4, -26.6, 0xd6336c, "心愿墙", 0.82],
-        ["parkcapsule", -34, 6.6, -19, 0xffb020, "时光胶囊", 0.8],
-        ["parkwheel", -42.4, 11.2, -7.1, 0x9775fa, "摩天轮", 0.82],
-        ["parkcarousel", -33.1, 7.6, -26.3, 0xff8fab, "旋转木马", 0.82],
-        ["wishtree", -31.6, 8.6, -8.2, 0x2f9e6e, "许愿树", 0.88],
+        ["hall", -27.6, 12.5, -16.3, 0xe03131, "新年乐园", 1.0],
+        ["parktime", -56.5, 9.5, -33.4, 0x23405a, "时光长廊", 0.82],
+        ["parkbell", -45.1, 11.5, -10.4, 0xf08c00, "新年钟亭", 0.82],
+        ["parkwish", -30.9, 9.5, -37.4, 0xd6336c, "心愿墙", 0.82],
+        ["parkcapsule", -44, 8, -26, 0xffb020, "时光胶囊", 0.8],
+        ["parkwheel", -56.6, 14, -12.5, 0x9775fa, "摩天轮", 0.82],
+        ["parkcarousel", -43.3, 9, -36, 0xff8fab, "旋转木马", 0.82],
+        ["wishtree", -36.9, 11.5, -12.5, 0x2f9e6e, "许愿树", 0.88],
         ["storyyard", -25, 5.2, 18.5, 0x9775fa, "故事院", 0.88],
         ["field", 0, 5.6, 28.6, 0x2fbf9b, "运动场", 0.88],
         ["bleachers", 0, 4.6, 48.8, 0x4dabf7, "排球看台", 0.82],
@@ -17783,9 +17857,9 @@
         });
         /* warm light over the park during its night activities */
         if (hallActive && !insideKey && !insideFlight) {
-          interiorLight.position.copy(hallLocal(0, 9, 3));
-          interiorLight.distance = 42;
-          interiorLight.intensity = 30;
+          interiorLight.position.copy(hallLocal(0, 11, 4));
+          interiorLight.distance = 58;
+          interiorLight.intensity = 34;
         } else if (!insideKey && !insideFlight && interiorLight.intensity !== 0) {
           interiorLight.intensity = 0;
         }
