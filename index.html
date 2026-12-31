@@ -72,16 +72,18 @@
 
       .menuPanel {
         position: absolute; left: 50%; bottom: calc(100% + 12px);
-        transform: translateX(-50%) translateY(10px);
+        transform: translateX(-50%);
         width: min(92vw, 376px); padding: 14px; border-radius: 24px;
         max-height: calc(100dvh - 170px); overflow-y: auto;
-        opacity: 0; pointer-events: none; visibility: hidden;
-        transition: opacity .18s ease, transform .18s ease, visibility 0s .18s;
+        display: none;
       }
       .menuPanel.open {
-        opacity: 1; pointer-events: auto; visibility: visible;
-        transform: translateX(-50%) translateY(0);
-        transition: opacity .18s ease, transform .18s ease;
+        display: block;
+        animation: menuPanelIn .18s ease;
+      }
+      @keyframes menuPanelIn {
+        from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+        to { opacity: 1; transform: translateX(-50%) translateY(0); }
       }
       .menuPanel h2 {
         margin: 2px 6px 11px; font-size: 16px; font-weight: 700; color: #23405a;
@@ -963,6 +965,24 @@
         transition: transform .12s ease, background .2s ease;
       }
       .wishChip:active { transform: scale(.94); background: #ffe3e3; }
+      #hallWishCount { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: #b07a3f; text-align: center; }
+      #hallWishForm { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 9px; }
+      #hallWishForm input {
+        appearance: none; box-sizing: border-box; min-width: 0;
+        min-height: 42px; padding: 8px 13px; border-radius: 999px;
+        border: 2px solid #ffc9c9; background: #fff; color: #23405a; outline: none;
+        font: 600 16px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      #hallWishForm input:focus { border-color: #ff8787; }
+      #hallWishName { width: 150px; }
+      #hallWishText { flex: 1 1 150px; max-width: 320px; }
+      #hallWishSend {
+        appearance: none; cursor: pointer; min-height: 42px; padding: 8px 18px;
+        border-radius: 999px; border: 2px solid #e03131; background: #e03131; color: #fff;
+        font: 700 15px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        transition: transform .12s ease, background .2s ease;
+      }
+      #hallWishSend:active { transform: scale(.94); background: #c92a2a; }
       #hallFlash {
         position: fixed; inset: 0; z-index: 40; background: #fff; opacity: 0;
         pointer-events: none; transition: opacity .5s ease;
@@ -1181,7 +1201,7 @@
       @media (prefers-reduced-motion: reduce) {
         .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop, #storyBook.bookIn, #storyTextBlock.slideIn, #storyBookNextBtn.pulse { animation: none; }
         #storyFlipLeaf.flipping, #storyFlipLeaf.flipping-back { display: none; }
-        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret { transition: none; }
+        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret { transition: none; animation: none; }
       }
     </style>
   </head>
@@ -1496,8 +1516,14 @@
             <button class="hallAct" id="hallParadeBtn" type="button">去看巡游<small>绕广场跨年</small></button>
           </div>
           <div id="hallWishRow">
-            <p>选一句新年心愿，挂到心愿墙上</p>
+            <p>选一句新年心愿，或者写下自己的，挂到心愿墙上</p>
+            <p id="hallWishCount" hidden></p>
             <div id="hallWishChips"></div>
+            <div id="hallWishForm">
+              <input id="hallWishName" type="text" maxlength="12" placeholder="名字（可不填）" autocomplete="off" aria-label="你的名字">
+              <input id="hallWishText" type="text" maxlength="30" placeholder="写下自己的心愿…" autocomplete="off" aria-label="自己的心愿">
+              <button id="hallWishSend" type="button">挂上心愿墙</button>
+            </div>
           </div>
         </div>
       </div>
@@ -5057,7 +5083,7 @@
         playTone(1250, 900, 0.06, "sine", 0.045, 0);
       }
       document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
+        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, #hallWishSend, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
       });
       function nearVolume(x, z) {
         var d = Math.hypot(camera.position.x - x, camera.position.z - z);
@@ -14671,17 +14697,51 @@
       });
       var wishSign = makeSign("心愿墙", "#a61e1e", "#ffe8a3", 2.1);
       wishSign.position.set(0, 4.25, 0.15); wishWall.add(wishSign);
-      function wishCardTexture(text, colorCss) {
+      function wishCardTexture(text, colorCss, name) {
         var c = document.createElement("canvas"); c.width = 160; c.height = 200;
         var g = c.getContext("2d");
         g.fillStyle = "#fffdf5"; g.fillRect(0, 0, 160, 200);
         g.strokeStyle = colorCss; g.lineWidth = 7; g.strokeRect(7, 7, 146, 186);
         g.fillStyle = colorCss;
-        g.beginPath(); g.arc(80, 30, 9, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#23405a"; g.textAlign = "center";
-        g.font = "700 34px 'PingFang SC','Microsoft YaHei',sans-serif";
+        g.beginPath(); g.arc(80, 28, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#23405a"; g.textAlign = "center"; g.textBaseline = "middle";
+        var fontStack = "'PingFang SC','Microsoft YaHei',sans-serif";
+        var top = 46, bottom = name ? 156 : 188, areaH = bottom - top;
         var chars = text.split("");
-        chars.forEach(function (ch, i) { g.fillText(ch, 80, 82 + i * 38); });
+        if (chars.length <= 5) {
+          var step = Math.min(38, areaH / chars.length);
+          g.font = "700 " + Math.min(34, step - 3) + "px " + fontStack;
+          var y0 = top + (areaH - step * chars.length) / 2 + step / 2;
+          chars.forEach(function (ch, i) { g.fillText(ch, 80, y0 + i * step); });
+        } else {
+          var size = chars.length <= 10 ? 27 : (chars.length <= 16 ? 24 : 21);
+          g.font = "700 " + size + "px " + fontStack;
+          var lines = [], line = "";
+          chars.forEach(function (ch) {
+            if (line && g.measureText(line + ch).width > 126) { lines.push(line); line = ch; }
+            else line += ch;
+          });
+          if (line) lines.push(line);
+          var maxLines = Math.max(1, Math.floor(areaH / (size * 1.28)));
+          if (lines.length > maxLines) {
+            lines = lines.slice(0, maxLines);
+            lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+          }
+          var lh = size * 1.28;
+          var ly = top + (areaH - lh * lines.length) / 2 + lh / 2;
+          lines.forEach(function (ln, i) { g.fillText(ln, 80, ly + i * lh); });
+        }
+        if (name) {
+          var label = "— " + name;
+          var nSize = 17;
+          g.font = "600 " + nSize + "px " + fontStack;
+          while (nSize > 12 && g.measureText(label).width > 130) {
+            nSize -= 1;
+            g.font = "600 " + nSize + "px " + fontStack;
+          }
+          g.fillStyle = colorCss;
+          g.fillText(label, 80, 176);
+        }
         var tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
         return tex;
@@ -14703,19 +14763,137 @@
         wishCards.push({ mesh: card, mat: cardMat });
         hallClickables.push(card);
       }
-      function hangWishCard(text, quiet) {
+      function hangWishCard(text, quiet, name) {
         var slot = wishCards[wishSlotIdx % wishCards.length];
         wishSlotIdx++;
-        var tex = wishCardTexture(text, WISH_COLORS[wishSlotIdx % WISH_COLORS.length]);
+        var tex = wishCardTexture(text, WISH_COLORS[wishSlotIdx % WISH_COLORS.length], name || "");
+        var oldTex = slot.mat.map;
         slot.mat.map = tex; slot.mat.emissiveMap = tex; slot.mat.needsUpdate = true;
+        if (oldTex) oldTex.dispose();
         slot.mesh.userData.wishText = text;
+        slot.mesh.userData.wishName = name || "";
         slot.mesh.visible = true;
         if (!quiet) {
           slot.mesh.scale.setScalar(0.2);
           wishCardPops.push({ mesh: slot.mesh, t: 0 });
         }
       }
-      ["身体健康", "天天开心", "家人平安", "梦想成真"].forEach(function (w) { hangWishCard(w, true); });
+
+      /* --- shared wish wall: wishes persist on the town's Cloudflare backend,
+             so every visitor sees the same wall. Any failure (offline, or the
+             page served from another origin, where the backend's lack of CORS
+             headers blocks reading) quietly falls back to the local wall. --- */
+      var WISH_API = "https://robot.easyopen.work/api/wishes";
+      var WISH_SAME_ORIGIN = window.location.hostname === "robot.easyopen.work";
+      var SEED_WISHES = ["身体健康", "天天开心", "家人平安", "梦想成真"];
+      var sharedWishes = null;   /* null until the backend answers */
+      var sessionWishes = [];    /* hung during this visit, newest first */
+      var wishFetchAt = 0, wishFetchBusy = false;
+      function wishTotal() {
+        if (!sharedWishes) return 0;
+        var pool = sharedWishes.slice(), extra = 0;
+        sessionWishes.forEach(function (s) {
+          var found = -1;
+          for (var i = 0; i < pool.length; i++) {
+            if (pool[i].text === s.text && pool[i].name === s.name) { found = i; break; }
+          }
+          if (found >= 0) pool.splice(found, 1); else extra++;
+        });
+        return sharedWishes.length + extra;
+      }
+      function updateWishCount() {
+        var el = document.getElementById("hallWishCount");
+        if (!el) return;
+        var total = wishTotal();
+        if (sharedWishes && total > 0) {
+          el.textContent = "心愿墙上已经挂了 " + total + " 张心愿卡，朋友们的心愿都在这里";
+          el.hidden = false;
+        } else {
+          el.hidden = true;
+        }
+      }
+      function renderWishWall() {
+        var list;
+        if (sharedWishes && sharedWishes.length) {
+          var pool = sharedWishes.slice();
+          sessionWishes.forEach(function (s) {
+            for (var i = 0; i < pool.length; i++) {
+              if (pool[i].text === s.text && pool[i].name === s.name) { pool.splice(i, 1); break; }
+            }
+          });
+          list = sessionWishes.concat(pool).slice(0, wishCards.length).reverse();
+        } else {
+          list = SEED_WISHES.map(function (t) { return { text: t, name: "" }; })
+            .concat(sessionWishes.slice().reverse())
+            .slice(-wishCards.length);
+        }
+        wishSlotIdx = 0;
+        wishCards.forEach(function (card) {
+          card.mesh.visible = false;
+          card.mesh.userData.wishText = "";
+          card.mesh.userData.wishName = "";
+        });
+        list.forEach(function (w) { hangWishCard(w.text, true, w.name); });
+        updateWishCount();
+      }
+      function loadSharedWishes() {
+        if (!WISH_SAME_ORIGIN || !window.fetch || wishFetchBusy) return;
+        var now = Date.now();
+        if (now - wishFetchAt < 15000) return;
+        wishFetchAt = now;
+        wishFetchBusy = true;
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+        fetch(WISH_API, ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) {
+            if (!r.ok) throw new Error("wish api " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            var raw = data && Array.isArray(data.wishes) ? data.wishes : [];
+            var clean = [];
+            raw.forEach(function (w) {
+              if (!w || typeof w.text !== "string") return;
+              var text = w.text.trim().slice(0, 30);
+              if (!text) return;
+              clean.push({ text: text, name: String(w.name || "").trim().slice(0, 12) });
+            });
+            var changed = JSON.stringify(clean) !== JSON.stringify(sharedWishes);
+            sharedWishes = clean;
+            if (changed) renderWishWall(); else updateWishCount();
+          })
+          .catch(function () {
+            /* offline or backend down: keep the local wall, retry later */
+            wishFetchAt = Date.now() + 240000;
+          })
+          .then(function () {
+            wishFetchBusy = false;
+            if (timer) clearTimeout(timer);
+          });
+      }
+      function postWish(text, name) {
+        if (!window.fetch) return;
+        var body = JSON.stringify({ text: text, name: name });
+        if (!WISH_SAME_ORIGIN) {
+          /* No CORS headers on the backend, so a JSON post from another
+             origin dies in preflight; a simple request still reaches it. */
+          try {
+            fetch(WISH_API, {
+              method: "POST", mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: body
+            }).catch(function () {});
+          } catch (err) {}
+          return;
+        }
+        fetch(WISH_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: body
+        }).catch(function () { /* offline: the card stays on the local wall */ });
+      }
+      renderWishWall();
+      loadSharedWishes();
 
       /* --- countdown plaque by the steps --- */
       var plaqueCanvas = document.createElement("canvas");
@@ -15070,14 +15248,24 @@
         });
       }
       function addWish(text) {
+        text = String(text || "").trim().slice(0, 30);
+        if (!text) return;
+        var nameEl = document.getElementById("hallWishName");
+        var name = (nameEl && nameEl.value.trim().slice(0, 12)) || "小镇朋友";
+        sessionWishes.unshift({ text: text, name: name });
         initAudio();
-        hangWishCard(text, false);
+        hangWishCard(text, false, name);
         [1047, 1319, 1568].forEach(function (f, i) {
           playTone(f, f * 1.03, 0.4, "triangle", 0.07, i * 0.1);
         });
         var ww = hallLocal(4.75, 4.4, 2.6);
         spawnConfetti(ww.x, ww.y, ww.z, 0.7);
-        hallSay("心愿卡挂好啦：「" + text + "」。愿望挂在墙上，新的一年慢慢实现它。");
+        hallSay("心愿卡挂好啦：「" + text + "」。" +
+          (sharedWishes
+            ? "朋友们打开小镇，也能在心愿墙上看到它，新的一年一起实现它。"
+            : "愿望挂在墙上，新的一年慢慢实现它。"));
+        postWish(text, name);
+        updateWishCount();
         hallAfter(1.4, function () {
           if (hallActive) {
             var camPos = hallLocal(1.2, 4.6, 8.6);
@@ -15098,6 +15286,26 @@
         chipsEl.appendChild(chip);
       });
 
+      /* write your own wish */
+      var wishNameEl = document.getElementById("hallWishName");
+      var wishTextEl = document.getElementById("hallWishText");
+      function sendOwnWish() {
+        var text = wishTextEl.value.trim();
+        if (!text) { wishTextEl.focus(); return; }
+        wishTextEl.value = "";
+        addWish(text);
+      }
+      document.getElementById("hallWishSend").addEventListener("click", sendOwnWish);
+      wishTextEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); sendOwnWish(); }
+      });
+      wishNameEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (wishTextEl.value.trim()) sendOwnWish(); else wishTextEl.focus();
+        }
+      });
+
       document.getElementById("hallBellBtn").addEventListener("click", function () {
         stopTour(true); hallFrontCam(24, 8, 4); ringBell(false);
       });
@@ -15108,6 +15316,7 @@
         hallWishRow.classList.toggle("show");
         this.classList.toggle("on", hallWishRow.classList.contains("show"));
         if (hallWishRow.classList.contains("show")) {
+          loadSharedWishes();
           hallSay("选一句心愿吧，挂上心愿墙，新的一年一起努力实现它。");
         }
       });
@@ -15164,6 +15373,7 @@
         hallActive = true;
         document.body.classList.add("hall-on");
         hallUI.classList.add("show");
+        loadSharedWishes();
         hallClockSecond = -1;
         updateHallClock();
         hallFrontCam(27, 11, 4.2);
@@ -15197,6 +15407,11 @@
       hallBtn.addEventListener("click", startHall);
       window.addEventListener("keydown", function (e) {
         if (!hallActive) return;
+        var target = e.target;
+        if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
+          if (e.key === "Escape") { e.stopPropagation(); target.blur(); }
+          return;
+        }
         if (e.key === "Escape") { e.stopPropagation(); exitHall(false); }
         else if (/^[0-9]$/.test(e.key)) e.stopPropagation();
       }, true);
@@ -15236,7 +15451,10 @@
           if (hallActive) hallSay(ex.title + "：" + ex.fact);
           else toast(ex.title + "：" + ex.fact);
         } else if (action === "wishcard" && obj.userData.wishText) {
-          var wmsg = "心愿卡上写着：「" + obj.userData.wishText + "」，一定会实现的！";
+          var wname = obj.userData.wishName;
+          var wmsg = (wname && wname !== "小镇朋友")
+            ? "这是「" + wname + "」挂的心愿卡：「" + obj.userData.wishText + "」，一定会实现的！"
+            : "心愿卡上写着：「" + obj.userData.wishText + "」，一定会实现的！";
           if (hallActive) hallSay(wmsg); else toast(wmsg);
         }
       });
