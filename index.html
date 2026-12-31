@@ -1033,8 +1033,8 @@
       .hallAct.on { background: #ffe8cc; border-color: #ff922b; }
       #hallWishRow { display: none; margin-top: 10px; }
       #hallWishRow.show { display: block; animation: cardInM .3s ease; }
-      #hallWishRow p { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #a61e1e; text-align: center; }
-      #hallWishChips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+      #hallWishRow p, #sceneWish p { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #a61e1e; text-align: center; }
+      #hallWishChips, #sceneWishChips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
       .wishChip {
         appearance: none; cursor: pointer; min-height: 42px; padding: 8px 15px;
         border-radius: 999px; border: 2px solid #ffc9c9; background: #fff5f5; color: #c92a2a;
@@ -1042,24 +1042,55 @@
         transition: transform .12s ease, background .2s ease;
       }
       .wishChip:active { transform: scale(.94); background: #ffe3e3; }
-      #hallWishCount { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: #b07a3f; text-align: center; }
-      #hallWishForm { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 9px; }
-      #hallWishForm input {
+      #hallWishCount, #sceneWishCount { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: #b07a3f; text-align: center; }
+      #hallWishForm, #sceneWishForm { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 9px; }
+      #hallWishForm input, #sceneWishForm input {
         appearance: none; box-sizing: border-box; min-width: 0;
         min-height: 42px; padding: 8px 13px; border-radius: 999px;
         border: 2px solid #ffc9c9; background: #fff; color: #23405a; outline: none;
         font: 600 16px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
       }
-      #hallWishForm input:focus { border-color: #ff8787; }
-      #hallWishName { width: 150px; }
-      #hallWishText { flex: 1 1 150px; max-width: 320px; }
-      #hallWishSend {
+      #hallWishForm input:focus, #sceneWishForm input:focus { border-color: #ff8787; }
+      #hallWishName, #sceneWishName { width: 150px; }
+      #hallWishText, #sceneWishText { flex: 1 1 150px; max-width: 320px; }
+      #hallWishSend, #sceneWishSend {
         appearance: none; cursor: pointer; min-height: 42px; padding: 8px 18px;
         border-radius: 999px; border: 2px solid #e03131; background: #e03131; color: #fff;
         font: 700 15px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
         transition: transform .12s ease, background .2s ease;
       }
-      #hallWishSend:active { transform: scale(.94); background: #c92a2a; }
+      #hallWishSend:active, #sceneWishSend:active { transform: scale(.94); background: #c92a2a; }
+      /* wish card that pops up from the in-scene 许愿台 button */
+      #sceneWish {
+        position: fixed; z-index: 14; left: 50%; transform: translateX(-50%);
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(94vw, 580px); display: none; padding: 16px 18px 15px;
+        background: #fffdf5; border: 3px solid #ffc9c9; border-radius: 24px;
+        box-shadow: 0 14px 40px rgba(120,20,20,.35);
+        max-height: calc(100dvh - 90px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-y: auto;
+      }
+      #sceneWish.show { display: block; animation: sceneWishIn .32s ease; }
+      @keyframes sceneWishIn {
+        from { opacity: 0; transform: translateX(-50%) translateY(26px) rotate(-1.2deg); }
+        to { opacity: 1; transform: translateX(-50%) translateY(0) rotate(0deg); }
+      }
+      #sceneWishHead {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        margin: 0 0 4px; position: relative;
+      }
+      #sceneWishHead h2 {
+        margin: 0; font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif; font-weight: 400;
+        font-size: 26px; color: #c92a2a; letter-spacing: .08em;
+      }
+      #sceneWishClose {
+        appearance: none; border: 0; cursor: pointer; position: absolute; right: -6px; top: -6px;
+        width: 40px; height: 40px; border-radius: 50%; background: #ffe3e3; color: #c92a2a;
+        font: 800 18px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        transition: transform .12s ease, background .2s ease;
+      }
+      #sceneWishClose:active { transform: scale(.9); background: #ffc9c9; }
+      body.hall-on #sceneWish { display: none; }
       #hallFlash {
         position: fixed; inset: 0; z-index: 40; background: #fff; opacity: 0;
         pointer-events: none; transition: opacity .5s ease;
@@ -1639,6 +1670,20 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    <div id="sceneWish" role="dialog" aria-label="许心愿">
+      <div id="sceneWishHead">
+        <h2>许心愿</h2>
+        <button id="sceneWishClose" type="button" aria-label="先不许了">✕</button>
+      </div>
+      <p>选一句新年心愿，或者写下自己的，挂到心愿墙上</p>
+      <p id="sceneWishCount" hidden></p>
+      <div id="sceneWishChips"></div>
+      <div id="sceneWishForm">
+        <input id="sceneWishName" type="text" maxlength="12" placeholder="名字（可不填）" autocomplete="off" aria-label="你的名字">
+        <input id="sceneWishText" type="text" maxlength="30" placeholder="写下自己的心愿…" autocomplete="off" aria-label="自己的心愿">
+        <button id="sceneWishSend" type="button">挂上心愿墙</button>
       </div>
     </div>
     <div id="hallFlash" aria-hidden="true"></div>
@@ -5224,7 +5269,7 @@
         playTone(1250, 900, 0.06, "sine", 0.045, 0);
       }
       document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .navBtn, .insideBtn, #enterChipBtn, .menuCat, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, #hallWishSend, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
+        if (e.target.closest && e.target.closest(".ctl, .placeBtn, .navBtn, .insideBtn, #enterChipBtn, .menuCat, .lessonCtl, .matchCtl, .paradeCtl, .solarCtl, .storyCtl, .hallCtl, .hallAct, .wishChip, #hallWishSend, #sceneWishSend, #sceneWishClose, .camBtn, .quizOpt, .paradeQuizOpt, .solarQuizOpt, .storyQuizOpt, .diffBtn, #trickBtn, #closeBtn, #lessonFinishBtn, #solarFinishBtn, #storyFinishBtn, #storyWordChip, #lineupStart, #lineupCancel")) playClick();
       });
       function nearVolume(x, z) {
         var d = Math.hypot(camera.position.x - x, camera.position.z - z);
@@ -5690,7 +5735,8 @@
         var now = performance.now();
         if (now - hoverAt < 90) return;
         hoverAt = now;
-        renderer.domElement.style.cursor = (!navBusy() && navPick(e)) ? "pointer" : "";
+        renderer.domElement.style.cursor =
+          ((!navBusy() || (typeof hallActive !== "undefined" && hallActive)) && navPick(e)) ? "pointer" : "";
       });
       window.addEventListener("keydown", function (e) {
         if (lessonActive) {
@@ -14963,6 +15009,122 @@
       });
       var wishSign = makeSign("心愿墙", "#a61e1e", "#ffe8a3", 2.1);
       wishSign.position.set(0, 4.25, 0.15); wishWall.add(wishSign);
+
+      /* --- 许愿台: a physical wish button beside the wish wall, so making
+             a wish starts by pressing something in the scene, not by
+             hunting through a menu --- */
+      var wishBtnPressT = -1;
+      var wishStand = new THREE.Group();
+      wishStand.position.set(2.9, 1.1, 2.55);
+      wishStand.rotation.y = -0.32;
+      hall.add(wishStand);
+      var wishStandFoot = rbox(1.56, 0.18, 1.04, goldCol, 0.55);
+      wishStandFoot.position.y = 0.09; wishStand.add(wishStandFoot);
+      var wishStandBody = rbox(1.32, 1.0, 0.82, 0xfff1d6, 0.7);
+      wishStandBody.position.y = 0.62; wishStand.add(wishStandBody);
+      var wishStandBand = rbox(1.4, 0.14, 0.9, accentRed, 0.6);
+      wishStandBand.position.y = 1.12; wishStand.add(wishStandBand);
+      var wishStandSign = makeSign("许心愿", "#e03131", "#ffe8a3", 1.16);
+      wishStandSign.position.set(0, 0.62, 0.45); wishStand.add(wishStandSign);
+      var wishStandPanel = rbox(1.48, 0.16, 1.0, 0xa61e1e, 0.55);
+      wishStandPanel.position.y = 1.27;
+      wishStandPanel.rotation.x = 0.28;
+      wishStand.add(wishStandPanel);
+      [-0.64, 0.64].forEach(function (fx) {
+        var finial = ball(0.09, goldCol, 0.4);
+        finial.position.set(fx, 1.47, -0.42); wishStand.add(finial);
+      });
+      /* the big red button on the sloped panel */
+      var wishBtnGroup = new THREE.Group();
+      wishBtnGroup.position.set(-0.2, 1.36, 0.04);
+      wishBtnGroup.rotation.x = 0.28;
+      wishStand.add(wishBtnGroup);
+      var wishBtnBase = cyl(0.41, 0.45, 0.1, goldCol, 26, 0.4);
+      wishBtnGroup.add(wishBtnBase);
+      var wishBtnRing = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.055, 10, 32), mat(goldCol, 0.35));
+      wishBtnRing.rotation.x = Math.PI / 2; wishBtnRing.position.y = 0.06;
+      wishBtnRing.castShadow = true; wishBtnGroup.add(wishBtnRing);
+      var wishBtnTopCanvas = document.createElement("canvas");
+      wishBtnTopCanvas.width = wishBtnTopCanvas.height = 256;
+      (function drawWishBtnTop() {
+        var g = wishBtnTopCanvas.getContext("2d");
+        g.fillStyle = "#e03131"; g.fillRect(0, 0, 256, 256);
+        g.strokeStyle = "#ffe8a3"; g.lineWidth = 10;
+        g.beginPath(); g.arc(128, 128, 104, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "800 84px 'PingFang SC','Microsoft YaHei',sans-serif";
+        g.fillText("许愿", 128, 134);
+      })();
+      var wishBtnTopTex = new THREE.CanvasTexture(wishBtnTopCanvas);
+      wishBtnTopTex.colorSpace = THREE.SRGBColorSpace; wishBtnTopTex.anisotropy = 4;
+      var wishBtnMat = new THREE.MeshStandardMaterial({
+        color: 0xe03131, roughness: 0.32, emissive: 0xff3b30, emissiveIntensity: 0.55
+      });
+      var wishBtnTopMat = new THREE.MeshStandardMaterial({
+        map: wishBtnTopTex, roughness: 0.32,
+        emissive: 0xffffff, emissiveMap: wishBtnTopTex, emissiveIntensity: 0.4
+      });
+      var wishBtnTop = new THREE.Group();
+      wishBtnTop.position.y = 0.05;
+      wishBtnGroup.add(wishBtnTop);
+      var wishBtnCap = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.2, 28),
+        [wishBtnMat, wishBtnTopMat, wishBtnMat]);
+      wishBtnCap.position.y = 0.1; wishBtnCap.castShadow = true;
+      wishBtnTop.add(wishBtnCap);
+      var wishBtnLip = new THREE.Mesh(new THREE.TorusGeometry(0.315, 0.035, 10, 32), mat(goldCol, 0.35));
+      wishBtnLip.rotation.x = Math.PI / 2; wishBtnLip.position.y = 0.2;
+      wishBtnTop.add(wishBtnLip);
+      var wishBtnGlow = glowSprite("rgba(255,120,110,0.75)");
+      wishBtnGlow.scale.set(1.8, 1.8, 1);
+      wishBtnGlow.position.set(-0.2, 1.66, 0.14);
+      wishBtnGlow.material.opacity = 0.55;
+      wishStand.add(wishBtnGlow);
+      /* a little stack of blank wish cards and a pencil, ready to write */
+      var wishCardStack = new THREE.Group();
+      wishCardStack.position.set(0.47, 1.32, 0.08);
+      wishCardStack.rotation.set(0.28, -0.16, 0);
+      wishStand.add(wishCardStack);
+      for (var wci = 0; wci < 3; wci++) {
+        var blankCard = rbox(0.44, 0.035, 0.58, 0xffffff, 0.8);
+        blankCard.position.y = wci * 0.04;
+        blankCard.rotation.y = (wci - 1) * 0.09;
+        wishCardStack.add(blankCard);
+      }
+      var topCardTex = wishCardTexture("心愿", "#e03131", "");
+      var topCardMat = new THREE.MeshStandardMaterial({
+        map: topCardTex, roughness: 0.75,
+        emissive: 0xffffff, emissiveMap: topCardTex, emissiveIntensity: 0.12
+      });
+      var topCard = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.03, 0.58),
+        [mat(0xffffff), mat(0xffffff), topCardMat, mat(0xffffff), mat(0xffffff), mat(0xffffff)]);
+      topCard.position.y = 0.13; topCard.rotation.y = 0.07;
+      topCard.castShadow = true;
+      wishCardStack.add(topCard);
+      var wishPencil = new THREE.Group();
+      wishPencil.position.set(0.44, 1.42, 0.4);
+      wishPencil.rotation.set(0.28, 0.5, 0);
+      wishStand.add(wishPencil);
+      var pencilBody = cyl(0.035, 0.035, 0.52, 0xffb020, 8, 0.6);
+      pencilBody.rotation.z = Math.PI / 2; wishPencil.add(pencilBody);
+      var pencilTip = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.11, 8), mat(0xffe3c2, 0.7));
+      pencilTip.rotation.z = -Math.PI / 2; pencilTip.position.x = 0.31;
+      wishPencil.add(pencilTip);
+      var pencilEraser = cyl(0.037, 0.037, 0.07, 0xff8fab, 8, 0.7);
+      pencilEraser.rotation.z = Math.PI / 2; pencilEraser.position.x = -0.29;
+      wishPencil.add(pencilEraser);
+      /* bobbing gold star so eyes land on the button */
+      var wishBtnStarMat = new THREE.MeshStandardMaterial({
+        color: 0xffd93d, roughness: 0.3, emissive: 0xffb020, emissiveIntensity: 0.9
+      });
+      var wishBtnStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.17), wishBtnStarMat);
+      wishBtnStar.scale.y = 1.45;
+      wishBtnStar.position.set(-0.62, 1.82, -0.02);
+      wishStand.add(wishBtnStar);
+      var wishBtnHit = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 2.1, 12),
+        new THREE.MeshBasicMaterial({ visible: false }));
+      wishBtnHit.position.y = 1.02;
+      wishBtnHit.userData.hallAction = "wishbutton";
+      wishStand.add(wishBtnHit); hallClickables.push(wishBtnHit);
       function wishCardTexture(text, colorCss, name) {
         var c = document.createElement("canvas"); c.width = 160; c.height = 200;
         var g = c.getContext("2d");
@@ -15068,15 +15230,17 @@
         return sharedWishes.length + extra;
       }
       function updateWishCount() {
-        var el = document.getElementById("hallWishCount");
-        if (!el) return;
         var total = wishTotal();
-        if (sharedWishes && total > 0) {
-          el.textContent = "心愿墙上已经挂了 " + total + " 张心愿卡，朋友们的心愿都在这里";
-          el.hidden = false;
-        } else {
-          el.hidden = true;
-        }
+        ["hallWishCount", "sceneWishCount"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (sharedWishes && total > 0) {
+            el.textContent = "心愿墙上已经挂了 " + total + " 张心愿卡，朋友们的心愿都在这里";
+            el.hidden = false;
+          } else {
+            el.hidden = true;
+          }
+        });
       }
       function renderWishWall() {
         var list;
@@ -15513,11 +15677,20 @@
           setTimeout(function () { flash.classList.remove("go"); }, 90);
         });
       }
-      function addWish(text) {
+      function flyToWishWall() {
+        if (typeof insideKey !== "undefined" && insideKey === "hall") {
+          flyCamera(hallLocal(-0.6, 3.7, 3.5), hallLocal(4.2, 2.9, 1.8), 1.3);
+        } else {
+          flyCamera(hallLocal(0.4, 4.5, 9.4), hallLocal(3.8, 2.9, 2.0), 1.4);
+        }
+      }
+      function addWish(text, nameOverride) {
         text = String(text || "").trim().slice(0, 30);
         if (!text) return;
         var nameEl = document.getElementById("hallWishName");
-        var name = (nameEl && nameEl.value.trim().slice(0, 12)) || "小镇朋友";
+        var rawName = nameOverride != null ? nameOverride
+          : (nameEl ? nameEl.value : "");
+        var name = String(rawName || "").trim().slice(0, 12) || "小镇朋友";
         sessionWishes.unshift({ text: text, name: name });
         initAudio();
         hangWishCard(text, false, name);
@@ -15526,22 +15699,22 @@
         });
         var ww = hallLocal(4.75, 4.4, 2.6);
         spawnConfetti(ww.x, ww.y, ww.z, 0.7);
-        hallSay("心愿卡挂好啦：「" + text + "」。" +
+        var wishMsg = "心愿卡挂好啦：「" + text + "」。" +
           (sharedWishes
             ? "朋友们打开小镇，也能在心愿墙上看到它，新的一年一起实现它。"
-            : "愿望挂在墙上，新的一年慢慢实现它。"));
+            : "愿望挂在墙上，新的一年慢慢实现它。");
+        if (hallActive) hallSay(wishMsg); else toast(wishMsg);
         postWish(text, name);
         updateWishCount();
         hallAfter(1.4, function () {
-          if (hallActive) {
-            var camPos = hallLocal(1.2, 4.6, 8.6);
-            var tgt = hallLocal(4.75, 3.4, 1.55);
-            flyCamera(camPos, tgt, 1.4);
+          var insideHall = typeof insideKey !== "undefined" && insideKey === "hall";
+          if (insideHall || hallActive || camera.position.distanceTo(HALL_POS) < 34) {
+            flyToWishWall();
           }
         });
       }
 
-      /* wish chips */
+      /* wish chips, in the hall panel and on the card from the 许愿台 */
       var chipsEl = document.getElementById("hallWishChips");
       WISHES.forEach(function (w) {
         var chip = document.createElement("button");
@@ -15571,6 +15744,96 @@
           if (wishTextEl.value.trim()) sendOwnWish(); else wishTextEl.focus();
         }
       });
+
+      /* --- the card that pops up when the in-scene button is pressed --- */
+      var sceneWishEl = document.getElementById("sceneWish");
+      var sceneWishNameEl = document.getElementById("sceneWishName");
+      var sceneWishTextEl = document.getElementById("sceneWishText");
+      function closeSceneWish() { sceneWishEl.classList.remove("show"); }
+      function openSceneWish() {
+        if (!sceneWishNameEl.value && wishNameEl.value) {
+          sceneWishNameEl.value = wishNameEl.value;
+        }
+        sceneWishEl.classList.add("show");
+        loadSharedWishes();
+        updateWishCount();
+      }
+      var sceneChipsEl = document.getElementById("sceneWishChips");
+      WISHES.forEach(function (w) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "wishChip";
+        chip.textContent = w;
+        chip.addEventListener("click", function () {
+          var name = sceneWishNameEl.value;
+          closeSceneWish();
+          addWish(w, name);
+        });
+        sceneChipsEl.appendChild(chip);
+      });
+      function sendSceneWish() {
+        var text = sceneWishTextEl.value.trim();
+        if (!text) { sceneWishTextEl.focus(); return; }
+        sceneWishTextEl.value = "";
+        var name = sceneWishNameEl.value;
+        closeSceneWish();
+        addWish(text, name);
+      }
+      document.getElementById("sceneWishSend").addEventListener("click", sendSceneWish);
+      document.getElementById("sceneWishClose").addEventListener("click", closeSceneWish);
+      sceneWishTextEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); sendSceneWish(); }
+      });
+      sceneWishNameEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (sceneWishTextEl.value.trim()) sendSceneWish(); else sceneWishTextEl.focus();
+        }
+      });
+      /* the two name boxes are the same signature */
+      sceneWishNameEl.addEventListener("input", function () {
+        wishNameEl.value = sceneWishNameEl.value;
+      });
+      wishNameEl.addEventListener("input", function () {
+        sceneWishNameEl.value = wishNameEl.value;
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !sceneWishEl.classList.contains("show")) return;
+        e.stopPropagation();
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+        closeSceneWish();
+      }, true);
+
+      /* pressing the big red button on the 许愿台 beside the wish wall */
+      function pressWishButton() {
+        initAudio();
+        wishBtnPressT = 0;
+        playTone(880, 1319, 0.22, "triangle", 0.07, 0);
+        playTone(1319, 1568, 0.32, "sine", 0.05, 0.09);
+        var bw = hallLocal(2.9, 3.0, 2.55);
+        spawnConfetti(bw.x, bw.y, bw.z, 0.55);
+        loadSharedWishes();
+        if (hallActive) {
+          stopTour(true);
+          hallWishRow.classList.add("show");
+          document.getElementById("hallWishBtn").classList.add("on");
+          flyToWishWall();
+          hallSay("选一句心愿吧，或者写下自己的，挂上心愿墙，新的一年一起努力实现它。");
+          return;
+        }
+        closeCardSilent();
+        followRobot = null;
+        updateFollowBtn();
+        hideEnterChip();
+        if (!(typeof insideKey !== "undefined" && insideKey === "hall")) {
+          setActivePlace("hall");
+        }
+        flyToWishWall();
+        openSceneWish();
+      }
 
       document.getElementById("hallBellBtn").addEventListener("click", function () {
         stopTour(true); hallFrontCam(24, 8, 4); ringBell(false);
@@ -15637,6 +15900,7 @@
         updateDayNightBtn();
         updateMusicMood();
         hallActive = true;
+        closeSceneWish();
         document.body.classList.add("hall-on");
         hallUI.classList.add("show");
         loadSharedWishes();
@@ -15647,7 +15911,7 @@
         hallSay("欢迎来到时光纪念馆！这里收藏着小镇这一年的故事。距离 " + info.nextYear +
           " 年还有 " + info.days + " 天，我们一起敲钟、放灯、挂心愿，迎接新年吧！");
         hallAfter(2.6, function () {
-          if (hallActive) toast("也可以直接点一点新年钟、时光胶囊和展板");
+          if (hallActive) toast("也可以直接点一点场景里的新年钟、时光胶囊、展板，还有心愿墙边的许愿台");
         });
       }
       function exitHall(quiet) {
@@ -15658,6 +15922,7 @@
         document.body.classList.remove("hall-on");
         hallUI.classList.remove("show");
         hallWishRow.classList.remove("show");
+        document.getElementById("hallWishBtn").classList.remove("on");
         var saved = hallSaved;
         hallSaved = null;
         if (saved) {
@@ -15682,7 +15947,7 @@
         else if (/^[0-9]$/.test(e.key)) e.stopPropagation();
       }, true);
 
-      /* tapping the bell, capsule, panels, tree and statues */
+      /* tapping the bell, capsule, panels, tree, statues and the 许愿台 */
       var hallDownX = 0, hallDownY = 0, hallDownT = 0;
       renderer.domElement.addEventListener("pointerdown", function (e) {
         hallDownX = e.clientX; hallDownY = e.clientY; hallDownT = performance.now();
@@ -15701,7 +15966,14 @@
         if (!hits.length) return;
         var obj = hits[0].object;
         var action = obj.userData.hallAction;
-        if (action === "bell") ringBell(true);
+        if (action === "wishbutton") {
+          /* only a real press on the stand counts: not through a wall,
+             and not mid-flight into a building */
+          if (typeof insideFlight !== "undefined" && insideFlight) return;
+          var pick = navPick(e);
+          if (pick && pick.kind === "hall") pressWishButton();
+        }
+        else if (action === "bell") ringBell(true);
         else if (action === "capsule") sealCapsule();
         else if (action === "tree") launchSkyLantern();
         else if (action === "statue") {
@@ -15754,6 +16026,22 @@
         }
         capsuleCoreMat.emissiveIntensity = 1 + Math.sin(time * 2.8) * 0.35 + nightT * 0.5;
         capsuleGlow.material.opacity = 0.55 + Math.sin(time * 2.8) * 0.18;
+        /* 许愿台 button: gentle pulse and bobbing star invite a press */
+        var wishPulse = 0.5 + Math.sin(time * 3.2) * 0.5;
+        wishBtnMat.emissiveIntensity = 0.4 + wishPulse * 0.45 + nightT * 0.35;
+        wishBtnTopMat.emissiveIntensity = 0.32 + wishPulse * 0.3 + nightT * 0.25;
+        wishBtnGlow.material.opacity = 0.34 + wishPulse * 0.3 + nightT * 0.18;
+        var wishGlowScale = 1.65 + wishPulse * 0.3;
+        wishBtnGlow.scale.set(wishGlowScale, wishGlowScale, 1);
+        wishBtnStar.position.y = 1.82 + Math.sin(time * 2.4) * 0.09;
+        wishBtnStar.rotation.y = time * 1.6;
+        wishBtnStarMat.emissiveIntensity = 0.75 + wishPulse * 0.55;
+        if (wishBtnPressT >= 0) {
+          wishBtnPressT += dt;
+          var wpk = Math.min(1, wishBtnPressT / 0.42);
+          wishBtnTop.position.y = 0.05 - Math.sin(wpk * Math.PI) * 0.085;
+          if (wpk >= 1) { wishBtnTop.position.y = 0.05; wishBtnPressT = -1; }
+        }
         if (capsuleAnimT >= 0) {
           capsuleAnimT += dt;
           var k = Math.min(1, capsuleAnimT / 1.1);
@@ -16140,6 +16428,7 @@
           return;
         }
         initAudio();
+        if (key === "hall") loadSharedWishes();
         hideEnterChip();
         closeCardSilent();
         followRobot = null;
@@ -16698,7 +16987,7 @@
         exitView: { pos: [-11.5, 11.5, -6], target: [-33, 3.6, -18.4] },
         exitViewNarrow: { pos: [-2, 21, 3], target: [-33, 3.6, -18.4] },
         lightLocal: [0, 5.6, 0.5],
-        welcome: "进到纪念馆大厅啦，时光墙、新年钟、心愿墙都在里面，点一点它们还有故事",
+        welcome: "进到纪念馆大厅啦，时光墙、新年钟、心愿墙都在里面，点心愿墙边的许愿台就能许心愿",
         points: [
           { label: "大厅全景", cam: [3.1, 4.6, 3.25], target: [-0.9, 2.9, -2.7] },
           { label: "时光墙", cam: [2.3, 3.9, 2.1], target: [-1.0, 3.8, -3.7] },
