@@ -203,6 +203,91 @@
       .insideBtn:active { transform: scale(.94); }
       .insideBtn.on { background: #23405a; color: #fff; }
       #insideExitBtn { background: #ffe3e3; color: #c92a2a; }
+
+      /* ---------- visitor avatar: possess the little guest, see through
+         his eyes (third person by default, first person on toggle) ---------- */
+      .navBtn.visitorBtn {
+        grid-column: 1 / -1; color: #fff;
+        background: linear-gradient(135deg, #12b5a5, #1971c2);
+        box-shadow: 0 6px 18px rgba(18,181,165,.4);
+      }
+      .navBtn.visitorBtn small { color: rgba(255,255,255,.85); }
+      body.visitor-on #titleCard { display: none; }
+      #visitorBar {
+        position: fixed; left: 50%; transform: translateX(-50%); z-index: 13;
+        top: calc(max(14px, env(safe-area-inset-top)) + 58px);
+        display: none; align-items: center; gap: 8px;
+        width: max-content; max-width: calc(100vw - 24px);
+        padding: 7px 8px 7px 16px; border-radius: 999px;
+      }
+      body.visitor-on #visitorBar { display: flex; animation: visitorBarIn .25s ease; }
+      @keyframes visitorBarIn {
+        from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        to { opacity: 1; transform: translateX(-50%) translateY(0); }
+      }
+      #visitorHint {
+        font: 700 13.5px/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: #33536e; white-space: nowrap;
+      }
+      #visitorHint b { color: #0b8a7d; }
+      #visitorHint .vTouch { display: none; }
+      .visitorBtn2 {
+        appearance: none; border: 0; cursor: pointer; flex: none;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        font: 800 14px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #e6f7f4; color: #0b7285;
+        transition: transform .12s ease, background .2s ease;
+      }
+      .visitorBtn2:active { transform: scale(.94); }
+      #visitorExitBtn { background: #ffe3e3; color: #c92a2a; }
+      #visitorCross {
+        position: fixed; left: 50%; top: 50%; z-index: 9;
+        width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+        background: rgba(255,255,255,.92);
+        box-shadow: 0 0 0 2px rgba(35,64,90,.45);
+        display: none; pointer-events: none;
+      }
+      body.visitor-on.visitor-fp #visitorCross { display: block; }
+      /* touch controls: thumb stick bottom-left, jump bottom-right */
+      #visitorStick, #visitorJumpBtn { display: none; }
+      @media (pointer: coarse) {
+        #visitorHint .vDesk { display: none; }
+        #visitorHint .vTouch { display: inline; }
+        body.visitor-on #visitorStick {
+          display: block; position: fixed; z-index: 13;
+          left: 18px;
+          bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          width: 118px; height: 118px; border-radius: 50%;
+          background: rgba(255,255,255,.32);
+          box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), 0 8px 24px rgba(35,80,120,.25);
+          backdrop-filter: blur(4px); touch-action: none;
+        }
+        #visitorKnob {
+          position: absolute; left: 50%; top: 50%;
+          width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+          background: linear-gradient(145deg, #12b5a5, #1971c2);
+          box-shadow: 0 6px 16px rgba(18,120,160,.5);
+          pointer-events: none;
+        }
+        body.visitor-on #visitorJumpBtn {
+          display: flex; align-items: center; justify-content: center;
+          position: fixed; z-index: 13; right: 18px;
+          bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+          background: rgba(255,255,255,.92); color: #0b7285;
+          font: 800 17px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+          box-shadow: 0 8px 24px rgba(35,80,120,.3); touch-action: none;
+        }
+        #visitorJumpBtn:active { transform: scale(.92); }
+      }
+      @media (max-width: 900px) {
+        #visitorHint .vDesk, #visitorHint .vTouch { display: none; }
+      }
+      @media (max-width: 640px) {
+        #visitorBar { top: calc(max(10px, env(safe-area-inset-top)) + 54px); padding-left: 13px; }
+        #visitorHint { font-size: 12.5px; }
+        .visitorBtn2 { min-height: 38px; padding: 7px 12px; font-size: 13px; }
+      }
       body.inside-on #titleCard { display: none; }
       body.inside-on #toast {
         bottom: calc(176px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -1457,7 +1542,7 @@
       @media (prefers-reduced-motion: reduce) {
         .recdot, #recChip .dot, #lessonBtn, .quizOpt.wrong, #paradeBigNum.pop, .paradeQuizOpt.wrong, .solarQuizOpt.wrong, .storyQuizOpt.wrong, #storyWordChip.pop, #storyBook.bookIn, #storyTextBlock.slideIn, #storyBookNextBtn.pulse { animation: none; }
         #storyFlipLeaf.flipping, #storyFlipLeaf.flipping-back { display: none; }
-        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret, #menuBar, #menuFab, #menuFab svg, #placeToggle, #placeToggle .hudChevron, #insideToggle, #insideToggle .hudChevron, #placeList, #insidePoints { transition: none; animation: none; }
+        #card, #toast, .ctl, #lessonSegments span, .menuPanel, .menuCat, .menuCat .caret, #menuBar, #menuFab, #menuFab svg, #placeToggle, #placeToggle .hudChevron, #insideToggle, #insideToggle .hudChevron, #placeList, #insidePoints, #visitorBar, .visitorBtn2 { transition: none; animation: none; }
       }
     </style>
   </head>
@@ -1466,7 +1551,7 @@
 
     <div id="titleCard" class="plate">
       <h1><span class="c1">机</span><span class="c2">器</span><span class="c3">人</span><span class="c4">世</span><span class="c5">界</span></h1>
-      <p>点机器人 · 双击建筑进屋里 · 拖彩球抛一抛</p>
+      <p>点机器人 · 双击建筑进屋里 · 点参观者亲自逛小镇</p>
       <p>小镇里有 <b id="robotCount">12</b> 位机器人朋友</p>
     </div>
 
@@ -1526,6 +1611,8 @@
       <section class="menuPanel plate nav" id="panelNav" aria-label="小镇导航">
         <h2>小镇导航<small>进建筑里逛逛，或去小镇角落</small></h2>
         <div class="menuItems">
+          <div class="navGroupLabel">亲自逛逛</div>
+          <button class="navBtn visitorBtn" id="visitorBtn" type="button" data-close><span class="navDot" style="background:#ffd93d"></span><span>化身参观者<small>用他的视角逛小镇：WASD / 点击地面移动，拖动鼠标转视角</small></span></button>
           <div class="navGroupLabel">进入建筑</div>
                     <button class="navBtn enter" type="button" data-close data-enter="school"><span class="navDot" style="background:#ff922b"></span><span>机器人学校<small>进教室看黑板和课桌</small></span></button>
           <button class="navBtn enter" type="button" data-close data-enter="hospital"><span class="navDot" style="background:#ff5252"></span><span>机器人医院<small>接诊台 · 检查床 · 药柜</small></span></button>
@@ -1619,6 +1706,15 @@
       <span id="insidePoints"></span>
       <button class="insideBtn" id="insideExitBtn" type="button">走出建筑</button>
     </div>
+
+    <div id="visitorBar" class="plate" aria-label="参观者视角">
+      <span id="visitorHint"><b>参观者视角</b><span class="vDesk"> · WASD 移动 · 拖动鼠标看四周 · 点击地面走过去 · 滚轮远近 · 空格跳</span><span class="vTouch"> · 左边摇杆走 · 拖动屏幕看四周 · 点地面走过去</span></span>
+      <button class="visitorBtn2" id="visitorViewBtn" type="button">第一人称</button>
+      <button class="visitorBtn2" id="visitorExitBtn" type="button">退出</button>
+    </div>
+    <div id="visitorCross"></div>
+    <div id="visitorStick" aria-label="移动摇杆"><div id="visitorKnob"></div></div>
+    <button id="visitorJumpBtn" type="button" aria-label="跳">跳</button>
 
     <div id="lessonUI" aria-live="polite">
       <div id="lessonTop">
@@ -5222,6 +5318,7 @@
       container.addEventListener("pointerdown", function (e) {
         if (lessonActive || matchActive || solarActive ||
             (typeof storyActive !== "undefined" && storyActive)) return;
+        if (typeof visitorActive !== "undefined" && visitorActive) return;
         if (e.button != null && e.button > 0) return;
         propRaycaster.setFromCamera(pointerNDC(e), camera);
         var hits = propRaycaster.intersectObjects(props.map(function (p) { return p.mesh; }), true);
@@ -5531,6 +5628,8 @@
       }
       function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
       function flyCamera(toPos, toTarget, dur, done) {
+        /* any scripted flight hands the camera back from the visitor */
+        if (typeof visitorActive !== "undefined" && visitorActive) exitVisitor(false);
         /* a new flight replaces any camera flight still in progress */
         for (var i = tweens.length - 1; i >= 0; i--) {
           if (tweens[i].camFly) tweens.splice(i, 1);
@@ -5758,6 +5857,8 @@
           if (!navVisible(obj)) continue;
           if (obj.userData.robotRef) {
             spot = { kind: "robot", robot: obj.userData.robotRef, point: p, dist: hit.distance };
+          } else if (obj.userData.visitorRef) {
+            spot = { kind: "visitor", point: p, dist: hit.distance };
           } else if (obj.userData.propRef) {
             spot = { kind: "prop", point: p, dist: hit.distance };
           } else {
@@ -5916,12 +6017,14 @@
       });
       renderer.domElement.addEventListener("pointerup", function (e) {
         if (navBusy() || insideFlight) return;
+        if (typeof visitorActive !== "undefined" && visitorActive) return;
         if (e.isPrimary === false || (e.button != null && e.button > 0)) return;
         var dx = e.clientX - downX, dy = e.clientY - downY;
         if (performance.now() < suppressTapUntil) return;
         if (dx * dx + dy * dy > 64 || performance.now() - downT > 450) return;
         var pick = navPick(e);
         if (!pick) return;
+        if (pick.kind === "visitor") { enterVisitor(); return; }
         if (pick.kind === "pin") {
           lastTapAt = 0; lastTapKey = null;
           if (pick.point != null) goInsidePoint(pick.key, pick.point);
@@ -5948,6 +6051,7 @@
       /* double click: enter a building, or zoom right into the spot */
       renderer.domElement.addEventListener("dblclick", function (e) {
         if (navBusy() || insideFlight) return;
+        if (typeof visitorActive !== "undefined" && visitorActive) return;
         var pick = navPick(e);
         if (pick && pick.kind === "spot") navGo(pick.point, true, pick.navKey);
       });
@@ -5988,6 +6092,9 @@
         }
         if (e.key === "Escape" && typeof lineupCard !== "undefined" && lineupCard &&
             lineupCard.classList.contains("show")) { closeLineup(); return; }
+        if (e.key === "Escape" && typeof visitorActive !== "undefined" && visitorActive) {
+          exitVisitor(true); return;
+        }
         if (e.key === "Escape") {
           if (insideFlight) { resetInteriorState(); toast("停下来啦"); }
           else if (insideKey) exitBuilding();
@@ -14704,6 +14811,18 @@
               g.position.z = other.group.position.z + odz / od * minDist;
             }
           }
+          /* give the visitor guest his personal space too */
+          if (typeof visitorGroup !== "undefined" && visitorGroup) {
+            var vdx = g.position.x - visitorGroup.position.x;
+            var vdz = g.position.z - visitorGroup.position.z;
+            var vMin = robot.radius * 0.84 + 0.72;
+            var vd2 = vdx * vdx + vdz * vdz;
+            if (vd2 < vMin * vMin && vd2 > 0.000001) {
+              var vd = Math.sqrt(vd2);
+              g.position.x = visitorGroup.position.x + vdx / vd * vMin;
+              g.position.z = visitorGroup.position.z + vdz / vd * vMin;
+            }
+          }
           resolveFootprint(g.position, robot.radius * 0.92);
           /* if a wall keeps blocking the way, pick a new destination */
           if (robot.mode === "wander" && robot.idle <= 0 && robot.moving > 0.4) {
@@ -14897,6 +15016,504 @@
         if (robot.blinkT < 0) robot.blinkT = 1.6 + Math.random() * 3.2;
         if (robot.blinkT < 0.13) eyeScale = 0.12;
         parts.eyes.forEach(function (e) { e.scale.y = eyeScale; });
+      }
+
+      /* ---------- visitor avatar: a little guest you can possess ----------
+         He stands by the plaza wearing a camera and a visitor badge.
+         Click him (or 小镇导航 → 化身参观者, or press V) and the camera
+         drops behind his shoulders: WASD / arrows walk, dragging the
+         mouse looks around, clicking the ground walks him there, the
+         wheel zooms, Space jumps, C switches to first person through
+         his own eyes, Esc hands the camera back. Touch screens get a
+         thumb stick and a jump button. Any scripted camera flight
+         (nav points, lessons, matches…) politely ends visitor mode. */
+      var visitorBuilt = buildStudent({ main: 0x12b5a5, sub: 0xffffff, accent: 0xffd93d });
+      var visitorGroup = visitorBuilt.group;
+      var VISITOR_SCALE = 0.88;
+      visitorGroup.scale.setScalar(VISITOR_SCALE);
+      visitorGroup.position.set(3.2, 0, 16.8);
+      scene.add(visitorGroup);
+      /* camera hanging on his chest + a visitor badge */
+      var vCamBody = rbox(0.54, 0.4, 0.3, 0x33536e, 0.45);
+      vCamBody.position.set(0, 1.92, 0.6); visitorBuilt.body.add(vCamBody);
+      var vCamLens = cyl(0.14, 0.16, 0.18, 0x22303c, 16, 0.3);
+      vCamLens.rotation.x = Math.PI / 2; vCamLens.position.set(0, 1.94, 0.8);
+      visitorBuilt.body.add(vCamLens);
+      var vCamGlass = ball(0.09, 0x74c0fc, 0.2);
+      vCamGlass.position.set(0, 1.94, 0.9); vCamGlass.scale.z = 0.5;
+      visitorBuilt.body.add(vCamGlass);
+      var vBadge = rbox(0.36, 0.46, 0.05, 0xffffff, 0.7);
+      vBadge.position.set(0.44, 2.52, 0.52); vBadge.rotation.z = 0.14;
+      visitorBuilt.body.add(vBadge);
+      var vBadgeDot = ball(0.09, 0xe03131, 0.5);
+      vBadgeDot.position.set(0.44, 2.6, 0.56); vBadgeDot.scale.z = 0.45;
+      visitorBuilt.body.add(vBadgeDot);
+      /* teal ring under his feet so he is easy to spot */
+      var visitorRing = new THREE.Mesh(new THREE.RingGeometry(0.98, 1.16, 40),
+        new THREE.MeshBasicMaterial({ color: 0x12b5a5, transparent: true, opacity: 0.75,
+          side: THREE.DoubleSide, depthWrite: false }));
+      visitorRing.rotation.x = -Math.PI / 2; visitorRing.position.y = 0.06;
+      visitorGroup.add(visitorRing);
+      /* floating name tag */
+      var visitorLabelCanvas = document.createElement("canvas");
+      visitorLabelCanvas.width = 384; visitorLabelCanvas.height = 112;
+      var visitorLabelTex = new THREE.CanvasTexture(visitorLabelCanvas);
+      visitorLabelTex.colorSpace = THREE.SRGBColorSpace;
+      function drawVisitorLabel(text) {
+        var g = visitorLabelCanvas.getContext("2d");
+        g.clearRect(0, 0, 384, 112);
+        g.fillStyle = "rgba(11,138,125,0.92)";
+        g.beginPath();
+        if (g.roundRect) g.roundRect(42, 18, 300, 76, 38);
+        else g.rect(42, 18, 300, 76);
+        g.fill();
+        g.fillStyle = "#ffffff";
+        g.font = "800 44px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(text, 192, 58);
+        visitorLabelTex.needsUpdate = true;
+      }
+      drawVisitorLabel("参观者 · 点我");
+      var visitorLabel = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: visitorLabelTex, transparent: true, depthWrite: false
+      }));
+      visitorLabel.scale.set(3.6, 1.05, 1);
+      visitorLabel.position.y = 5.45;
+      visitorLabel.renderOrder = 8;
+      visitorGroup.add(visitorLabel);
+      visitorGroup.traverse(function (o) { o.userData.visitorRef = true; });
+      /* kinematic body so he can shove the toy balls around */
+      var visitorPhys = new CANNON.Body({
+        type: CANNON.Body.KINEMATIC, material: physRobotMat,
+        shape: new CANNON.Sphere(0.72)
+      });
+      visitorPhys.position.set(visitorGroup.position.x, 0.72, visitorGroup.position.z);
+      physWorld.addBody(visitorPhys);
+
+      var visitorActive = false;
+      var visitorYaw = Math.atan2(-visitorGroup.position.x, -visitorGroup.position.z);
+      var visitorVel = new THREE.Vector3();
+      var visitorKeys = {};
+      var visitorTarget = null, visitorTargetAge = 0, visitorStuckT = 0;
+      var visitorVy = 0, visitorJumpY = 0, visitorGrounded = true, visitorSquashT = 0;
+      var visitorPhase = 0, visitorMoving = 0, visitorStepIdx = 0, visitorBlinkT = 2;
+      var visitorPrevPhys = null;
+      var camYaw = visitorYaw, camPitch = 0.32, camDist = 8.6, lookPitch = 0;
+      var visitorFirstPerson = false, visitorEnterT = 0;
+      var visitorSavedCam = null, visitorSavedTgt = null;
+      var visitorStickVec = { x: 0, y: 0 };
+      var visitorViewBtn = document.getElementById("visitorViewBtn");
+      var visitorMenuBtn = document.getElementById("visitorBtn");
+
+      function updateVisitorMenuBtn() {
+        visitorMenuBtn.innerHTML =
+          '<span class="navDot" style="background:#ffd93d"></span><span>' +
+          (visitorActive ? "退出参观者视角" : "化身参观者") + "<small>" +
+          (visitorActive ? "正在用他的视角逛小镇，点这里回到全景"
+                         : "用他的视角逛小镇：WASD / 点击地面移动，拖动鼠标转视角") +
+          "</small></span>";
+      }
+      function enterVisitor() {
+        if (visitorActive) return;
+        if (navBusy()) { toast("先结束现在的活动，再化身参观者逛逛吧"); return; }
+        if (typeof insideFlight !== "undefined" && insideFlight) return;
+        if (typeof insideKey !== "undefined" && insideKey) {
+          exitBuilding(function () { enterVisitor(); });
+          return;
+        }
+        closeCardSilent();
+        followRobot = null; updateFollowBtn();
+        hideEnterChip();
+        controls.autoRotate = false;
+        rotateBtn.classList.remove("on");
+        setActivePlace(null);
+        visitorSavedCam = camera.position.clone();
+        visitorSavedTgt = controls.target.clone();
+        visitorActive = true;
+        visitorEnterT = 1;
+        visitorTarget = null;
+        camYaw = visitorYaw;
+        if (camPitch < 0.16) camPitch = 0.32;
+        controls.enabled = false;
+        controls.maxPolarAngle = 1.62;
+        document.body.classList.add("visitor-on");
+        document.body.classList.toggle("visitor-fp", visitorFirstPerson);
+        visitorBuilt.head.visible = !visitorFirstPerson;
+        visitorLabel.visible = !visitorFirstPerson;
+        drawVisitorLabel("参观者（你）");
+        updateVisitorMenuBtn();
+        playTone(659, 988, 0.22, "triangle", 0.07, 0);
+        toast(window.matchMedia && window.matchMedia("(pointer: coarse)").matches
+          ? "你就是参观者啦：左边摇杆走，拖动屏幕看四周，点地面也能走过去"
+          : "你就是参观者啦：WASD 移动，拖动鼠标看四周，点击地面走过去，C 切第一人称");
+      }
+      function exitVisitor(restore) {
+        if (!visitorActive) return;
+        visitorActive = false;
+        visitorKeys = {};
+        visitorTarget = null;
+        visitorStickVec.x = 0; visitorStickVec.y = 0;
+        /* lessons keep the camera locked; everywhere else hand it back */
+        controls.enabled = !(lessonActive || solarActive || storyActive);
+        controls.maxPolarAngle = 1.42;
+        document.body.classList.remove("visitor-on");
+        document.body.classList.remove("visitor-fp");
+        visitorBuilt.head.visible = true;
+        visitorLabel.visible = true;
+        drawVisitorLabel("参观者 · 点我");
+        updateVisitorMenuBtn();
+        if (restore && visitorSavedCam) {
+          flyCamera(visitorSavedCam, visitorSavedTgt, 1.25);
+          toast("回到小镇全景啦，参观者站在原地等你");
+        }
+        visitorSavedCam = null; visitorSavedTgt = null;
+      }
+      function toggleVisitorView() {
+        visitorFirstPerson = !visitorFirstPerson;
+        visitorViewBtn.textContent = visitorFirstPerson ? "第三人称" : "第一人称";
+        if (visitorActive) {
+          document.body.classList.toggle("visitor-fp", visitorFirstPerson);
+          visitorBuilt.head.visible = !visitorFirstPerson;
+          visitorLabel.visible = !visitorFirstPerson;
+          if (visitorFirstPerson) lookPitch = 0;
+          else camPitch = 0.32;
+          playTone(880, 1175, 0.16, "sine", 0.05, 0);
+          toast(visitorFirstPerson ? "第一人称：这就是参观者眼睛看到的小镇"
+                                   : "第三人称：跟在参观者身后逛");
+        }
+      }
+      function visitorJump() {
+        if (!visitorActive || !visitorGrounded) return;
+        visitorVy = 8.8;
+        visitorGrounded = false;
+        playTone(392, 587, 0.16, "sine", 0.045, 0);
+      }
+      visitorMenuBtn.addEventListener("click", function () {
+        if (visitorActive) exitVisitor(true); else enterVisitor();
+      });
+      visitorViewBtn.addEventListener("click", toggleVisitorView);
+      document.getElementById("visitorExitBtn").addEventListener("click", function () {
+        exitVisitor(true);
+      });
+      document.getElementById("visitorJumpBtn").addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        visitorJump();
+      });
+
+      /* keyboard: WASD / arrows walk, Q/E turn, Shift runs, Space jumps */
+      function visitorTyping(e) {
+        var t = e.target;
+        return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+                     t.tagName === "SELECT" || t.isContentEditable);
+      }
+      window.addEventListener("keydown", function (e) {
+        if (visitorTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+        var k = (e.key || "").toLowerCase();
+        if (k === "v") {
+          if (visitorActive) exitVisitor(true);
+          else if (!navBusy()) enterVisitor();
+          return;
+        }
+        if (!visitorActive) return;
+        if (k === "c") { toggleVisitorView(); return; }
+        if (k === " " || k === "spacebar") { e.preventDefault(); visitorJump(); return; }
+        var map = { w: "fwd", arrowup: "fwd", s: "back", arrowdown: "back",
+                    a: "left", arrowleft: "left", d: "right", arrowright: "right",
+                    q: "turnL", e: "turnR", shift: "run" };
+        if (map[k]) {
+          visitorKeys[map[k]] = true;
+          if (k.indexOf("arrow") === 0) e.preventDefault();
+        }
+      });
+      window.addEventListener("keyup", function (e) {
+        var k = (e.key || "").toLowerCase();
+        var map = { w: "fwd", arrowup: "fwd", s: "back", arrowdown: "back",
+                    a: "left", arrowleft: "left", d: "right", arrowright: "right",
+                    q: "turnL", e: "turnR", shift: "run" };
+        if (map[k]) visitorKeys[map[k]] = false;
+      });
+      window.addEventListener("blur", function () { visitorKeys = {}; });
+
+      /* mouse / touch: drag to look around, click the ground to walk there */
+      var visitorDrag = null;
+      renderer.domElement.addEventListener("pointerdown", function (e) {
+        if (!visitorActive || visitorDrag) return;
+        if (e.button != null && e.button !== 0 && e.button !== 2) return;
+        visitorDrag = { id: e.pointerId, x: e.clientX, y: e.clientY,
+                        t: performance.now(), moved: 0, button: e.button || 0 };
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!visitorDrag || e.pointerId !== visitorDrag.id) return;
+        var dx = e.clientX - visitorDrag.x, dy = e.clientY - visitorDrag.y;
+        visitorDrag.x = e.clientX; visitorDrag.y = e.clientY;
+        visitorDrag.moved += Math.abs(dx) + Math.abs(dy);
+        camYaw -= dx * 0.0052;
+        if (visitorFirstPerson) {
+          lookPitch = Math.max(-1.05, Math.min(1.05, lookPitch - dy * 0.0048));
+        } else {
+          camPitch = Math.max(0.08, Math.min(1.18, camPitch + dy * 0.0048));
+        }
+      });
+      function visitorClickWalk(e) {
+        var ndc = new THREE.Vector2(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        raycaster.setFromCamera(ndc, camera);
+        var groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        var point = new THREE.Vector3();
+        if (!raycaster.ray.intersectPlane(groundPlane, point)) return;
+        var from = visitorGroup.position;
+        var dx = point.x - from.x, dz = point.z - from.z;
+        var d = Math.hypot(dx, dz);
+        if (d < 0.8) return;
+        if (d > 55) { point.x = from.x + dx / d * 55; point.z = from.z + dz / d * 55; }
+        var rr = Math.hypot(point.x, point.z);
+        if (rr > 74) { point.x *= 74 / rr; point.z *= 74 / rr; }
+        resolveFootprint(point, 0.85);
+        visitorTarget = point;
+        visitorTargetAge = 0;
+        visitorStuckT = 0;
+        showNavMarker(point.x, point.z);
+        playTone(587, 880, 0.14, "sine", 0.035, 0);
+      }
+      window.addEventListener("pointerup", function (e) {
+        if (!visitorDrag || e.pointerId !== visitorDrag.id) return;
+        var drag = visitorDrag;
+        visitorDrag = null;
+        if (!visitorActive) return;
+        if (drag.button === 0 && drag.moved < 7 &&
+            performance.now() - drag.t < 450) visitorClickWalk(e);
+      });
+      window.addEventListener("pointercancel", function () { visitorDrag = null; });
+      renderer.domElement.addEventListener("contextmenu", function (e) {
+        if (visitorActive) e.preventDefault();
+      });
+      renderer.domElement.addEventListener("wheel", function (e) {
+        if (!visitorActive || visitorFirstPerson) return;
+        e.preventDefault();
+        camDist = Math.max(4.2, Math.min(14, camDist + e.deltaY * 0.012));
+      }, { passive: false });
+
+      /* thumb stick for touch screens */
+      var stickEl = document.getElementById("visitorStick");
+      var knobEl = document.getElementById("visitorKnob");
+      var stickPointer = null;
+      function stickMove(e) {
+        var rect = stickEl.getBoundingClientRect();
+        var dx = e.clientX - (rect.left + rect.width / 2);
+        var dy = e.clientY - (rect.top + rect.height / 2);
+        var d = Math.hypot(dx, dy), max = 38;
+        if (d > max) { dx *= max / d; dy *= max / d; }
+        visitorStickVec.x = dx / max;
+        visitorStickVec.y = dy / max;
+        knobEl.style.transform = "translate(" + dx + "px," + dy + "px)";
+      }
+      function stickEnd() {
+        stickPointer = null;
+        visitorStickVec.x = 0; visitorStickVec.y = 0;
+        knobEl.style.transform = "";
+      }
+      stickEl.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        stickPointer = e.pointerId;
+        if (stickEl.setPointerCapture) {
+          try { stickEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        stickMove(e);
+      });
+      stickEl.addEventListener("pointermove", function (e) {
+        if (e.pointerId === stickPointer) stickMove(e);
+      });
+      stickEl.addEventListener("pointerup", stickEnd);
+      stickEl.addEventListener("pointercancel", stickEnd);
+
+      function updateVisitor(dt, time) {
+        var pos = visitorGroup.position;
+        var speedNow = Math.hypot(visitorVel.x, visitorVel.z);
+        if (visitorActive && dt > 0) {
+          if (visitorKeys.turnL) camYaw += dt * 1.9;
+          if (visitorKeys.turnR) camYaw -= dt * 1.9;
+          var fwdIn = (visitorKeys.fwd ? 1 : 0) - (visitorKeys.back ? 1 : 0) - visitorStickVec.y;
+          var sideIn = (visitorKeys.right ? 1 : 0) - (visitorKeys.left ? 1 : 0) + visitorStickVec.x;
+          var wantX = 0, wantZ = 0, wantSpeed = 0;
+          var run = visitorKeys.run;
+          if (Math.abs(fwdIn) > 0.08 || Math.abs(sideIn) > 0.08) {
+            visitorTarget = null;
+            var fx = Math.sin(camYaw), fz = Math.cos(camYaw);
+            var rx = -Math.cos(camYaw), rz = Math.sin(camYaw);
+            wantX = fx * fwdIn + rx * sideIn;
+            wantZ = fz * fwdIn + rz * sideIn;
+            var wl = Math.hypot(wantX, wantZ) || 1;
+            var mag = Math.min(1, wl);
+            wantX /= wl; wantZ /= wl;
+            wantSpeed = (run ? 8.8 : 5.4) * mag;
+          } else if (visitorTarget) {
+            visitorTargetAge += dt;
+            var tx = visitorTarget.x - pos.x, tz = visitorTarget.z - pos.z;
+            var td = Math.hypot(tx, tz);
+            if (td < 0.55) {
+              visitorTarget = null;
+            } else {
+              wantX = tx / td; wantZ = tz / td;
+              wantSpeed = (run ? 8.8 : 5.4) * Math.min(1, 0.35 + td / 2.4);
+              if (visitorTargetAge > 0.7 && speedNow < 0.4) {
+                visitorStuckT += dt;
+                if (visitorStuckT > 1.1) {
+                  visitorTarget = null;
+                  toast("前面被挡住啦，换个方向走走");
+                }
+              } else visitorStuckT = 0;
+            }
+          }
+          var blend = Math.min(1, dt * 8);
+          visitorVel.x += (wantX * wantSpeed - visitorVel.x) * blend;
+          visitorVel.z += (wantZ * wantSpeed - visitorVel.z) * blend;
+          pos.x += visitorVel.x * dt;
+          pos.z += visitorVel.z * dt;
+          resolveFootprint(pos, 0.72);
+          for (var i = 0; i < robots.length; i++) {
+            var other = robots[i];
+            if (other.info.fly) continue;
+            var odx = pos.x - other.group.position.x;
+            var odz = pos.z - other.group.position.z;
+            var minD = 0.72 + other.radius * 0.84;
+            var od2 = odx * odx + odz * odz;
+            if (od2 < minD * minD && od2 > 0.000001) {
+              var od = Math.sqrt(od2);
+              pos.x = other.group.position.x + odx / od * minD;
+              pos.z = other.group.position.z + odz / od * minD;
+            }
+          }
+          resolveFootprint(pos, 0.72);
+          var pr = Math.hypot(pos.x, pos.z);
+          if (pr > 76) { pos.x *= 76 / pr; pos.z *= 76 / pr; }
+          speedNow = Math.hypot(visitorVel.x, visitorVel.z);
+          if (visitorFirstPerson) visitorYaw = camYaw;
+          else if (speedNow > 0.45) {
+            visitorYaw = angleLerp(visitorYaw,
+              Math.atan2(visitorVel.x, visitorVel.z), Math.min(1, dt * 10));
+          }
+          /* jump with real gravity and a squashy landing */
+          if (!visitorGrounded) {
+            visitorVy -= EARTH_GRAVITY * dt;
+            visitorJumpY += visitorVy * dt;
+            if (visitorJumpY <= 0) {
+              visitorJumpY = 0;
+              visitorGrounded = true;
+              visitorSquashT = 0.2;
+              playTone(240, 130, 0.14, "sine", 0.05, 0);
+            }
+          }
+        } else {
+          visitorVel.x *= Math.max(0, 1 - dt * 8);
+          visitorVel.z *= Math.max(0, 1 - dt * 8);
+          speedNow = Math.hypot(visitorVel.x, visitorVel.z);
+        }
+        visitorGroup.rotation.y = visitorYaw;
+        visitorMoving += (Math.min(1, speedNow / 5.4) - visitorMoving) *
+          Math.min(1, dt * 7 + 0.001);
+        visitorPhase += speedNow * dt * 1.6;
+        var mv = visitorMoving;
+        var swing = Math.sin(visitorPhase) * 0.62 * mv;
+        var parts = visitorBuilt;
+        if (!visitorGrounded) {
+          parts.legs[0].rotation.x = 0.55;
+          parts.legs[1].rotation.x = -0.35;
+          parts.arms[0].rotation.z = 2.5;
+          parts.arms[1].rotation.z = -2.5;
+          parts.arms[0].rotation.x = 0;
+          parts.arms[1].rotation.x = 0;
+        } else {
+          parts.legs[0].rotation.x = swing;
+          parts.legs[1].rotation.x = -swing;
+          parts.arms[0].rotation.x = -swing * 0.85;
+          parts.arms[1].rotation.x = swing * 0.85;
+          parts.arms[0].rotation.z = 0.16 + mv * 0.12;
+          var waving = !visitorActive && (time % 10) > 8.6;
+          if (waving) {
+            parts.arms[1].rotation.z += (-2.45 - parts.arms[1].rotation.z) *
+              Math.min(1, dt * 8 + 0.001);
+            parts.arms[1].rotation.x = Math.sin(time * 10) * 0.4;
+          } else {
+            parts.arms[1].rotation.z = -0.16 - mv * 0.12;
+          }
+        }
+        var squashY = 1, squashXZ = 1;
+        if (visitorSquashT > 0) {
+          visitorSquashT -= dt;
+          var sq = Math.sin(Math.max(0, Math.min(1, visitorSquashT / 0.2)) * Math.PI);
+          squashY = 1 - sq * 0.13;
+          squashXZ = 1 + sq * 0.08;
+        }
+        parts.body.scale.set(squashXZ, squashY, squashXZ);
+        parts.body.position.y = Math.abs(Math.cos(visitorPhase)) * 0.15 * mv +
+          Math.sin(time * 1.9) * 0.03 * (1 - mv) + visitorJumpY;
+        parts.body.rotation.z = Math.sin(visitorPhase) * 0.05 * mv;
+        parts.body.rotation.x = mv * 0.07;
+        if (visitorActive && !visitorFirstPerson) {
+          var rel = (camYaw - visitorYaw) % (Math.PI * 2);
+          if (rel > Math.PI) rel -= Math.PI * 2;
+          if (rel < -Math.PI) rel += Math.PI * 2;
+          parts.head.rotation.y = Math.max(-0.65, Math.min(0.65, rel)) * 0.45;
+        } else if (!visitorActive) {
+          parts.head.rotation.y = Math.sin(time * 0.6) * 0.35;
+        } else {
+          parts.head.rotation.y = 0;
+        }
+        parts.head.rotation.z = Math.sin(time * 1.3) * 0.04;
+        visitorBlinkT -= dt;
+        if (visitorBlinkT < 0) visitorBlinkT = 1.8 + Math.random() * 3;
+        var eyeScale = visitorBlinkT < 0.13 ? 0.12 : 1;
+        parts.eyes.forEach(function (e) { e.scale.y = eyeScale; });
+        /* soft footsteps while he walks */
+        var stepIdx = Math.floor(visitorPhase / Math.PI);
+        if (visitorActive && visitorGrounded && mv > 0.35 && stepIdx !== visitorStepIdx) {
+          playTone(stepIdx % 2 ? 175 : 150, 110, 0.07, "sine", 0.016, 0);
+        }
+        visitorStepIdx = stepIdx;
+        var ringPulse = visitorActive ? 1 + Math.sin(time * 4) * 0.1 : 1;
+        visitorRing.scale.set(ringPulse, ringPulse, 1);
+        visitorRing.material.opacity = visitorActive ? 0.95 : 0.6;
+        visitorLabel.position.y = 5.45 + Math.sin(time * 2) * 0.08;
+        /* sync the kinematic body so he nudges balls and blocks aside */
+        var physY = 0.72 + visitorJumpY;
+        if (visitorPrevPhys && dt > 0) {
+          visitorPhys.velocity.set(
+            (pos.x - visitorPrevPhys.x) / dt,
+            (physY - visitorPrevPhys.y) / dt,
+            (pos.z - visitorPrevPhys.z) / dt
+          );
+        }
+        visitorPhys.position.set(pos.x, physY, pos.z);
+        visitorPrevPhys = { x: pos.x, y: physY, z: pos.z };
+
+        if (!visitorActive) return;
+        /* camera: behind his shoulders, or through his own eyes */
+        if (visitorEnterT > 0) visitorEnterT = Math.max(0, visitorEnterT - dt * 0.8);
+        var fx2 = Math.sin(camYaw), fz2 = Math.cos(camYaw);
+        if (visitorFirstPerson) {
+          var headY = 3.3 + visitorJumpY +
+            Math.abs(Math.cos(visitorPhase)) * 0.07 * mv;
+          camera.position.set(pos.x + fx2 * 0.28, headY, pos.z + fz2 * 0.28);
+          var look = new THREE.Vector3(
+            fx2 * Math.cos(lookPitch), Math.sin(lookPitch),
+            fz2 * Math.cos(lookPitch));
+          controls.target.copy(camera.position).add(look.multiplyScalar(12));
+        } else {
+          var target = new THREE.Vector3(pos.x, 2.7 + visitorJumpY * 0.55, pos.z);
+          var horiz = Math.cos(camPitch) * camDist;
+          var desired = new THREE.Vector3(
+            pos.x - fx2 * horiz,
+            target.y + Math.sin(camPitch) * camDist,
+            pos.z - fz2 * horiz
+          );
+          if (desired.y < 1.15) desired.y = 1.15;
+          resolveFootprint(desired, 0.4);
+          var rate = visitorEnterT > 0 ? 2.4 : 9;
+          camera.position.lerp(desired, 1 - Math.exp(-dt * rate));
+          controls.target.copy(target);
+        }
       }
 
       /* ---------- main loop ---------- */
@@ -17912,6 +18529,7 @@
         }
 
         robots.forEach(function (r) { updateRobot(r, dt, time); });
+        updateVisitor(dt, time);
 
         /* lesson beat: teacher waves the pointer, students hop */
         var lessonPhaseNow = time % 6.5;
@@ -18054,16 +18672,19 @@
           selRing.scale.setScalar((selected.type === "drone" ? 1.5 : 1.15) * pulse * selected.scale);
         }
 
-        /* keep pan near the town */
-        var tg = controls.target;
-        var tr = Math.hypot(tg.x, tg.z);
-        if (tr > 58) { tg.x *= 58 / tr; tg.z *= 58 / tr; }
-        tg.y = Math.max(0.4, Math.min(solarActive ? 42 : 16, tg.y));
+        /* keep pan near the town (the visitor's eyes may roam further) */
+        if (!visitorActive) {
+          var tg = controls.target;
+          var tr = Math.hypot(tg.x, tg.z);
+          if (tr > 58) { tg.x *= 58 / tr; tg.z *= 58 / tr; }
+          tg.y = Math.max(0.4, Math.min(solarActive ? 42 : 16, tg.y));
+        }
 
         if ((insideKey || insideFlight) && navBusy()) resetInteriorState();
         updateNavPins(time);
         clampInsideTarget();
-        controls.update();
+        if (visitorActive) camera.lookAt(controls.target);
+        else controls.update();
         clampInsideCamera();
         renderer.render(scene, camera);
       }
@@ -18078,7 +18699,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      setTimeout(function () { toast("欢迎来到机器人小镇，点导航点去逛逛，双击建筑进屋里，屋里点导航点也能换位置"); }, 700);
+      setTimeout(function () { toast("欢迎来到机器人小镇，点导航点去逛逛，双击建筑进屋里，点广场边的参观者还能亲自走一走"); }, 700);
     }
     })();
     </script>
